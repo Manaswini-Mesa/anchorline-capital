@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-16T13:44:44.866259+00:00",
+  "market_open": false,
+  "next_open": "2026-12-16 09:30:00-05:00",
+  "next_close": "2026-12-16 16:00:00-05:00",
+  "equity": 100000.0,
+  "cash": 100000.0,
+  "starting_capital": 100000.0,
+  "positions": [],
+  "rules": {
+    "max_position_pct": 10.0,
+    "target_position_pct": 8.5,
+    "max_hold_days": 3,
+    "min_cash_pct": 5.0,
+    "max_new_trades_per_day": 12,
+    "max_new_trades_per_cycle": 3,
+    "min_signal_score": 2.0,
+    "max_news_age_minutes": 90,
+    "min_price": 5.0,
+    "stop_loss_pct": -3.0,
+    "take_profit_pct": 4.0,
+    "blocked_symbols": [],
+    "paused": false
+  },
+  "kill_switch": false
+}

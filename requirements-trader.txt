@@ -1,0 +1,4 @@
+# Minimal deps for the scheduled trading worker (GitHub Actions)
+alpaca-py>=0.40
+exchange_calendars>=4.5
+python-dotenv>=1.0

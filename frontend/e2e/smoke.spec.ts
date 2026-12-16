@@ -1,14 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("verification page renders", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Anchorline Capital" })).toBeVisible();
-  await expect(page.getByTestId("backend-status")).toBeVisible();
-});
+const views = [
+  { path: "/", text: "Every trade and its reason" },
+  { path: "/family", text: "Representative family view" },
+  { path: "/owner", text: "Portfolio today" },
+];
 
-test("form validation works", async ({ page }) => {
+for (const v of views) {
+  test(`dashboard ${v.path} renders`, async ({ page }) => {
+    await page.goto(v.path);
+    await expect(page.getByText("ANCHORLINE CAPITAL")).toBeVisible();
+    await expect(page.getByText("PAPER TRADING ONLY")).toBeVisible();
+    await expect(page.getByText(v.text)).toBeVisible();
+  });
+}
+
+test("navigation between the three views works", async ({ page }) => {
   await page.goto("/");
-  await page.getByPlaceholder("e.g. AAPL").fill("bad ticker");
-  await page.getByRole("button", { name: "Validate" }).click();
-  await expect(page.getByText("1-6 capital letters")).toBeVisible();
+  await page.getByRole("link", { name: "Family view" }).click();
+  await expect(page).toHaveURL(/\/family$/);
+  await page.getByRole("link", { name: "Owner summary" }).click();
+  await expect(page).toHaveURL(/\/owner$/);
 });

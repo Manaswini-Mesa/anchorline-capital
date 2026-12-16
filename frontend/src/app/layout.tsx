@@ -7,7 +7,7 @@ import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: "Anchorline Capital",
-  description: "Phase 1 stack verification",
+  description: "News-driven autonomous paper-trading pilot dashboard",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
