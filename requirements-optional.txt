@@ -1,7 +1,7 @@
 # Optional - install only when the feature is needed.
 # ---- Browser-based extraction (needs ~300 MB browser: python -m playwright install chromium) ----
 playwright>=1.48
-scrapy>=2.11
+scrapy>=2.19.0
 # crawl4ai>=0.4          # optional; pulls Playwright + many deps - evaluate first
 # ---- Data versioning ----
 dvc>=3.55                # large dependency tree; keep separate
