@@ -33,7 +33,7 @@
     "@next/swc-wasm-nodejs": "16.5.2",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
