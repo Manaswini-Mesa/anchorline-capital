@@ -71,3 +71,22 @@
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background text-foreground; }
 }
+
+/* ShipmentOS-style design tokens (shared look across our products) */
+@theme {
+  --color-app: #0e0e0e;
+  --color-panel: #161616;
+  --color-sheet: #242424;
+  --color-line: #323232;
+  --color-ink: #ecece8;
+  --color-mute: #b0b0a9;
+  --color-dim: #85857f;
+  --color-lime: #d6ee6f;
+  --color-lav: #a99fe8;
+  --color-pos: #a4d94d;
+  --color-neg: #f0907e;
+  --color-amberish: #e9c46a;
+  --font-poppins: var(--font-poppins-src), "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-public: var(--font-public-src), ui-sans-serif, system-ui, sans-serif;
+}
+body { font-family: var(--font-public); background: #0e0e0e; color: #ecece8; }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-// Fonts bundled via the `geist` package: no network fetch at build time.
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Poppins, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins-src" });
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-src" });
 
 export const metadata: Metadata = {
   title: "Anchorline Capital",
@@ -12,11 +13,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${poppins.variable} ${publicSans.variable} h-full antialiased`}>
+      <body className="min-h-full">
         <Providers>{children}</Providers>
       </body>
     </html>

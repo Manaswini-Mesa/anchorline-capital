@@ -13,17 +13,17 @@ export function OwnerView() {
   return (
     <Shell>
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-white/10 bg-gradient-to-br from-violet-600/30 via-[#0c1233] to-cyan-500/10 p-6 lg:col-span-1">
-          <div className="text-xs uppercase tracking-wider text-slate-300">Portfolio today</div>
-          <div className="mt-2 text-4xl font-semibold tabular-nums">{usd(equity, 0)}</div>
-          <div className={`mt-1 text-lg ${ret >= 0 ? "text-emerald-300" : "text-rose-300"}`}>{pct(ret)} <span className="text-sm text-slate-400">since $100,000</span></div>
-          <div className="mt-4 text-xs text-slate-400">Updated {ist(snap?.as_of)}</div>
+        <div className="rounded-3xl bg-lime p-6 text-[#161616] lg:col-span-1">
+          <div className="font-poppins text-[15px] font-medium">Portfolio today</div>
+          <div className="mt-2 font-poppins text-4xl font-medium tabular-nums xl:text-5xl">{usd(equity, 0)}</div>
+          <div className={"mt-1 text-lg font-medium"}>{pct(ret)} <span className="text-sm opacity-70">since $100,000</span></div>
+          <div className="mt-4 text-xs opacity-70">Updated {ist(snap?.as_of)}</div>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:col-span-2">
           <Kpi label="Completed trades" value={String(s.closed)} sub="committee needs 20" />
           <Kpi label="Win rate" value={s.winRate === undefined ? "-" : `${s.winRate.toFixed(0)}%`} />
           <Kpi label="Realised profit" value={usd(s.realized)} tone={s.realized >= 0 ? "up" : "down"} />
-          <Kpi label="Worst drop from peak" value={pct(s.maxDrawdown)} tone="down" />
+          <Kpi label="Worst drop from peak" value={pct(s.maxDrawdown)} tone={s.maxDrawdown < 0 ? "down" : undefined} />
           <Kpi label="Invested now" value={usd(invested, 0)} sub={`${snap?.positions.length ?? 0} positions, max 10% each`} />
           <Kpi label="Running cost" value="$0.00 / day" sub="free tiers only" />
         </div>

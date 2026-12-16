@@ -28,7 +28,7 @@ jobs:
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
       ALPACA_PAPER: "true"
       ALPACA_BASE_URL: https://paper-api.alpaca.markets
-      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      EMAIL_FROM: manaswini_chandrasekhar@gmail.com
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4

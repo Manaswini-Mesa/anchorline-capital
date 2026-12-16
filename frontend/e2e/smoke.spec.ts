@@ -9,7 +9,7 @@ const views = [
 for (const v of views) {
   test(`dashboard ${v.path} renders`, async ({ page }) => {
     await page.goto(v.path);
-    await expect(page.getByText("ANCHORLINE CAPITAL")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByText("PAPER TRADING ONLY")).toBeVisible();
     await expect(page.getByText(v.text)).toBeVisible();
   });

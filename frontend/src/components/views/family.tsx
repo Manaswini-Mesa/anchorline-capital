@@ -13,7 +13,7 @@ export function FamilyView() {
   const recent = [...trades].filter((t) => t.status !== "entry_failed").sort((a, b) => b.decided_at.localeCompare(a.decided_at)).slice(0, 8);
   return (
     <Shell>
-      <div className="mb-4 rounded-xl border border-violet-400/20 bg-violet-500/10 p-4 text-sm text-violet-100">
+      <div className="mb-4 rounded-3xl bg-lav p-5 text-sm text-[#161616]">
         Representative family view: <b>one of 14 families</b>, holding an equal 1/14 share ({usd(START * share)} of the $100,000 practice portfolio). Read-only.
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -26,14 +26,14 @@ export function FamilyView() {
         <div className="lg:col-span-2"><Panel title="Your share over time"><EquityChart data={eq} scale={share} /></Panel></div>
         <Panel title="What your share holds">
           {snap?.positions.length ? <ul className="space-y-2 text-sm">{snap.positions.map((p) => (
-            <li key={p.symbol} className="flex justify-between"><b>{p.symbol}</b><span className="tabular-nums">{usd(p.market_value * share)} <span className={p.unrealized_pct >= 0 ? "text-emerald-300" : "text-rose-300"}>{pct(p.unrealized_pct)}</span></span></li>))}</ul>
+            <li key={p.symbol} className="flex justify-between"><b>{p.symbol}</b><span className="tabular-nums">{usd(p.market_value * share)} <span className={p.unrealized_pct >= 0 ? "text-pos" : "text-neg"}>{pct(p.unrealized_pct)}</span></span></li>))}</ul>
             : <Empty text="All in cash right now." />}
         </Panel>
       </div>
       <div className="mt-4"><Panel title="Recent activity and why">
         {recent.length ? <ul className="space-y-3 text-sm">{recent.map((t) => (
-          <li key={t.id}><b>{t.status === "closed" ? "Sold" : "Bought"} {t.symbol}</b>{t.pnl !== undefined && <span className={t.pnl >= 0 ? " text-emerald-300" : " text-rose-300"}> {usd(t.pnl * share)} for your family</span>}
-            <div className="text-slate-400">Because: {t.news.headline} (<a className="text-cyan-300 hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</div></li>))}</ul>
+          <li key={t.id}><b>{t.status === "closed" ? "Sold" : "Bought"} {t.symbol}</b>{t.pnl !== undefined && <span className={t.pnl >= 0 ? " text-pos" : " text-neg"}> {usd(t.pnl * share)} for your family</span>}
+            <div className="text-mute">Because: {t.news.headline} (<a className="text-lime hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</div></li>))}</ul>
           : <Empty text="No activity yet." />}
       </Panel></div>
     </Shell>
