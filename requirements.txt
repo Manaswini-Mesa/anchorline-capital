@@ -3,7 +3,7 @@
 # scraping-lite, workers, monitoring, dev). Heavy ML is in requirements-ml.txt.
 # =====================================================================
 # ---- Backend core ----
-fastapi>=0.115
+fastapi>=0.162.5
 uvicorn[standard]>=0.32
 pydantic>=2.9
 pydantic-settings>=2.6
