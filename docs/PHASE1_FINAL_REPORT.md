@@ -76,5 +76,21 @@ powershell -ExecutionPolicy Bypass -File scripts\dev-frontend.ps1    # http://lo
 cd frontend; npm run test:e2e                                        # browser test
 ```
 
+## 7b. Keyed connection results (2026-12-16, after keys added)
+| Source | Result |
+|---|---|
+| Alpaca paper | **OK**: account ACTIVE; IEX daily bars returned (read-only, no orders placed) |
+| BLS, BEA | **OK** |
+| Ollama | **OK**: 0.40.22 installed (hash + signature verified), API reachable; no model pulled yet |
+| GDELT doc API | **FAILED**: HTTP 429 even after 45 s back-off; GDELT throttles this whole connection |
+| GDELT raw 15-minute files | **OK**: new `gdelt_files` connector, not throttled, live, includes article URLs. Use this for news. |
+| SEC EDGAR | waiting: `SEC_EDGAR_USER_AGENT` still holds the example email |
+| Supabase (API, Storage, Postgres) | waiting: nothing pasted into those lines |
+| Gmail (`EMAIL_FROM`, `GMAIL_APP_PASSWORD`) | waiting: nothing pasted |
+| FRED, Census, FINRA | waiting: nothing pasted |
+| Finnhub, Alpha Vantage, Marketaux, NewsAPI | lines were edited, but the key is not being read; it appears to sit after the `#` comment |
+
+Also fixed: the SEC contact line (your name + email) was being sent as the User-Agent to **every** API. It now goes only to SEC; all other APIs get a neutral agent (test added).
+
 ## 8. Status
 Steps 1 to 7 and 10 to 11 of the handoff are done. Step 8 (accounts) and step 9 (keyed checks) are waiting on you. **Phase 2 has not started and won't start without your approval.**

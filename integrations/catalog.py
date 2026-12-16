@@ -61,6 +61,22 @@ GDELT = RestConnector(
     min_interval=5,
     health_path="/doc/doc",
     health_params={"query": "federal reserve", "mode": "artlist", "maxrecords": 1, "format": "json"},
+    # GDELT throttles per network, not only per 5 s; it often 429s for a minute or more.
+    # Back off 15 s, 30 s before giving up. Fallback for the pilot: the raw 15-minute
+    # files listed at http://data.gdeltproject.org/gdeltv2/lastupdate.txt (not throttled this way).
+    check_retries=2,
+    retry_base_delay=15.0,
+)
+GDELT_FILES = RestConnector(
+    id="gdelt_files",
+    name="GDELT 15-min",
+    # Raw GDELT 2.0 event/mention/GKG files, published every 15 minutes, with source article
+    # URLs. Not throttled like the doc API (verified 2026-12-16). Free; cite gdeltproject.org.
+    base_url="https://data.gdeltproject.org",
+    calls=1,
+    period=2,
+    health_path="/gdeltv2/lastupdate.txt",
+    check_retries=2,
 )
 FINNHUB = RestConnector(
     id="finnhub",
@@ -142,6 +158,7 @@ ALL = [
     CENSUS,
     CFTC,
     GDELT,
+    GDELT_FILES,
     FINNHUB,
     ALPHA_VANTAGE,
     MARKETAUX,

@@ -95,8 +95,8 @@
       "redistribution": "UNVERIFIED - exchange data is normally non-redistributable without exchange agreements",
       "storage": "UNVERIFIED",
       "inactivity": "UNVERIFIED",
-      "setup_status": "WAITING FOR ACCOUNT",
-      "connection_test_status": "NOT TESTED - needs paper keys",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - paper account ACTIVE; IEX daily bars returned (read-only, no orders)",
       "alternative": "Yahoo/stooq-type sources are NOT recommended (terms); Tiingo/Polygon free tiers - evaluate separately",
       "known_limitations": [
         "Free real-time = IEX exchange only (~a few % of volume), not the consolidated SIP tape",
@@ -229,8 +229,8 @@
       "redistribution": "Generally permitted - UNVERIFIED",
       "storage": "Permitted",
       "inactivity": "UNVERIFIED",
-      "setup_status": "WAITING FOR ACCOUNT",
-      "connection_test_status": "NOT TESTED - needs BEA_API_KEY",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - key valid, reachable",
       "alternative": "FRED (GDP etc.) - with FRED's terms",
       "known_limitations": [
         "Values are latest vintage; no built-in vintage history (use ALFRED)"
@@ -266,8 +266,8 @@
       "redistribution": "Permitted",
       "storage": "Permitted",
       "inactivity": "Registration must be renewed at least once a year",
-      "setup_status": "WAITING FOR ACCOUNT",
-      "connection_test_status": "NOT TESTED - needs BLS_API_KEY",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - key valid",
       "alternative": "v1 (no key, 25 queries/day)",
       "known_limitations": [
         "No series catalogue via API; you must know series IDs",
@@ -459,8 +459,8 @@
       "redistribution": "Permitted with citation + link to gdeltproject.org",
       "storage": "Permitted (GDELT metadata). Linked article text remains publishers' copyright",
       "inactivity": "None",
-      "setup_status": "READY",
-      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - returns 429 on bursts; space calls well beyond 5 s and back off on 429",
+      "setup_status": "RESTRICTED",
+      "connection_test_status": "DOC API FAILED 2026-12-16 on Windows dev PC: HTTP 429 even after 45 s back-off (throttles this network). Raw 15-min files (data.gdeltproject.org/gdeltv2/lastupdate.txt, connector gdelt_files) PASSED - use those",
       "alternative": "Public RSS feeds",
       "known_limitations": [
         "Machine-coded; noisy and duplicative",
@@ -1359,8 +1359,8 @@
       "redistribution": "Per model licence",
       "storage": "2-5 GB per small model",
       "inactivity": "N/A",
-      "setup_status": "NOT TESTED",
-      "connection_test_status": "NOT TESTED - awaiting inspection report / optional install",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - Ollama 0.40.22 installed (hash + signature verified), API reachable; no model pulled yet",
       "alternative": "FinBERT + rules",
       "known_limitations": [
         "Needs ~6-8 GB RAM for 3B models"

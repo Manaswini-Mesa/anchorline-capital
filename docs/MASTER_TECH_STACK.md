@@ -32,7 +32,7 @@ Every component has **exactly one** status. Status describes **your Windows PC**
 | Postman | Click-to-test APIs | — | READY (12.41.2, installed 2026-12-16) |
 | Docker Desktop (optional) | Runs local Postgres/Redis/Grafana containers | — | NOT TESTED (skipped: ~16 GB free on C:, not needed with Supabase) |
 | WSL2 (optional) | Linux inside Windows — needed by Docker and some Linux-only tools | — | NOT TESTED (present, no distro checked) |
-| Ollama | Runs small open-source LLMs locally, free | client lib ✔ | NOT TESTED (2 GB installer downloading; install + `ollama pull` pending) |
+| Ollama | Runs small open-source LLMs locally, free | client lib ✔ | READY (0.40.22; hash + signature verified; no model pulled yet) |
 
 ## 2. Frontend (verification scaffold only)
 | Component | Purpose | Version verified | Status |
@@ -103,7 +103,7 @@ Build check in sandbox: `tsc --noEmit` ✔, `eslint` ✔, `next build` ✔ (font
 | XGBoost / LightGBM | Gradient-boosted trees | 3.4.1 / 4.7.0 | READY (3.4.1 / 4.7.0) |
 | MLflow (skinny) | Experiment tracking (local file `mlflow.db`, telemetry **disabled**) | 3.18.1 | READY (3.18.1) |
 | DVC | Data versioning (optional, heavy) | optional deps | READY (imports) |
-| Ollama runtime | Local LLM fallback | client 0.6.5 | NOT TESTED (runtime install pending) |
+| Ollama runtime | Local LLM fallback | client 0.6.5 | READY (API reachable at 127.0.0.1:11434) |
 | Fallback chain | FinBERT → Ollama → deterministic rules (always works) | tested | PREPARED |
 
 ## 7. Workers and automation

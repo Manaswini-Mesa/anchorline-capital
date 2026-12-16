@@ -33,8 +33,10 @@ class ApiClient:
         timeout: float = 20.0,
         max_retries: int = 3,
         transport: httpx.BaseTransport | None = None,
+        retry_base_delay: float = 1.0,
     ):
         self.name, self.limiter, self.max_retries = name, limiter, max_retries
+        self.retry_base_delay = retry_base_delay
         self._client = httpx.Client(
             base_url=base_url,
             headers=headers or {},
@@ -66,7 +68,8 @@ class ApiClient:
             return r
 
     def _sleep(self, attempt: int, why: str, fixed: float | None = None) -> None:
-        delay = fixed if fixed is not None else min(60, (2**attempt) + random.random())  # noqa: S311
+        backoff = self.retry_base_delay * (2**attempt) + random.random()  # noqa: S311
+        delay = fixed if fixed is not None else min(60, backoff)
         log.warning("%s: %s - retrying in %.1fs", self.name, why, delay)
         time.sleep(delay)
 

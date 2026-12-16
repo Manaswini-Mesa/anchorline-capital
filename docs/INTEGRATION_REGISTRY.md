@@ -7,16 +7,16 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
 | ID | Provider | Category | Status | Connection test | Auth | Env vars | Rate limits |
 |---|---|---|---|---|---|---|---|
 | sec_edgar | U.S. Securities and Exchange Commission | filings | PREPARED | NOT TESTED (sandbox blocked) - needs SEC_EDGAR_USER_AGENT with your real email | User-Agent header with name + contact email | SEC_EDGAR_USER_AGENT | Max 10 requests/second total across all machines (we use 8/s) |
-| alpaca | Alpaca Markets | broker_paper_trading_and_market_data | WAITING FOR ACCOUNT | NOT TESTED - needs paper keys | API key ID + secret (PAPER keys only) | ALPACA_API_KEY_ID; ALPACA_API_SECRET_KEY; ALPACA_PAPER; ALPACA_BASE_URL; ALPACA_DATA_FEED | 200 historical API calls/min; WebSocket 30 symbols |
+| alpaca | Alpaca Markets | broker_paper_trading_and_market_data | READY | PASSED 2026-12-16 on Windows dev PC - paper account ACTIVE; IEX daily bars returned (read-only, no orders) | API key ID + secret (PAPER keys only) | ALPACA_API_KEY_ID; ALPACA_API_SECRET_KEY; ALPACA_PAPER; ALPACA_BASE_URL; ALPACA_DATA_FEED | 200 historical API calls/min; WebSocket 30 symbols |
 | fred | Federal Reserve Bank of St. Louis (FRED + ALFRED) | macroeconomic | RESTRICTED | NOT TESTED - needs FRED_API_KEY | api_key query parameter (32-char) | FRED_API_KEY | 120 requests/minute per key (we use 100) |
 | treasury_fiscal_data | U.S. Department of the Treasury - Fiscal Data | macroeconomic | READY | PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; no key) | none |  | No fixed published limit; HTTP 429 when throttled (back off) |
-| bea | U.S. Bureau of Economic Analysis | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs BEA_API_KEY | UserID query parameter | BEA_API_KEY | 100 requests/min, 100 MB/min, 30 errors/min |
-| bls | U.S. Bureau of Labor Statistics | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs BLS_API_KEY | registrationkey in POST body (v2) | BLS_API_KEY | v2: 500 queries/day, 50 series/query, 20 years/query, 50 requests/10 s (v1 no key: 25/day) |
+| bea | U.S. Bureau of Economic Analysis | macroeconomic | READY | PASSED 2026-12-16 on Windows dev PC - key valid, reachable | UserID query parameter | BEA_API_KEY | 100 requests/min, 100 MB/min, 30 errors/min |
+| bls | U.S. Bureau of Labor Statistics | macroeconomic | READY | PASSED 2026-12-16 on Windows dev PC - key valid | registrationkey in POST body (v2) | BLS_API_KEY | v2: 500 queries/day, 50 series/query, 20 years/query, 50 requests/10 s (v1 no key: 25/day) |
 | census | U.S. Census Bureau | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs CENSUS_API_KEY | key query parameter | CENSUS_API_KEY | 50 variables/query; Census guidance conflicts: one page says 500 queries/IP/day without a key, the current Query Limits page says a key is required for all queries - get a key |
 | federal_reserve_board | Board of Governors of the Federal Reserve System | macroeconomic | PREPARED | NOT TESTED | none |  | UNVERIFIED (no published limit) |
 | cftc_cot | Commodity Futures Trading Commission | positioning | READY | PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; dataset id 6dca-aqww OK) | none (optional X-App-Token) | CFTC_APP_TOKEN | Socrata throttles anonymous requests; app token raises limits (exact numbers UNVERIFIED) |
 | finra | FINRA | short_interest_and_otc | WAITING FOR ACCOUNT | NOT TESTED | OAuth2 client credentials (Public credential) | FINRA_CLIENT_ID; FINRA_CLIENT_SECRET | Public/Test credentials limited to 10 GB data per month (credential deactivated until next month if exceeded) |
-| gdelt | The GDELT Project | news | READY | PASSED 2026-12-16 on Windows dev PC - returns 429 on bursts; space calls well beyond 5 s and back off on 429 | none | GDELT_MIN_INTERVAL_SECONDS | Unpublished; be polite (~1 request / 5 s used) |
+| gdelt | The GDELT Project | news | RESTRICTED | DOC API FAILED 2026-12-16 on Windows dev PC: HTTP 429 even after 45 s back-off (throttles this network). Raw 15-min files (data.gdeltproject.org/gdeltv2/lastupdate.txt, connector gdelt_files) PASSED - use those | none | GDELT_MIN_INTERVAL_SECONDS | Unpublished; be polite (~1 request / 5 s used) |
 | finnhub | Finnhub | news_and_market_data | RESTRICTED | NOT TESTED - needs key | X-Finnhub-Token header | FINNHUB_API_KEY | 60 API calls/minute (free) |
 | alpha_vantage | Alpha Vantage | news_and_market_data | RESTRICTED | NOT TESTED - needs key | apikey query parameter | ALPHA_VANTAGE_API_KEY | 25 requests/day (and ~5/min) |
 | marketaux | Marketaux | news | RESTRICTED | NOT TESTED - needs key | api_token query parameter | MARKETAUX_API_KEY | 100 requests/day, 3 articles per news request |
@@ -40,7 +40,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
 | cloudflare_pages | Cloudflare Pages | deployment | WAITING FOR ACCOUNT | NOT TESTED - nothing deployed | GitHub login |  | Pages Functions share Workers Free 100,000 requests/day |
 | ngrok | ngrok | dev_tooling | WAITING FOR ACCOUNT | NOT TESTED - only needed later for webhook testing | authtoken | NGROK_AUTHTOKEN | Monthly bandwidth/request quotas (see docs) |
 | finbert | ProsusAI/finbert (Hugging Face) | ai_model | PREPARED | NOT TESTED - download is manual (python -m models.download finbert) | none | FINBERT_MODEL_ID; HF_HOME | N/A locally |
-| ollama | Ollama | ai_runtime | NOT TESTED | NOT TESTED - awaiting inspection report / optional install | none (localhost) | OLLAMA_HOST; OLLAMA_MODEL | Hardware-bound |
+| ollama | Ollama | ai_runtime | READY | PASSED 2026-12-16 on Windows dev PC - Ollama 0.40.22 installed (hash + signature verified), API reachable; no model pulled yet | none (localhost) | OLLAMA_HOST; OLLAMA_MODEL | Hardware-bound |
 | mcp_fred | Federal Reserve Bank of St. Louis - FRED MCP Connector | mcp_dev_tool | PREPARED | NOT TESTED - add only if you want FRED inside Claude chats | Sign-in authorisation (Okta) - no FRED API key |  | UNVERIFIED |
 | mcp_supabase | Supabase (official MCP server) | mcp_dev_tool | PREPARED | NOT TESTED - needs Supabase project | Browser OAuth (default) or PAT for CI |  | N/A |
 | mcp_github | GitHub (official github-mcp-server) | mcp_dev_tool | RESTRICTED | NOT TESTED | PAT (local Docker) or OAuth/PAT (remote) | GITHUB_PAT | GitHub API limits |
@@ -71,7 +71,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - company_tickers.json lists CURRENT tickers only (survivorship-biased)
 
 ### alpaca - Alpaca Markets
-- **Status:** WAITING FOR ACCOUNT
+- **Status:** READY
 - **Docs:** https://docs.alpaca.markets/  |  **Register:** https://app.alpaca.markets/signup
 - **Base URL:** `https://paper-api.alpaca.markets (trading) | https://data.alpaca.markets (data)`
 - **Endpoints:**
@@ -120,7 +120,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Daily Treasury par yield curve lives on home.treasury.gov, not this API
 
 ### bea - U.S. Bureau of Economic Analysis
-- **Status:** WAITING FOR ACCOUNT
+- **Status:** READY
 - **Docs:** https://apps.bea.gov/api/signup/  |  **Register:** https://apps.bea.gov/api/signup/
 - **Base URL:** `https://apps.bea.gov/api/data`
 - **Endpoints:**
@@ -134,7 +134,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Values are latest vintage; no built-in vintage history (use ALFRED)
 
 ### bls - U.S. Bureau of Labor Statistics
-- **Status:** WAITING FOR ACCOUNT
+- **Status:** READY
 - **Docs:** https://www.bls.gov/developers/  |  **Register:** https://data.bls.gov/registrationEngine/
 - **Base URL:** `https://api.bls.gov/publicAPI/v2`
 - **Endpoints:**
@@ -199,7 +199,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Some datasets restricted to member firms
 
 ### gdelt - The GDELT Project
-- **Status:** READY
+- **Status:** RESTRICTED
 - **Docs:** https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/  |  **Register:** none
 - **Base URL:** `https://api.gdeltproject.org/api/v2`
 - **Endpoints:**
@@ -509,7 +509,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Trained on older financial news - evaluate on our labelled set
 
 ### ollama - Ollama
-- **Status:** NOT TESTED
+- **Status:** READY
 - **Docs:** https://github.com/ollama/ollama/blob/main/docs/api.md  |  **Register:** none
 - **Base URL:** `http://127.0.0.1:11434`
 - **Endpoints:**

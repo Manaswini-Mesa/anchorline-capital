@@ -31,6 +31,8 @@ class RestConnector:
     health_path: str | None = None
     health_params: dict[str, Any] = field(default_factory=dict)
     restricted_note: str = ""
+    check_retries: int = 0  # retries for check(); >0 for throttle-prone sources (GDELT)
+    retry_base_delay: float = 1.0  # first backoff wait in seconds; doubles each retry
     _limiter: RateLimiter | None = field(default=None, init=False, repr=False)
 
     @property
@@ -56,7 +58,8 @@ class RestConnector:
 
     def client(self, transport: httpx.BaseTransport | None = None, max_retries: int = 3) -> ApiClient:
         headers, _ = self._auth()
-        headers.setdefault("User-Agent", env("SEC_EDGAR_USER_AGENT", "AnchorlineCapital/0.1") or "")
+        # Neutral agent. The SEC contact line (name + email) is sent only to SEC (sec_edgar/connector.py).
+        headers.setdefault("User-Agent", "AnchorlineCapital/0.1 (research prototype)")
         return ApiClient(
             self.id,
             self.base_url,
@@ -64,6 +67,7 @@ class RestConnector:
             headers=headers,
             transport=transport,
             max_retries=max_retries,
+            retry_base_delay=self.retry_base_delay,
         )
 
     def get(
@@ -79,7 +83,9 @@ class RestConnector:
         if not self.health_path:
             return CheckResult(self.name, "skipped", "template only (not set up)")
         try:
-            r = self.get(self.health_path, transport=transport, max_retries=0, **self.health_params)
+            r = self.get(
+                self.health_path, transport=transport, max_retries=self.check_retries, **self.health_params
+            )
         except httpx.HTTPError as e:
             return CheckResult(self.name, "failed", type(e).__name__)
         if r.status_code == 200:
