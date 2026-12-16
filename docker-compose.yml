@@ -1,0 +1,38 @@
+# OPTIONAL local services (needs Docker Desktop). Nothing here is required for Phase 1.
+#   docker compose up -d db                       -> local Postgres 16 + pgvector (Supabase alternative)
+#   docker compose --profile queue up -d          -> + Redis
+#   docker compose --profile monitoring up -d     -> + Prometheus (9090) + Grafana (3001)
+# All ports bind to 127.0.0.1 only. Change the default passwords in your .env first.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: anchorline
+      POSTGRES_PASSWORD: ${LOCAL_PG_PASSWORD:-change-me-locally}
+      POSTGRES_DB: anchorline
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anchorline"]
+      interval: 10s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    profiles: ["queue"]
+    ports: ["127.0.0.1:6379:6379"]
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: ["monitoring"]
+    volumes: ["./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  grafana:
+    image: grafana/grafana-oss:latest
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${LOCAL_GRAFANA_PASSWORD:-change-me-locally}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes: ["./configs/grafana/provisioning:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3001:3000"]
+volumes:
+  pgdata:

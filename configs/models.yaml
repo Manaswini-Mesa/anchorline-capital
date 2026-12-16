@@ -1,0 +1,26 @@
+# AI/ML model configuration. Nothing here downloads automatically.
+# Download explicitly:  python -m models.download finbert
+sentiment:
+  primary:
+    id: finbert
+    provider: huggingface-local
+    repo: ProsusAI/finbert
+    revision: main            # pin to a commit SHA after first verified download
+    approx_disk_mb: 440
+    approx_ram_gb: 2
+    labels: [positive, negative, neutral]
+  fallback:
+    id: ollama-classifier
+    provider: ollama-local
+    model: llama3.2:3b
+    approx_disk_gb: 2.0
+    approx_ram_gb: 6
+llm:
+  primary: {provider: ollama-local, model: llama3.2:3b, temperature: 0.0, max_tokens: 800}
+  fallback: {provider: rules, note: "deterministic keyword rules - always available"}
+  paid_apis_allowed: false
+nlp:
+  spacy_model: en_core_web_sm   # ~13 MB
+tracking:
+  mlflow_uri: sqlite:///mlflow.db   # local file; telemetry disabled
+  log_inference: true            # models/inference_log -> data/reports/inference.jsonl

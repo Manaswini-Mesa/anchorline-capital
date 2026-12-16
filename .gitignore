@@ -1,0 +1,72 @@
+# ---------- Secrets (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+service-account*.json
+secrets/
+.mcp.json
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+frontend/.vercel
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# ---------- Data / models / logs (large or generated) ----------
+logs/
+*.log
+data/raw/*
+data/processed/*
+data/snapshots/*
+data/cache/*
+data/reports/*
+!data/**/.gitkeep
+models/weights/*
+!models/weights/.gitkeep
+mlruns/
+mlflow.db
+mlartifacts/
+.dvc/cache/
+audit/
+*.sqlite
+*.db
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ---------- Machine-specific setup reports ----------
+scripts/setup/*-report.txt
+
+# transfer archive
+ANCHORLINE-CAPITAL-phase1.zip
+scripts/setup/*-log.txt

@@ -1,0 +1,15 @@
+# Install AFTER requirements.txt, and only after: python scripts/setup/ml-hardware-check.py
+# 1) CPU-only PyTorch (~200 MB download, ~1 GB installed):
+#      pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 2) pip install -r requirements-ml.txt
+# 3) python -m spacy download en_core_web_sm   (~13 MB)
+# FinBERT (~440 MB) downloads ONLY when you run: python -m models.download finbert
+transformers>=4.46
+safetensors>=0.4
+scikit-learn>=1.5
+statsmodels>=0.14
+spacy>=3.8
+xgboost>=2.1
+lightgbm>=4.5
+mlflow-skinny>=2.17     # tracking client; full UI: pip install mlflow
+ollama>=0.4             # client for the local Ollama runtime

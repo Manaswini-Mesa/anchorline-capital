@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Synthetic Feed</title>
+<item><title>Synthetic item one</title><link>https://news.example.com/a?utm_source=x</link>
+<pubDate>Mon, 15 Dec 2026 13:30:00 GMT</pubDate><author>desk@example.com</author></item>
+<item><title>Synthetic item two</title><link>https://news.example.com/b</link>
+<pubDate>Mon, 15 Dec 2026 14:00:00 GMT</pubDate></item>
+</channel></rss>

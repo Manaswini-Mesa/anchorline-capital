@@ -1,0 +1,36 @@
+# =====================================================================
+# Scraper / feed ALLOWLIST. The fetcher refuses any domain that is not listed
+# here with status: approved AND terms_reviewed: true, and it always obeys robots.txt.
+# Add a source only after reading its Terms of Service + robots.txt and recording
+# the decision in docs/SCRAPING_POLICY.md. Phase 1: NOTHING is approved.
+# =====================================================================
+defaults:
+  min_interval_seconds: 2.0
+  timeout_seconds: 20
+  max_retries: 3
+  respect_robots: true
+  user_agent: "AnchorlineCapitalBot/0.1 (research; contact via SEC_EDGAR_USER_AGENT email)"
+  store_full_text: false
+
+sources:
+  - domain: www.sec.gov
+    purpose: "EDGAR Atom feed of new filings"
+    status: pending_review          # approved | pending_review | rejected
+    terms_reviewed: false
+    terms_url: https://www.sec.gov/os/accessing-edgar-data
+    commercial_reuse: "public filings - permitted"
+    store_full_text: true
+    min_interval_seconds: 0.125     # shares the 8 req/s SEC budget
+  - domain: www.nasdaqtrader.com
+    purpose: "Trade halt RSS + symbol directory"
+    status: pending_review
+    terms_reviewed: false
+    terms_url: https://www.nasdaqtrader.com/
+    commercial_reuse: UNVERIFIED
+    min_interval_seconds: 60        # Nasdaq asks: no more than once a minute
+  - domain: ir.example-company.example
+    purpose: "TEMPLATE - copy one entry per investor-relations site"
+    status: rejected
+    terms_reviewed: false
+    terms_url: ""
+    commercial_reuse: UNVERIFIED

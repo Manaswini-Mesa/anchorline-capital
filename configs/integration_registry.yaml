@@ -1,0 +1,1095 @@
+# =====================================================================
+# ANCHORLINE CAPITAL - INTEGRATION REGISTRY (single source of truth)
+# Generates: docs/integration_registry.json, docs/INTEGRATION_REGISTRY.md,
+#            docs/FREE_TIER_AND_LICENSING_REGISTER.md
+#   python scripts/build_registry.py
+# setup_status: READY | PREPARED | WAITING FOR ACCOUNT | WAITING FOR CREDENTIALS
+#               | RESTRICTED | UNAVAILABLE | NOT TESTED
+# connection_test_status: PASSED | FAILED | NOT TESTED  (+ note)
+# Anything not confirmed from an official source is written UNVERIFIED.
+# =====================================================================
+meta:
+  last_verified: "2026-12-16"
+  sandbox_note: >-
+    Connection tests could not run from the build sandbox (provider hosts are
+    blocked there). Every connection test is NOT TESTED until run on your PC with
+    `python scripts/check_connections.py`.
+
+integrations:
+# ------------------------------------------------------------------ FILINGS
+- id: sec_edgar
+  provider: U.S. Securities and Exchange Commission
+  category: filings
+  official_url: https://www.sec.gov/edgar
+  docs_url: https://www.sec.gov/edgar/sec-api-documentation
+  registration_url: none (no account; declare User-Agent)
+  auth: User-Agent header with name + contact email
+  base_url: https://data.sec.gov
+  endpoints:
+    - /submissions/CIK##########.json (filing history, tickers, former names, SIC)
+    - /api/xbrl/companyfacts/CIK##########.json
+    - /api/xbrl/companyconcept/CIK##########/{taxonomy}/{tag}.json
+    - /api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json
+    - https://www.sec.gov/files/company_tickers.json (ticker<->CIK)
+    - https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/ (filing archives)
+    - https://www.sec.gov/Archives/edgar/full-index/{year}/QTR{n}/ (historical indexes)
+    - https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip
+    - https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+    - https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&output=atom (RSS/Atom)
+  forms_supported: [10-K, 10-Q, 8-K, 20-F, "4", SC 13D, SC 13G, 13F-HR, "+ /A amendments"]
+  env_vars: [SEC_EDGAR_USER_AGENT]
+  free_tier: "Yes - fully free public data"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Max 10 requests/second total across all machines (we use 8/s)"
+  historical_coverage: "EDGAR electronic filings from 1994/1995; XBRL financial data from ~2009"
+  commercial_use: "Permitted (U.S. government public data)"
+  redistribution: "Permitted for public filings; respect fair-access policy"
+  storage: "Permitted"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED (sandbox blocked) - needs SEC_EDGAR_USER_AGENT with your real email"
+  alternative: "edgartools (open-source wrapper of the same data)"
+  known_limitations:
+    - "No API key, but non-compliant bots get IP-throttled"
+    - "Pre-1994 filings are paper only"
+    - "company_tickers.json lists CURRENT tickers only (survivorship-biased)"
+  point_in_time: "Yes - acceptanceDateTime = first public availability; XBRL facts carry 'filed' date"
+  survivorship_bias_free: "Filings: yes (all filers retained). Ticker map: no (current only)"
+  sources:
+    - https://www.sec.gov/edgar/searchedgar/accessing-edgar-data.htm
+    - https://www.sec.gov/edgar/sec-api-documentation
+
+# ------------------------------------------------------------------ BROKER / MARKET DATA
+- id: alpaca
+  provider: Alpaca Markets
+  category: broker_paper_trading_and_market_data
+  official_url: https://alpaca.markets/
+  docs_url: https://docs.alpaca.markets/
+  registration_url: https://app.alpaca.markets/signup
+  auth: API key ID + secret (PAPER keys only)
+  base_url: "https://paper-api.alpaca.markets (trading) | https://data.alpaca.markets (data)"
+  endpoints:
+    - GET /v2/account, /v2/positions, /v2/orders, /v2/orders/{id}, /v2/clock, /v2/calendar (read-only in Phase 1)
+    - GET /v2/stocks/bars, /v2/stocks/quotes, /v2/stocks/trades (feed=iex)
+    - GET /v1/corporate-actions
+    - wss://stream.data.alpaca.markets/v2/iex (real-time, max 30 symbols on free)
+  env_vars: [ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY, ALPACA_PAPER, ALPACA_BASE_URL, ALPACA_DATA_FEED]
+  free_tier: "Yes - Basic market-data plan is free and default for paper accounts"
+  credit_card: "No (paper-only account)"
+  billing_activation: "No"
+  rate_limits: "200 historical API calls/min; WebSocket 30 symbols"
+  historical_coverage: "Since 2016 (7+ years); free plan cannot query the latest 15 minutes of SIP data"
+  commercial_use: "UNVERIFIED for redistribution of market data to third parties - review Alpaca market-data terms"
+  redistribution: "UNVERIFIED - exchange data is normally non-redistributable without exchange agreements"
+  storage: "UNVERIFIED"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - needs paper keys"
+  alternative: "Yahoo/stooq-type sources are NOT recommended (terms); Tiingo/Polygon free tiers - evaluate separately"
+  known_limitations:
+    - "Free real-time = IEX exchange only (~a few % of volume), not the consolidated SIP tape"
+    - "IEX volumes/prices differ from SIP; backtests on IEX volume understate real volume"
+    - "SIP (all exchanges) requires Algo Trader Plus ($99/mo) - NOT used"
+    - "Code blocks live endpoints and exposes no order-submission functions"
+  point_in_time: "Bars are as-traded; corporate-action adjustment controlled by 'adjustment' param"
+  survivorship_bias_free: "UNVERIFIED (coverage of delisted symbols not confirmed)"
+  sources:
+    - https://docs.alpaca.markets/docs/about-market-data-api
+    - https://alpaca.markets/data
+    - https://docs.alpaca.markets/docs/market-data-faq
+
+# ------------------------------------------------------------------ MACRO
+- id: fred
+  provider: Federal Reserve Bank of St. Louis (FRED + ALFRED)
+  category: macroeconomic
+  official_url: https://fred.stlouisfed.org/
+  docs_url: https://fred.stlouisfed.org/docs/api/fred/
+  registration_url: https://fredaccount.stlouisfed.org/apikeys
+  auth: api_key query parameter (32-char)
+  base_url: https://api.stlouisfed.org/fred
+  endpoints:
+    - /series, /series/observations (rates, CPI, payrolls, unemployment, GDP, Treasury yields)
+    - /series/vintagedates and observations with realtime_start/realtime_end (ALFRED vintages)
+    - /release/dates, /releases/dates (data release dates)
+  starter_series: {fed_funds: DFF, cpi: CPIAUCSL, core_pce: PCEPILFE, payrolls: PAYEMS, unemployment: UNRATE, gdp: GDP, ust_2y: DGS2, ust_10y: DGS10}
+  env_vars: [FRED_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "120 requests/minute per key (we use 100)"
+  historical_coverage: "Series-dependent, often decades; ALFRED vintages for revision history"
+  commercial_use: "RESTRICTED - FRED terms: free for non-commercial, educational and personal use; third-party (copyrighted) series need owner permission"
+  redistribution: "Third-party copyrighted series may not be redistributed commercially without written permission"
+  storage: "Permitted for own use; check per-series copyright"
+  inactivity: "None known"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - needs FRED_API_KEY"
+  alternative: "Primary sources directly: BLS, BEA, Treasury, Fed DDP (public domain)"
+  known_limitations:
+    - "Default FRED returns latest revised values - NOT point-in-time; use ALFRED vintages for backtests"
+    - "Commercial use of Anchorline outputs needs licensing review"
+  point_in_time: "Yes via ALFRED realtime periods"
+  survivorship_bias_free: "N/A (macro series)"
+  sources:
+    - https://fred.stlouisfed.org/legal/terms_of_use.html
+    - https://fred.stlouisfed.org/docs/api/fred/realtime_period.html
+
+- id: treasury_fiscal_data
+  provider: U.S. Department of the Treasury - Fiscal Data
+  category: macroeconomic
+  official_url: https://fiscaldata.treasury.gov/
+  docs_url: https://fiscaldata.treasury.gov/api-documentation/
+  registration_url: none
+  auth: none
+  base_url: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
+  endpoints:
+    - /v2/accounting/od/debt_to_penny
+    - /v2/accounting/od/avg_interest_rates
+    - /v1/accounting/od/auctions_query
+    - /v1/accounting/od/rates_of_exchange
+    - /v1/accounting/dts/* (Daily Treasury Statement)
+  env_vars: []
+  free_tier: "Yes - no key"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "No fixed published limit; HTTP 429 when throttled (back off)"
+  historical_coverage: "Dataset-dependent (many from 2000s or earlier)"
+  commercial_use: "Permitted (U.S. government data) - UNVERIFIED wording, confirm on site"
+  redistribution: "Generally permitted (public domain) - UNVERIFIED"
+  storage: "Permitted"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED (sandbox blocked) - no key needed, run check on your PC"
+  alternative: "FRED mirrors many Treasury series"
+  known_limitations: ["Daily Treasury par yield curve lives on home.treasury.gov, not this API"]
+  point_in_time: "record_date per row; revisions possible"
+  survivorship_bias_free: "N/A"
+  sources: ["https://fiscaldata.treasury.gov/api-documentation/"]
+
+- id: bea
+  provider: U.S. Bureau of Economic Analysis
+  category: macroeconomic
+  official_url: https://www.bea.gov/data
+  docs_url: https://apps.bea.gov/api/signup/
+  registration_url: https://apps.bea.gov/api/signup/
+  auth: UserID query parameter
+  base_url: https://apps.bea.gov/api/data
+  endpoints: ["method=GetData&datasetname=NIPA (GDP, PCE)", "method=GetParameterValues", "method=GETDATASETLIST"]
+  env_vars: [BEA_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "100 requests/min, 100 MB/min, 30 errors/min"
+  historical_coverage: "NIPA tables back to 1929 (annual)"
+  commercial_use: "Public data; attribution text requested ('uses the BEA Data API but is not endorsed by BEA') - check terms"
+  redistribution: "Generally permitted - UNVERIFIED"
+  storage: "Permitted"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - needs BEA_API_KEY"
+  alternative: "FRED (GDP etc.) - with FRED's terms"
+  known_limitations: ["Values are latest vintage; no built-in vintage history (use ALFRED)"]
+  point_in_time: "No (latest revision)"
+  survivorship_bias_free: "N/A"
+  sources: ["https://apps.bea.gov/api/signup/"]
+
+- id: bls
+  provider: U.S. Bureau of Labor Statistics
+  category: macroeconomic
+  official_url: https://www.bls.gov/
+  docs_url: https://www.bls.gov/developers/
+  registration_url: https://data.bls.gov/registrationEngine/
+  auth: registrationkey in POST body (v2)
+  base_url: https://api.bls.gov/publicAPI/v2
+  endpoints: ["POST /timeseries/data/ (CPI CUUR0000SA0, unemployment LNS14000000, payrolls CES0000000001)"]
+  env_vars: [BLS_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "v2: 500 queries/day, 50 series/query, 20 years/query, 50 requests/10 s (v1 no key: 25/day)"
+  historical_coverage: "Series-dependent; 20 years per query"
+  commercial_use: "Public domain (U.S. government work)"
+  redistribution: "Permitted"
+  storage: "Permitted"
+  inactivity: "Registration must be renewed at least once a year"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - needs BLS_API_KEY"
+  alternative: "v1 (no key, 25 queries/day)"
+  known_limitations: ["No series catalogue via API; you must know series IDs", "Annual key renewal"]
+  point_in_time: "No (latest revision)"
+  survivorship_bias_free: "N/A"
+  sources: ["https://www.bls.gov/developers/api_faqs.htm"]
+
+- id: census
+  provider: U.S. Census Bureau
+  category: macroeconomic
+  official_url: https://www.census.gov/
+  docs_url: https://www.census.gov/data/developers.html
+  registration_url: https://api.census.gov/data/key_signup.html
+  auth: key query parameter
+  base_url: https://api.census.gov/data
+  endpoints: ["/timeseries/eits/* (economic indicators: retail sales, housing starts)", "/{year}/acs/*"]
+  env_vars: [CENSUS_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "50 variables/query; Census guidance conflicts: one page says 500 queries/IP/day without a key, the current Query Limits page says a key is required for all queries - get a key"
+  historical_coverage: "Dataset-dependent"
+  commercial_use: "Public data (attribution disclaimer requested)"
+  redistribution: "Permitted"
+  storage: "Permitted"
+  inactivity: "None known"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - needs CENSUS_API_KEY"
+  alternative: "FRED mirrors key Census indicators"
+  known_limitations: ["Key requirement wording is inconsistent across Census pages (UNVERIFIED which applies)"]
+  point_in_time: "No"
+  survivorship_bias_free: "N/A"
+  sources:
+    - https://www.census.gov/data/developers/guidance/api-user-guide.Query_Limits.html
+    - https://www.census.gov/data/developers/guidance/api-user-guide.Help_&_Contact_Us.html
+
+- id: federal_reserve_board
+  provider: Board of Governors of the Federal Reserve System
+  category: macroeconomic
+  official_url: https://www.federalreserve.gov/data.htm
+  docs_url: https://www.federalreserve.gov/datadownload/help/
+  registration_url: none
+  auth: none
+  base_url: https://www.federalreserve.gov/datadownload/
+  endpoints: ["Release packages (e.g. H.15 selected interest rates) as SDMX/XML ZIP", "Programmatic access recommended via FRED (DDP series mapped to FRED IDs)"]
+  env_vars: []
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "UNVERIFIED (no published limit)"
+  historical_coverage: "Release-dependent (H.15 decades)"
+  commercial_use: "Public data - UNVERIFIED wording"
+  redistribution: "UNVERIFIED"
+  storage: "Permitted"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED"
+  alternative: "FRED API (Fed's own guide points there)"
+  known_limitations: ["No REST API of its own; the Fed's July 2026 DDP notice points users to FRED or release XML files"]
+  point_in_time: "No"
+  survivorship_bias_free: "N/A"
+  sources: ["https://www.federalreserve.gov/data/ddp-fred-user-guide.htm", "https://www.federalreserve.gov/datadownload/Download.aspx?rel=H15"]
+
+- id: cftc_cot
+  provider: Commodity Futures Trading Commission
+  category: positioning
+  official_url: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
+  docs_url: https://dev.socrata.com/foundry/publicreporting.cftc.gov
+  registration_url: "none (optional Socrata app token)"
+  auth: none (optional X-App-Token)
+  base_url: https://publicreporting.cftc.gov/resource
+  endpoints: ["/{dataset_id}.json with SoQL ($where, $limit, $offset) - Legacy, Disaggregated, TFF datasets"]
+  env_vars: [CFTC_APP_TOKEN]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Socrata throttles anonymous requests; app token raises limits (exact numbers UNVERIFIED)"
+  historical_coverage: "Futures-only COT from 1986; options-and-futures from 1995"
+  commercial_use: "Public government data"
+  redistribution: "Permitted"
+  storage: "Permitted"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED (sandbox blocked)"
+  alternative: "Historical compressed files on cftc.gov"
+  known_limitations: ["Weekly (Tuesday positions released Friday 3:30 pm ET) - publication lag must be modelled"]
+  point_in_time: "Use release date (Friday), not as-of date (Tuesday)"
+  survivorship_bias_free: "N/A"
+  sources: ["https://www.cftc.gov/MarketReports/CommitmentsOfTraders/AboutTheCOTReports/index.htm"]
+
+- id: finra
+  provider: FINRA
+  category: short_interest_and_otc
+  official_url: https://www.finra.org/finra-data
+  docs_url: https://developer.finra.org/docs
+  registration_url: https://developer.finra.org (API Console via FINRA Gateway, Individual user)
+  auth: OAuth2 client credentials (Public credential)
+  base_url: https://api.finra.org
+  endpoints: ["/data/group/otcMarket/name/consolidatedShortInterest", "/data/group/otcMarket/name/regShoDaily (daily short-sale volume)"]
+  env_vars: [FINRA_CLIENT_ID, FINRA_CLIENT_SECRET]
+  free_tier: "Yes - Public credential type listed at $0/month"
+  credit_card: "UNVERIFIED (not indicated for Public credential)"
+  billing_activation: "No for Public credential (paid credential types exist - do NOT select them)"
+  rate_limits: "Public/Test credentials limited to 10 GB data per month (credential deactivated until next month if exceeded)"
+  historical_coverage: "Consolidated short interest: ~5 years; short-sale volume files beyond 365 days via download/API"
+  commercial_use: "Governed by FINRA API Terms of Service - UNVERIFIED for commercial redistribution"
+  redistribution: "UNVERIFIED"
+  storage: "UNVERIFIED"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED"
+  alternative: "FINRA downloadable daily short-sale volume files"
+  known_limitations: ["Short-sale VOLUME is not short INTEREST", "Some datasets restricted to member firms"]
+  point_in_time: "Short interest has settlement date and later publication date - use publication date"
+  survivorship_bias_free: "UNVERIFIED"
+  sources: ["https://developer.finra.org/fees/public", "https://developer.finra.org/support"]
+
+# ------------------------------------------------------------------ NEWS
+- id: gdelt
+  provider: The GDELT Project
+  category: news
+  official_url: https://www.gdeltproject.org/
+  docs_url: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
+  registration_url: none
+  auth: none
+  base_url: https://api.gdeltproject.org/api/v2
+  endpoints: ["/doc/doc?query=...&mode=artlist&format=json", "Raw 15-minute event/GKG files (data.gdeltproject.org)"]
+  env_vars: [GDELT_MIN_INTERVAL_SECONDS]
+  free_tier: "Yes - 100% free and open"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Unpublished; be polite (~1 request / 5 s used)"
+  historical_coverage: "Events back to 1979; DOC API rolling window (UNVERIFIED length)"
+  commercial_use: "Permitted - 'unlimited and unrestricted use for any academic, commercial, or governmental use'"
+  redistribution: "Permitted with citation + link to gdeltproject.org"
+  storage: "Permitted (GDELT metadata). Linked article text remains publishers' copyright"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED (sandbox blocked) - no key needed"
+  alternative: "Public RSS feeds"
+  known_limitations: ["Machine-coded; noisy and duplicative", "Article bodies are NOT included - only URLs/metadata"]
+  point_in_time: "DATEADDED / seendate = first seen by GDELT"
+  survivorship_bias_free: "N/A"
+  sources: ["https://gdeltproject.org/about"]
+
+- id: finnhub
+  provider: Finnhub
+  category: news_and_market_data
+  official_url: https://finnhub.io/
+  docs_url: https://finnhub.io/docs/api
+  registration_url: https://finnhub.io/register
+  auth: X-Finnhub-Token header
+  base_url: https://finnhub.io/api/v1
+  endpoints: [/quote, /company-news, /news, /calendar/earnings, /stock/profile2]
+  env_vars: [FINNHUB_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "60 API calls/minute (free)"
+  historical_coverage: "Limited on free; stock candles are premium (403 on free)"
+  commercial_use: "NOT permitted on free tier (personal use) - PROTOTYPE ONLY PENDING LICENSING REVIEW"
+  redistribution: "Not permitted on free tier"
+  storage: "UNVERIFIED"
+  inactivity: "UNVERIFIED"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - needs key"
+  alternative: "SEC EDGAR 8-K for company events; GDELT/RSS for news"
+  known_limitations: ["PROTOTYPE ONLY", "Never a sole dependency"]
+  point_in_time: "News 'datetime' = publish time"
+  survivorship_bias_free: "UNVERIFIED"
+  sources: ["https://finnhub.io/pricing"]
+
+- id: alpha_vantage
+  provider: Alpha Vantage
+  category: news_and_market_data
+  official_url: https://www.alphavantage.co/
+  docs_url: https://www.alphavantage.co/documentation/
+  registration_url: https://www.alphavantage.co/support/#api-key
+  auth: apikey query parameter
+  base_url: https://www.alphavantage.co/query
+  endpoints: ["function=NEWS_SENTIMENT", "function=EARNINGS_CALENDAR", "function=TIME_SERIES_DAILY (compact)"]
+  env_vars: [ALPHA_VANTAGE_API_KEY]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "25 requests/day (and ~5/min)"
+  historical_coverage: "Free outputs limited (compact = 100 points; some functions premium-only)"
+  commercial_use: "NOT permitted - terms grant personal, non-commercial use unless agreed otherwise"
+  redistribution: "Not permitted"
+  storage: "UNVERIFIED"
+  inactivity: "None stated"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - needs key"
+  alternative: "SEC + GDELT"
+  known_limitations: ["25/day is too small for scheduled use - cache aggressively"]
+  point_in_time: "time_published on news items"
+  survivorship_bias_free: "UNVERIFIED"
+  sources: ["https://www.alphavantage.co/support/", "https://alphavantage.co/terms_of_service"]
+
+- id: marketaux
+  provider: Marketaux
+  category: news
+  official_url: https://www.marketaux.com/
+  docs_url: https://www.marketaux.com/documentation
+  registration_url: https://www.marketaux.com/register
+  auth: api_token query parameter
+  base_url: https://api.marketaux.com/v1
+  endpoints: ["/news/all?symbols=...&filter_entities=true"]
+  env_vars: [MARKETAUX_API_KEY]
+  free_tier: "Yes"
+  credit_card: "UNVERIFIED (not requested on free sign-up per listing)"
+  billing_activation: "No"
+  rate_limits: "100 requests/day, 3 articles per news request"
+  historical_coverage: "UNVERIFIED for free plan"
+  commercial_use: "UNVERIFIED - read Marketaux terms before production use"
+  redistribution: "UNVERIFIED"
+  storage: "UNVERIFIED"
+  inactivity: "UNVERIFIED"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - needs key"
+  alternative: "GDELT"
+  known_limitations: ["3 articles/request = ~300 articles/day max"]
+  point_in_time: "published_at"
+  survivorship_bias_free: "N/A"
+  sources: ["https://marketaux.com/pricing"]
+
+- id: newsapi
+  provider: NewsAPI.org
+  category: news
+  official_url: https://newsapi.org/
+  docs_url: https://newsapi.org/docs
+  registration_url: https://newsapi.org/register
+  auth: X-Api-Key header
+  base_url: https://newsapi.org/v2
+  endpoints: [/everything, /top-headlines]
+  env_vars: [NEWSAPI_API_KEY]
+  free_tier: "Developer plan - development and testing only"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "100 requests/day; articles delayed 24 h; search up to 1 month old; CORS localhost only"
+  historical_coverage: "1 month on free"
+  commercial_use: "NOT permitted - cannot be used in staging or production, including internally"
+  redistribution: "Not permitted"
+  storage: "UNVERIFIED"
+  inactivity: "None stated"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - needs key"
+  alternative: "GDELT, RSS"
+  known_limitations: ["DEV-ONLY: must never feed the running platform"]
+  point_in_time: "publishedAt (but 24 h delayed delivery on free)"
+  survivorship_bias_free: "N/A"
+  sources: ["https://newsapi.org/pricing"]
+
+- id: newscatcher
+  provider: NewsCatcher
+  category: news
+  official_url: https://www.newscatcherapi.com/
+  docs_url: https://www.newscatcherapi.com/docs
+  registration_url: https://www.newscatcherapi.com/
+  auth: x-api-token header
+  base_url: https://v3-api.newscatcherapi.com/api
+  endpoints: [/search]
+  env_vars: [NEWSCATCHER_API_KEY]
+  free_tier: "No permanent free tier - free TRIAL only (10,000 calls, articles up to ~2 weeks old)"
+  credit_card: "UNVERIFIED"
+  billing_activation: "Paid plans required after trial"
+  rate_limits: "Trial: 1 call/second"
+  historical_coverage: "Trial: ~2 weeks"
+  commercial_use: "Paid plans only"
+  redistribution: "UNVERIFIED"
+  storage: "UNVERIFIED"
+  inactivity: "N/A"
+  setup_status: UNAVAILABLE
+  connection_test_status: "NOT TESTED - not set up (trial-only violates the no-paid-trials rule)"
+  alternative: "GDELT + RSS"
+  known_limitations: ["Template kept for future evaluation only"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://www.newscatcherapi.com/docs/v2/api-reference/overview/rate-limits-quotas"]
+
+- id: rss_and_ir_feeds
+  provider: Public RSS/Atom feeds, company investor-relations pages and press-release feeds
+  category: news
+  official_url: "per source"
+  docs_url: "per source"
+  registration_url: none
+  auth: none
+  base_url: "per source (configs/scraper_allowlist.yaml)"
+  endpoints: ["Feed URLs listed per approved source", "SEC Atom feed for new filings"]
+  env_vars: []
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Per-domain politeness limit (default 1 req / 2 s) enforced by the scraper framework"
+  historical_coverage: "Feeds show recent items only; no archive guarantee"
+  commercial_use: "PER SOURCE - must be reviewed and recorded before use"
+  redistribution: "Usually NOT permitted for article text; store metadata + link"
+  storage: "Metadata yes; full text only where terms allow"
+  inactivity: "N/A"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED - no sources approved yet"
+  alternative: "SEC 8-K (official corporate announcements)"
+  known_limitations: ["Each domain needs terms + robots review before it enters the allowlist"]
+  point_in_time: "pubDate / first-seen timestamp recorded"
+  survivorship_bias_free: "N/A"
+  sources: []
+
+# ------------------------------------------------------------------ REFERENCE / EVENTS
+- id: nasdaq_trader
+  provider: Nasdaq Trader (symbol directory + trade halt RSS)
+  category: reference_data
+  official_url: https://www.nasdaqtrader.com/
+  docs_url: https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs
+  registration_url: none
+  auth: none
+  base_url: https://www.nasdaqtrader.com
+  endpoints: ["/dynamic/SymDir/nasdaqlisted.txt", "/dynamic/SymDir/otherlisted.txt", "/rss.aspx?feed=tradehalts (current; &haltdate=mmddyyyy for history)"]
+  env_vars: []
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Halt RSS: do not query more than once a minute"
+  historical_coverage: "Symbol directory = current only; halts by date query"
+  commercial_use: "UNVERIFIED - check Nasdaq Trader terms"
+  redistribution: "UNVERIFIED"
+  storage: "UNVERIFIED"
+  inactivity: "None"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED (sandbox blocked)"
+  alternative: "SEC company_tickers.json; Alpaca /v2/assets"
+  known_limitations: ["Current listings only - not survivorship-bias-free"]
+  point_in_time: "File Creation Time row in each file"
+  survivorship_bias_free: "No"
+  sources: ["https://nasdaqtrader.com/Trader.aspx?id=TradeHaltRSS", "https://nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs"]
+
+- id: exchange_calendar
+  provider: exchange_calendars (open-source library) + Alpaca /v2/calendar
+  category: reference_data
+  official_url: https://github.com/gerrymanoim/exchange_calendars
+  docs_url: https://github.com/gerrymanoim/exchange_calendars
+  registration_url: none
+  auth: none
+  base_url: "local library (XNYS calendar)"
+  endpoints: ["xcals.get_calendar('XNYS')"]
+  env_vars: []
+  free_tier: "Yes (Apache-2.0)"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "N/A (offline)"
+  historical_coverage: "Holidays/early closes for decades; future years projected"
+  commercial_use: "Permitted (open-source licence)"
+  redistribution: "Permitted per licence"
+  storage: "N/A"
+  inactivity: "N/A"
+  setup_status: PREPARED
+  connection_test_status: "N/A (library) - unit-tested in sandbox"
+  alternative: "pandas_market_calendars; Alpaca calendar API"
+  known_limitations: ["Unscheduled closures must be added when announced"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://github.com/gerrymanoim/exchange_calendars"]
+
+# ------------------------------------------------------------------ DATABASE / STORAGE
+- id: supabase
+  provider: Supabase
+  category: database_auth_storage
+  official_url: https://supabase.com/
+  docs_url: https://supabase.com/docs
+  registration_url: https://supabase.com/dashboard/sign-up
+  auth: Project URL + anon key (client) / service-role key (server) / Postgres URL
+  base_url: https://<project-ref>.supabase.co
+  endpoints: ["Postgres (pooler)", "/auth/v1", "/storage/v1", "/rest/v1"]
+  env_vars: [SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, DATABASE_URL]
+  free_tier: "Yes - 2 active projects"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "500 MB database per project, 1 GB file storage, 5 GB egress, 50,000 MAU"
+  historical_coverage: "N/A"
+  commercial_use: "Allowed on free tier (UNVERIFIED wording - confirm in Supabase terms)"
+  redistribution: "N/A"
+  storage: "Your data"
+  inactivity: "Free projects are PAUSED after ~1 week of low activity (restorable from dashboard)"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - needs credentials"
+  alternative: "Local PostgreSQL + pgvector via docker-compose (included)"
+  known_limitations: ["No automatic backups on free", "500 MB fills quickly with tick/news data - keep bulk data in local Parquet"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://supabase.com/pricing", "https://supabase.com/docs/guides/platform/free-project-pausing"]
+
+# ------------------------------------------------------------------ NOTIFICATIONS / EMAIL
+- id: gmail_api
+  provider: Google (Gmail API + OAuth 2.0)
+  category: email
+  official_url: https://developers.google.com/gmail/api
+  docs_url: https://developers.google.com/gmail/api/quickstart/python
+  registration_url: https://console.cloud.google.com/
+  auth: OAuth 2.0 (least privilege scope gmail.send)
+  base_url: https://gmail.googleapis.com
+  endpoints: [users.messages.send]
+  env_vars: [GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_REDIRECT_URI, GMAIL_SCOPES]
+  free_tier: "Yes (API usage free within quotas)"
+  credit_card: "No for Gmail API; DO NOT enable billing on the Cloud project"
+  billing_activation: "No"
+  rate_limits: "Per-user sending limits of the Gmail account (UNVERIFIED exact numbers)"
+  historical_coverage: "N/A"
+  commercial_use: "Per Google APIs terms"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "Testing-mode OAuth refresh tokens can expire (UNVERIFIED duration)"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - template only; no scopes requested in Phase 1"
+  alternative: "Resend"
+  known_limitations: ["Restricted scopes need Google verification for public apps"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://developers.google.com/gmail/api"]
+
+- id: resend
+  provider: Resend
+  category: email
+  official_url: https://resend.com/
+  docs_url: https://resend.com/docs
+  registration_url: https://resend.com/signup
+  auth: Bearer API key
+  base_url: https://api.resend.com
+  endpoints: [POST /emails]
+  env_vars: [RESEND_API_KEY, EMAIL_FROM]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No (free plan pauses sending at the cap; no automatic overage)"
+  rate_limits: "100 emails/day, 3,000/month (sent + received count); domain limit per plan"
+  historical_coverage: "N/A"
+  commercial_use: "Permitted"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - template only"
+  alternative: "MailerSend, Gmail API"
+  known_limitations: ["Sending to others needs a verified domain you own"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://resend.com/docs/knowledge-base/account-quotas-and-limits"]
+
+- id: mailersend
+  provider: MailerSend
+  category: email
+  official_url: https://www.mailersend.com/
+  docs_url: https://developers.mailersend.com/
+  registration_url: https://www.mailersend.com/signup
+  auth: Bearer API token
+  base_url: https://api.mailersend.com/v1
+  endpoints: [POST /email]
+  env_vars: [MAILERSEND_API_KEY]
+  free_tier: "Yes - after account approval: 500 emails/month, 100/day"
+  credit_card: "UNVERIFIED for Free plan (Hobby $7 plan is paid - do NOT select)"
+  billing_activation: "No on Free (no overage allowed on Free)"
+  rate_limits: "500/month, 100/day"
+  historical_coverage: "N/A"
+  commercial_use: "Permitted"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - template only"
+  alternative: "Resend"
+  known_limitations: ["Sign-up page pushes a 14-day Professional trial - decline it"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://www.mailersend.com/help/plans-features-and-limits"]
+
+- id: telegram_bot
+  provider: Telegram Bot API
+  category: notifications
+  official_url: https://core.telegram.org/bots/api
+  docs_url: https://core.telegram.org/bots/faq
+  registration_url: "@BotFather in Telegram"
+  auth: bot token in URL path
+  base_url: https://api.telegram.org/bot<token>
+  endpoints: [sendMessage]
+  env_vars: [TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No (paid broadcasts are opt-in - do not enable)"
+  rate_limits: "~1 msg/s per chat, 20 msgs/min per group, ~30 msgs/s bulk"
+  historical_coverage: "N/A"
+  commercial_use: "Permitted within limits"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "None"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - template only"
+  alternative: "Discord webhook"
+  known_limitations: ["Token in URL - never log full URLs (handled by redaction)"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://core.telegram.org/bots/faq"]
+
+- id: discord
+  provider: Discord (webhooks / bot API)
+  category: notifications
+  official_url: https://discord.com/developers/docs/intro
+  docs_url: https://discord.com/developers/docs/topics/rate-limits
+  registration_url: "Server Settings > Integrations > Webhooks"
+  auth: webhook URL (contains secret token)
+  base_url: https://discord.com/api/webhooks
+  endpoints: ["POST /{id}/{token}"]
+  env_vars: [DISCORD_WEBHOOK_URL]
+  free_tier: "Yes"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Global 50 requests/s per bot; webhooks have per-route limits (read headers)"
+  historical_coverage: "N/A"
+  commercial_use: "Per Discord developer terms"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "None"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - template only"
+  alternative: "Telegram"
+  known_limitations: ["Webhook URL is a secret - store in .env"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://docs.discord.com/developers/topics/rate-limits"]
+
+- id: supabase_auth
+  provider: Supabase Auth
+  category: authentication
+  official_url: https://supabase.com/auth
+  docs_url: https://supabase.com/docs/guides/auth
+  registration_url: https://supabase.com/dashboard/sign-up
+  auth: anon key + RLS
+  base_url: https://<project-ref>.supabase.co/auth/v1
+  endpoints: ["/signup", "/token", "/user"]
+  env_vars: [SUPABASE_URL, SUPABASE_ANON_KEY]
+  free_tier: "Yes (50,000 MAU)"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Supabase project limits"
+  historical_coverage: "N/A"
+  commercial_use: "See Supabase"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "Project pausing applies"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED"
+  alternative: "Local auth deferred"
+  known_limitations: ["Enable RLS on every table before exposing anon key"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://supabase.com/pricing"]
+
+# ------------------------------------------------------------------ MONITORING / DEPLOY / DEV TOOLS
+- id: sentry
+  provider: Sentry
+  category: monitoring
+  official_url: https://sentry.io/
+  docs_url: https://docs.sentry.io/platforms/python/integrations/fastapi/
+  registration_url: https://sentry.io/signup/
+  auth: DSN
+  base_url: "per-project DSN"
+  endpoints: ["SDK ingestion"]
+  env_vars: [SENTRY_DSN]
+  free_tier: "Yes - Developer plan (1 user, 5,000 errors/month)"
+  credit_card: "No (Business trial offered - decline)"
+  billing_activation: "No"
+  rate_limits: "5K errors/month on Developer"
+  historical_coverage: "N/A"
+  commercial_use: "Permitted"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "UNVERIFIED"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - SDK wired, disabled until SENTRY_DSN set"
+  alternative: "Local logs + Prometheus alerts; self-hosted GlitchTip"
+  known_limitations: ["Single user on free"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://sentry.io/pricing/"]
+
+- id: prometheus_grafana
+  provider: Prometheus + Grafana (self-hosted OSS) / Grafana Cloud Free
+  category: monitoring
+  official_url: https://grafana.com/
+  docs_url: https://prometheus.io/docs/
+  registration_url: "none for self-hosted; https://grafana.com/auth/sign-up for Cloud"
+  auth: none locally
+  base_url: "http://localhost:9090 (Prometheus), http://localhost:3001 (Grafana) via docker compose --profile monitoring"
+  endpoints: ["Backend exposes /metrics"]
+  env_vars: []
+  free_tier: "OSS free; Grafana Cloud Free: 10k metric series, 50 GB logs, 14-day retention, no card"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "N/A"
+  historical_coverage: "N/A"
+  commercial_use: "OSS licences (AGPL for Grafana) / Cloud terms"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "UNVERIFIED for Cloud"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED - needs Docker on your PC"
+  alternative: "Grafana Cloud Free"
+  known_limitations: ["Requires Docker Desktop (optional component)"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://grafana.com/pricing/"]
+
+- id: github
+  provider: GitHub (repo, CLI, Actions)
+  category: dev_tooling
+  official_url: https://github.com/
+  docs_url: https://docs.github.com/
+  registration_url: https://github.com/signup
+  auth: gh auth login (browser OAuth)
+  base_url: https://api.github.com
+  endpoints: ["git push/pull", "Actions CI (.github/workflows/ci.yml)"]
+  env_vars: []
+  free_tier: "Yes - GitHub Free: unlimited private repos, 2,000 Actions minutes/month for private repos (public repos free)"
+  credit_card: "No"
+  billing_activation: "No - but keep Actions spending limit at $0"
+  rate_limits: "2,000 min/month private; Windows/macOS runners consume minutes faster"
+  historical_coverage: "N/A"
+  commercial_use: "Permitted"
+  redistribution: "N/A"
+  storage: "500 MB packages/artifacts on Free"
+  inactivity: "None"
+  setup_status: NOT TESTED
+  connection_test_status: "NOT TESTED - awaiting your inspection report (gh/git presence)"
+  alternative: "GitLab Free"
+  known_limitations: ["CI uses ubuntu-latest only to conserve minutes"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://docs.github.com/en/billing/concepts/product-billing/github-actions"]
+
+- id: vercel
+  provider: Vercel
+  category: deployment
+  official_url: https://vercel.com/
+  docs_url: https://vercel.com/docs/plans/hobby
+  registration_url: https://vercel.com/signup
+  auth: GitHub login
+  base_url: N/A
+  endpoints: []
+  env_vars: []
+  free_tier: "Hobby - free"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Hobby usage caps; exceeding can pause the team until 30 days pass"
+  historical_coverage: "N/A"
+  commercial_use: "NOT permitted - Hobby is restricted to non-commercial personal use"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "N/A"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - nothing deployed (by design)"
+  alternative: "Cloudflare Pages (free tier, commercial use not restricted in its plan text - UNVERIFIED)"
+  known_limitations: ["Personal/non-commercial only"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://vercel.com/docs/limits/fair-use-guidelines"]
+
+- id: render
+  provider: Render
+  category: deployment
+  official_url: https://render.com/
+  docs_url: https://render.com/docs/free
+  registration_url: https://dashboard.render.com/register
+  auth: GitHub login
+  base_url: N/A
+  endpoints: []
+  env_vars: []
+  free_tier: "Free web services + free Postgres"
+  credit_card: "UNVERIFIED"
+  billing_activation: "No for free instances"
+  rate_limits: "Free web service spins down after 15 min without traffic (~1 min cold start); free Postgres 1 GB and expires after 30 days; background workers and cron jobs have NO free plan"
+  historical_coverage: "N/A"
+  commercial_use: "UNVERIFIED"
+  redistribution: "N/A"
+  storage: "Ephemeral filesystem"
+  inactivity: "Sleeps after 15 min idle"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED - nothing deployed"
+  alternative: "Run workers locally on your PC during prototyping"
+  known_limitations: ["Cannot host always-on schedulers/workers for free", "Keep-alive pinging is discouraged by Render"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://render.com/docs/free", "https://render.com/articles/do-render-apps-sleep-or-have-cold-starts"]
+
+- id: cloudflare_pages
+  provider: Cloudflare Pages
+  category: deployment
+  official_url: https://pages.cloudflare.com/
+  docs_url: https://developers.cloudflare.com/pages/platform/limits/
+  registration_url: https://dash.cloudflare.com/sign-up
+  auth: GitHub login
+  base_url: N/A
+  endpoints: []
+  env_vars: []
+  free_tier: "Yes - 500 builds/month, 1 concurrent build, unlimited static requests/bandwidth"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Pages Functions share Workers Free 100,000 requests/day"
+  historical_coverage: "N/A"
+  commercial_use: "UNVERIFIED (no non-commercial clause found in plan text)"
+  redistribution: "N/A"
+  storage: "20,000 files/site"
+  inactivity: "None known"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - nothing deployed"
+  alternative: "Vercel Hobby (non-commercial)"
+  known_limitations: ["Next.js SSR needs the OpenNext/Workers adapter"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://developers.cloudflare.com/pages/platform/limits/"]
+
+- id: ngrok
+  provider: ngrok
+  category: dev_tooling
+  official_url: https://ngrok.com/
+  docs_url: https://ngrok.com/docs/pricing-limits/free-plan-limits
+  registration_url: https://dashboard.ngrok.com/signup
+  auth: authtoken
+  base_url: N/A
+  endpoints: []
+  env_vars: [NGROK_AUTHTOKEN]
+  free_tier: "Yes - 1 user, 1 dev domain, interstitial page on browser traffic"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "Monthly bandwidth/request quotas (see docs)"
+  historical_coverage: "N/A"
+  commercial_use: "Dev use"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "N/A"
+  setup_status: WAITING FOR ACCOUNT
+  connection_test_status: "NOT TESTED - only needed later for webhook testing"
+  alternative: "Cloudflare Tunnel (free)"
+  known_limitations: ["Exposes your localhost publicly - never tunnel the backend with real credentials loaded"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://ngrok.com/docs/pricing-limits/free-plan-limits"]
+
+# ------------------------------------------------------------------ AI MODELS
+- id: finbert
+  provider: ProsusAI/finbert (Hugging Face)
+  category: ai_model
+  official_url: https://huggingface.co/ProsusAI/finbert
+  docs_url: https://huggingface.co/ProsusAI/finbert
+  registration_url: "none (public model)"
+  auth: none
+  base_url: https://huggingface.co
+  endpoints: ["Local inference via transformers pipeline"]
+  env_vars: [FINBERT_MODEL_ID, HF_HOME]
+  free_tier: "Yes - local model"
+  credit_card: "No"
+  billing_activation: "No (never use paid HF Inference Endpoints)"
+  rate_limits: "N/A locally"
+  historical_coverage: "N/A"
+  commercial_use: "Check model card licence before commercial use (UNVERIFIED here)"
+  redistribution: "Per licence"
+  storage: "~440 MB"
+  inactivity: "N/A"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED - download is manual (python -m models.download finbert)"
+  alternative: "Ollama local LLM for classification"
+  known_limitations: ["English only", "Trained on older financial news - evaluate on our labelled set"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://huggingface.co/ProsusAI/finbert"]
+
+- id: ollama
+  provider: Ollama
+  category: ai_runtime
+  official_url: https://ollama.com/
+  docs_url: https://github.com/ollama/ollama/blob/main/docs/api.md
+  registration_url: none
+  auth: none (localhost)
+  base_url: http://127.0.0.1:11434
+  endpoints: [/api/tags, /api/generate, /api/chat]
+  env_vars: [OLLAMA_HOST, OLLAMA_MODEL]
+  free_tier: "Yes - local"
+  credit_card: "No"
+  billing_activation: "No (ignore any cloud/hosted offerings)"
+  rate_limits: "Hardware-bound"
+  historical_coverage: "N/A"
+  commercial_use: "Runtime MIT; each MODEL has its own licence - check before use"
+  redistribution: "Per model licence"
+  storage: "2-5 GB per small model"
+  inactivity: "N/A"
+  setup_status: NOT TESTED
+  connection_test_status: "NOT TESTED - awaiting inspection report / optional install"
+  alternative: "FinBERT + rules"
+  known_limitations: ["Needs ~6-8 GB RAM for 3B models"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://ollama.com/"]
+
+# ------------------------------------------------------------------ MCP (DEVELOPMENT TOOLS ONLY)
+- id: mcp_fred
+  provider: Federal Reserve Bank of St. Louis - FRED MCP Connector
+  category: mcp_dev_tool
+  official_url: https://fred.stlouisfed.org/help/data/connecting-fred-to-ai-services/fred-mcp-connector
+  docs_url: https://fred.stlouisfed.org/help/data/connecting-fred-to-ai-services/fred-mcp-connector
+  registration_url: "Sign up at connect time (separate free FRED MCP account)"
+  auth: Sign-in authorisation (Okta) - no FRED API key
+  base_url: https://mcp.stlouisfed.org
+  endpoints: ["search series, series metadata, observations, download link, graph"]
+  env_vars: []
+  free_tier: "Yes (free account)"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "UNVERIFIED"
+  historical_coverage: "As FRED"
+  commercial_use: "FRED terms apply"
+  redistribution: "FRED terms apply"
+  storage: "N/A"
+  inactivity: "UNVERIFIED"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED - add only if you want FRED inside Claude chats"
+  alternative: "Our own FRED connector"
+  known_limitations: ["Development/research aid only - never part of the production pipeline"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://fred.stlouisfed.org/help/data/connecting-fred-to-ai-services/fred-mcp-connector"]
+
+- id: mcp_supabase
+  provider: Supabase (official MCP server)
+  category: mcp_dev_tool
+  official_url: https://github.com/supabase/mcp
+  docs_url: https://supabase.com/docs/guides/getting-started/mcp
+  registration_url: "Supabase account"
+  auth: Browser OAuth (default) or PAT for CI
+  base_url: "https://mcp.supabase.com/mcp?project_ref=<id>&read_only=true"
+  endpoints: ["DB, docs, logs tools"]
+  env_vars: []
+  free_tier: "Yes with Supabase Free"
+  credit_card: "No"
+  billing_activation: "No"
+  rate_limits: "N/A"
+  historical_coverage: "N/A"
+  commercial_use: "N/A"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "N/A"
+  setup_status: PREPARED
+  connection_test_status: "NOT TESTED - needs Supabase project"
+  alternative: "None needed"
+  known_limitations: ["Use read_only=true and project_ref scoping", "Prompt-injection risk: keep manual tool approval on; never point at production data"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://supabase.com/docs/guides/getting-started/mcp"]
+
+- id: mcp_github
+  provider: GitHub (official github-mcp-server)
+  category: mcp_dev_tool
+  official_url: https://github.com/github/github-mcp-server
+  docs_url: https://github.com/github/github-mcp-server
+  registration_url: "GitHub account + fine-grained PAT"
+  auth: PAT (local Docker) or OAuth/PAT (remote)
+  base_url: "https://api.githubcopilot.com/mcp/ (remote) or ghcr.io/github/github-mcp-server (local Docker)"
+  endpoints: ["Toolsets: repos, issues, pull_requests, actions (use --read-only)"]
+  env_vars: [GITHUB_PAT]
+  free_tier: "Local Docker server: free. Remote endpoint: may require a Copilot subscription (UNVERIFIED)"
+  credit_card: "No for local"
+  billing_activation: "No"
+  rate_limits: "GitHub API limits"
+  historical_coverage: "N/A"
+  commercial_use: "MIT licence"
+  redistribution: "N/A"
+  storage: "N/A"
+  inactivity: "N/A"
+  setup_status: RESTRICTED
+  connection_test_status: "NOT TESTED"
+  alternative: "gh CLI (Claude Code can call it directly)"
+  known_limitations: ["Local server needs Docker", "Use fine-grained PAT scoped to this repo, read-only by default"]
+  point_in_time: "N/A"
+  survivorship_bias_free: "N/A"
+  sources: ["https://github.com/github/github-mcp-server"]

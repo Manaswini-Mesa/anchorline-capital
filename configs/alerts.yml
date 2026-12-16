@@ -1,0 +1,16 @@
+# Prometheus alert rules (load later via rule_files). Thresholds are starting points.
+groups:
+  - name: anchorline
+    rules:
+      - alert: BackendDatabaseDown
+        expr: anchorline_db_up == 0
+        for: 10m
+      - alert: DataStale
+        expr: anchorline_data_age_seconds{dataset="daily_bars"} > 2 * 86400
+        for: 1h
+      - alert: WorkerHeartbeatMissing
+        expr: time() - anchorline_worker_heartbeat_timestamp > 3600
+        for: 15m
+      - alert: ApiErrorsSpiking
+        expr: sum(rate(anchorline_api_calls_total{status=~"4..|5..|transport_error"}[15m])) by (source) > 0.2
+        for: 15m

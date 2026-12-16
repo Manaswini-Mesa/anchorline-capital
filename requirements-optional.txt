@@ -1,0 +1,22 @@
+# Optional - install only when the feature is needed.
+# ---- Browser-based extraction (needs ~300 MB browser: python -m playwright install chromium) ----
+playwright>=1.48
+scrapy>=2.11
+# crawl4ai>=0.4          # optional; pulls Playwright + many deps - evaluate first
+# ---- Data versioning ----
+dvc>=3.55                # large dependency tree; keep separate
+# ---- Queues / orchestration (Phase 2+) ----
+redis>=5.2
+celery>=5.4              # Windows: needs --pool=solo; prefer APScheduler locally
+# prefect>=3.1
+# dagster>=1.9
+# apache-airflow: NOT supported on native Windows (WSL2/Docker only) - not installed
+# ---- Email / notifications ----
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+resend>=2.4
+# ---- Observability ----
+opentelemetry-sdk>=1.28
+opentelemetry-instrumentation-fastapi>=0.49b0
+# ---- Security scanning (or run via CI) ----
+# semgrep: limited native-Windows support -> runs in GitHub Actions CI / WSL2

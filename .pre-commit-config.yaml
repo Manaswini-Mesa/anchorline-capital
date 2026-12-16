@@ -1,0 +1,43 @@
+# Hooks run as 'python -m <module>' because Windows Smart App Control blocks pip's unsigned .exe launchers.
+# Install once (after `git init`):  .venv\Scripts\pre-commit install
+# Runs on every commit: lint/format, secret scanning, big-file and private-key checks.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        entry: python -m pre_commit_hooks.check_added_large_files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+        entry: python -m pre_commit_hooks.detect_private_key
+      - id: check-yaml
+        entry: python -m pre_commit_hooks.check_yaml
+      - id: check-json
+        entry: python -m pre_commit_hooks.check_json
+        exclude: ^frontend/tsconfig\.json$
+      - id: end-of-file-fixer
+        entry: python -m pre_commit_hooks.end_of_file_fixer
+      - id: trailing-whitespace
+        entry: python -m pre_commit_hooks.trailing_whitespace_fixer
+      - id: check-merge-conflict
+        entry: python -m pre_commit_hooks.check_merge_conflict
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7   # keep in step with the ruff version in requirements
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        entry: python -m detect_secrets.pre_commit_hook
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: (package-lock\.json|\.secrets\.baseline|\.tsbuildinfo$|favicon\.ico)$
+  - repo: local
+    hooks:
+      - id: block-env-files
+        name: block .env files
+        entry: "Refusing to commit a .env file - secrets belong only in your local .env"
+        language: fail
+        files: (^|/)\.env($|\.(?!example$))
