@@ -9,21 +9,21 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
 | sec_edgar | U.S. Securities and Exchange Commission | filings | PREPARED | NOT TESTED (sandbox blocked) - needs SEC_EDGAR_USER_AGENT with your real email | User-Agent header with name + contact email | SEC_EDGAR_USER_AGENT | Max 10 requests/second total across all machines (we use 8/s) |
 | alpaca | Alpaca Markets | broker_paper_trading_and_market_data | WAITING FOR ACCOUNT | NOT TESTED - needs paper keys | API key ID + secret (PAPER keys only) | ALPACA_API_KEY_ID; ALPACA_API_SECRET_KEY; ALPACA_PAPER; ALPACA_BASE_URL; ALPACA_DATA_FEED | 200 historical API calls/min; WebSocket 30 symbols |
 | fred | Federal Reserve Bank of St. Louis (FRED + ALFRED) | macroeconomic | RESTRICTED | NOT TESTED - needs FRED_API_KEY | api_key query parameter (32-char) | FRED_API_KEY | 120 requests/minute per key (we use 100) |
-| treasury_fiscal_data | U.S. Department of the Treasury - Fiscal Data | macroeconomic | PREPARED | NOT TESTED (sandbox blocked) - no key needed, run check on your PC | none |  | No fixed published limit; HTTP 429 when throttled (back off) |
+| treasury_fiscal_data | U.S. Department of the Treasury - Fiscal Data | macroeconomic | READY | PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; no key) | none |  | No fixed published limit; HTTP 429 when throttled (back off) |
 | bea | U.S. Bureau of Economic Analysis | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs BEA_API_KEY | UserID query parameter | BEA_API_KEY | 100 requests/min, 100 MB/min, 30 errors/min |
 | bls | U.S. Bureau of Labor Statistics | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs BLS_API_KEY | registrationkey in POST body (v2) | BLS_API_KEY | v2: 500 queries/day, 50 series/query, 20 years/query, 50 requests/10 s (v1 no key: 25/day) |
 | census | U.S. Census Bureau | macroeconomic | WAITING FOR ACCOUNT | NOT TESTED - needs CENSUS_API_KEY | key query parameter | CENSUS_API_KEY | 50 variables/query; Census guidance conflicts: one page says 500 queries/IP/day without a key, the current Query Limits page says a key is required for all queries - get a key |
 | federal_reserve_board | Board of Governors of the Federal Reserve System | macroeconomic | PREPARED | NOT TESTED | none |  | UNVERIFIED (no published limit) |
-| cftc_cot | Commodity Futures Trading Commission | positioning | PREPARED | NOT TESTED (sandbox blocked) | none (optional X-App-Token) | CFTC_APP_TOKEN | Socrata throttles anonymous requests; app token raises limits (exact numbers UNVERIFIED) |
+| cftc_cot | Commodity Futures Trading Commission | positioning | READY | PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; dataset id 6dca-aqww OK) | none (optional X-App-Token) | CFTC_APP_TOKEN | Socrata throttles anonymous requests; app token raises limits (exact numbers UNVERIFIED) |
 | finra | FINRA | short_interest_and_otc | WAITING FOR ACCOUNT | NOT TESTED | OAuth2 client credentials (Public credential) | FINRA_CLIENT_ID; FINRA_CLIENT_SECRET | Public/Test credentials limited to 10 GB data per month (credential deactivated until next month if exceeded) |
-| gdelt | The GDELT Project | news | PREPARED | NOT TESTED (sandbox blocked) - no key needed | none | GDELT_MIN_INTERVAL_SECONDS | Unpublished; be polite (~1 request / 5 s used) |
+| gdelt | The GDELT Project | news | READY | PASSED 2026-12-16 on Windows dev PC - returns 429 on bursts; space calls well beyond 5 s and back off on 429 | none | GDELT_MIN_INTERVAL_SECONDS | Unpublished; be polite (~1 request / 5 s used) |
 | finnhub | Finnhub | news_and_market_data | RESTRICTED | NOT TESTED - needs key | X-Finnhub-Token header | FINNHUB_API_KEY | 60 API calls/minute (free) |
 | alpha_vantage | Alpha Vantage | news_and_market_data | RESTRICTED | NOT TESTED - needs key | apikey query parameter | ALPHA_VANTAGE_API_KEY | 25 requests/day (and ~5/min) |
 | marketaux | Marketaux | news | RESTRICTED | NOT TESTED - needs key | api_token query parameter | MARKETAUX_API_KEY | 100 requests/day, 3 articles per news request |
 | newsapi | NewsAPI.org | news | RESTRICTED | NOT TESTED - needs key | X-Api-Key header | NEWSAPI_API_KEY | 100 requests/day; articles delayed 24 h; search up to 1 month old; CORS localhost only |
 | newscatcher | NewsCatcher | news | UNAVAILABLE | NOT TESTED - not set up (trial-only violates the no-paid-trials rule) | x-api-token header | NEWSCATCHER_API_KEY | Trial: 1 call/second |
 | rss_and_ir_feeds | Public RSS/Atom feeds, company investor-relations pages and press-release feeds | news | PREPARED | NOT TESTED - no sources approved yet | none |  | Per-domain politeness limit (default 1 req / 2 s) enforced by the scraper framework |
-| nasdaq_trader | Nasdaq Trader (symbol directory + trade halt RSS) | reference_data | PREPARED | NOT TESTED (sandbox blocked) | none |  | Halt RSS: do not query more than once a minute |
+| nasdaq_trader | Nasdaq Trader (symbol directory + trade halt RSS) | reference_data | READY | PASSED 2026-12-16 on Windows dev PC (symbol directory reachable) | none |  | Halt RSS: do not query more than once a minute |
 | exchange_calendar | exchange_calendars (open-source library) + Alpaca /v2/calendar | reference_data | PREPARED | N/A (library) - unit-tested in sandbox | none |  | N/A (offline) |
 | supabase | Supabase | database_auth_storage | WAITING FOR ACCOUNT | NOT TESTED - needs credentials | Project URL + anon key (client) / service-role key (server) / Postgres URL | SUPABASE_URL; SUPABASE_ANON_KEY; SUPABASE_SERVICE_ROLE_KEY; DATABASE_URL | 500 MB database per project, 1 GB file storage, 5 GB egress, 50,000 MAU |
 | gmail_api | Google (Gmail API + OAuth 2.0) | email | WAITING FOR ACCOUNT | NOT TESTED - template only; no scopes requested in Phase 1 | OAuth 2.0 (least privilege scope gmail.send) | GOOGLE_OAUTH_CLIENT_ID; GOOGLE_OAUTH_CLIENT_SECRET; GOOGLE_OAUTH_REDIRECT_URI; GMAIL_SCOPES | Per-user sending limits of the Gmail account (UNVERIFIED exact numbers) |
@@ -33,8 +33,8 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
 | discord | Discord (webhooks / bot API) | notifications | WAITING FOR ACCOUNT | NOT TESTED - template only | webhook URL (contains secret token) | DISCORD_WEBHOOK_URL | Global 50 requests/s per bot; webhooks have per-route limits (read headers) |
 | supabase_auth | Supabase Auth | authentication | WAITING FOR ACCOUNT | NOT TESTED | anon key + RLS | SUPABASE_URL; SUPABASE_ANON_KEY | Supabase project limits |
 | sentry | Sentry | monitoring | WAITING FOR ACCOUNT | NOT TESTED - SDK wired, disabled until SENTRY_DSN set | DSN | SENTRY_DSN | 5K errors/month on Developer |
-| prometheus_grafana | Prometheus + Grafana (self-hosted OSS) / Grafana Cloud Free | monitoring | PREPARED | NOT TESTED - needs Docker on your PC | none locally |  | N/A |
-| github | GitHub (repo, CLI, Actions) | dev_tooling | NOT TESTED | NOT TESTED - awaiting your inspection report (gh/git presence) | gh auth login (browser OAuth) |  | 2,000 min/month private; Windows/macOS runners consume minutes faster |
+| prometheus_grafana | Prometheus + Grafana (self-hosted OSS) / Grafana Cloud Free | monitoring | PREPARED | NOT TESTED - Docker Desktop not installed (skipped: only ~19 GB free on C:) | none locally |  | N/A |
+| github | GitHub (repo, CLI, Actions) | dev_tooling | READY | PASSED 2026-12-16 on Windows dev PC - gh 2.101.0 logged in; local repo + first commit; NOT pushed (no remote yet) | gh auth login (browser OAuth) |  | 2,000 min/month private; Windows/macOS runners consume minutes faster |
 | vercel | Vercel | deployment | RESTRICTED | NOT TESTED - nothing deployed (by design) | GitHub login |  | Hobby usage caps; exceeding can pause the team until 30 days pass |
 | render | Render | deployment | RESTRICTED | NOT TESTED - nothing deployed | GitHub login |  | Free web service spins down after 15 min without traffic (~1 min cold start); free Postgres 1 GB and expires after 30 days; background workers and cron jobs have NO free plan |
 | cloudflare_pages | Cloudflare Pages | deployment | WAITING FOR ACCOUNT | NOT TESTED - nothing deployed | GitHub login |  | Pages Functions share Workers Free 100,000 requests/day |
@@ -104,7 +104,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Commercial use of Anchorline outputs needs licensing review
 
 ### treasury_fiscal_data - U.S. Department of the Treasury - Fiscal Data
-- **Status:** PREPARED
+- **Status:** READY
 - **Docs:** https://fiscaldata.treasury.gov/api-documentation/  |  **Register:** none
 - **Base URL:** `https://api.fiscaldata.treasury.gov/services/api/fiscal_service`
 - **Endpoints:**
@@ -173,7 +173,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - No REST API of its own; the Fed's July 2026 DDP notice points users to FRED or release XML files
 
 ### cftc_cot - Commodity Futures Trading Commission
-- **Status:** PREPARED
+- **Status:** READY
 - **Docs:** https://dev.socrata.com/foundry/publicreporting.cftc.gov  |  **Register:** none (optional Socrata app token)
 - **Base URL:** `https://publicreporting.cftc.gov/resource`
 - **Endpoints:**
@@ -199,7 +199,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Some datasets restricted to member firms
 
 ### gdelt - The GDELT Project
-- **Status:** PREPARED
+- **Status:** READY
 - **Docs:** https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/  |  **Register:** none
 - **Base URL:** `https://api.gdeltproject.org/api/v2`
 - **Endpoints:**
@@ -294,7 +294,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Each domain needs terms + robots review before it enters the allowlist
 
 ### nasdaq_trader - Nasdaq Trader (symbol directory + trade halt RSS)
-- **Status:** PREPARED
+- **Status:** READY
 - **Docs:** https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs  |  **Register:** none
 - **Base URL:** `https://www.nasdaqtrader.com`
 - **Endpoints:**
@@ -434,7 +434,7 @@ _Generated from `configs/integration_registry.yaml` - last verified 2026-12-16. 
   - Requires Docker Desktop (optional component)
 
 ### github - GitHub (repo, CLI, Actions)
-- **Status:** NOT TESTED
+- **Status:** READY
 - **Docs:** https://docs.github.com/  |  **Register:** https://github.com/signup
 - **Base URL:** `https://api.github.com`
 - **Endpoints:**

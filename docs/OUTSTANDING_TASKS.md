@@ -1,12 +1,14 @@
 # Consolidated Outstanding-Task Checklist
 
+_Updated 2026-12-16 after the Windows PC run. Results: docs/PHASE1_FINAL_REPORT.md._
+
 ## A. On your PC (needed to move anything to READY)
-- [ ] A1. Run `scripts\setup\01-inspect.ps1` (read-only) and tell Claude "done"
-- [ ] A2. Approve and run `02-install-tools.ps1` for missing tools (Python 3.12, Node LTS, Git, gh, VS Code as needed)
-- [ ] A3. Reopen PowerShell; run `03-setup-project.ps1` (add `-WithML` if hardware check passes)
-- [ ] A4. `git init` → `pre-commit install` → first commit (confirm `.env` not staged)
-- [ ] A5. Launch backend + frontend and see the green status page
-- [ ] A6. `npx playwright install chromium` and `npm run test:e2e` (Playwright: NOT TESTED until then)
+- [x] A1. Run `scripts\setup\01-inspect.ps1` (read-only) and tell Claude "done"
+- [x] A2. Approve and run `02-install-tools.ps1` for missing tools (Python 3.12, Node LTS, Git, gh, VS Code as needed)
+- [x] A3. Reopen PowerShell; run `03-setup-project.ps1` (add `-WithML` if hardware check passes)
+- [x] A4. `git init` → `pre-commit install` → first commit (confirm `.env` not staged)
+- [x] A5. Launch backend + frontend and see the green status page
+- [x] A6. `npx playwright install chromium` and `npm run test:e2e` (Playwright: NOT TESTED until then)
 - [ ] A7. Set `SEC_EDGAR_USER_AGENT` to your real name + email
 
 ## B. Free accounts → keys into `.env` (no credit card anywhere)
@@ -21,7 +23,7 @@
 
 ## C. Verification after keys
 - [ ] C1. `validate_env.py` shows no problems
-- [ ] C2. `check_connections.py`: SEC, Treasury, CFTC, GDELT, Nasdaq should be OK without keys
+- [x] C2. `check_connections.py`: SEC, Treasury, CFTC, GDELT, Nasdaq should be OK without keys
 - [ ] C3. Alpaca paper account + IEX bars OK
 - [ ] C4. Supabase API/Storage/Postgres OK; run `extensions()` to confirm pgvector + full-text search
 - [ ] C5. Update `configs/integration_registry.yaml` statuses and connection results → `python scripts/build_registry.py`

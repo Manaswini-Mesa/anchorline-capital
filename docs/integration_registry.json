@@ -190,8 +190,8 @@
       "redistribution": "Generally permitted (public domain) - UNVERIFIED",
       "storage": "Permitted",
       "inactivity": "None",
-      "setup_status": "PREPARED",
-      "connection_test_status": "NOT TESTED (sandbox blocked) - no key needed, run check on your PC",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; no key)",
       "alternative": "FRED mirrors many Treasury series",
       "known_limitations": [
         "Daily Treasury par yield curve lives on home.treasury.gov, not this API"
@@ -380,8 +380,8 @@
       "redistribution": "Permitted",
       "storage": "Permitted",
       "inactivity": "None",
-      "setup_status": "PREPARED",
-      "connection_test_status": "NOT TESTED (sandbox blocked)",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC (check_connections + pytest -m live; dataset id 6dca-aqww OK)",
       "alternative": "Historical compressed files on cftc.gov",
       "known_limitations": [
         "Weekly (Tuesday positions released Friday 3:30 pm ET) - publication lag must be modelled"
@@ -459,8 +459,8 @@
       "redistribution": "Permitted with citation + link to gdeltproject.org",
       "storage": "Permitted (GDELT metadata). Linked article text remains publishers' copyright",
       "inactivity": "None",
-      "setup_status": "PREPARED",
-      "connection_test_status": "NOT TESTED (sandbox blocked) - no key needed",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - returns 429 on bursts; space calls well beyond 5 s and back off on 429",
       "alternative": "Public RSS feeds",
       "known_limitations": [
         "Machine-coded; noisy and duplicative",
@@ -725,8 +725,8 @@
       "redistribution": "UNVERIFIED",
       "storage": "UNVERIFIED",
       "inactivity": "None",
-      "setup_status": "PREPARED",
-      "connection_test_status": "NOT TESTED (sandbox blocked)",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC (symbol directory reachable)",
       "alternative": "SEC company_tickers.json; Alpaca /v2/assets",
       "known_limitations": [
         "Current listings only - not survivorship-bias-free"
@@ -1109,7 +1109,7 @@
       "storage": "N/A",
       "inactivity": "UNVERIFIED for Cloud",
       "setup_status": "PREPARED",
-      "connection_test_status": "NOT TESTED - needs Docker on your PC",
+      "connection_test_status": "NOT TESTED - Docker Desktop not installed (skipped: only ~19 GB free on C:)",
       "alternative": "Grafana Cloud Free",
       "known_limitations": [
         "Requires Docker Desktop (optional component)"
@@ -1144,8 +1144,8 @@
       "redistribution": "N/A",
       "storage": "500 MB packages/artifacts on Free",
       "inactivity": "None",
-      "setup_status": "NOT TESTED",
-      "connection_test_status": "NOT TESTED - awaiting your inspection report (gh/git presence)",
+      "setup_status": "READY",
+      "connection_test_status": "PASSED 2026-12-16 on Windows dev PC - gh 2.101.0 logged in; local repo + first commit; NOT pushed (no remote yet)",
       "alternative": "GitLab Free",
       "known_limitations": [
         "CI uses ubuntu-latest only to conserve minutes"

@@ -11,22 +11,52 @@ class Base(DeclarativeBase):
     """Declarative base for future models (none defined in Phase 1)."""
 
 
+def pg_driver() -> str:
+    """psycopg if its compiled parts load, else pg8000 (pure Python).
+    Windows Smart App Control blocks psycopg's unsigned binary DLLs on the dev PC."""
+    try:
+        import psycopg  # noqa: F401
+
+        return "psycopg"
+    except ImportError:
+        return "pg8000"
+
+
 def normalise_url(url: str) -> str:
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://") :]
     if url.startswith("postgresql://"):
-        url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        url = f"postgresql+{pg_driver()}://" + url[len("postgresql://") :]
     return url
+
+
+def engine_args(url: str) -> tuple[str, dict]:
+    """URL + connect_args for create_engine. pg8000 does not understand psycopg's
+    `sslmode` query option, so it is removed and SSL is set with a verified context
+    (always for Supabase hosts, or when sslmode asked for it)."""
+    url = normalise_url(url)
+    if not url.startswith("postgresql+pg8000://"):
+        return url, {}
+    import ssl
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+    parts = urlsplit(url)
+    query = dict(parse_qsl(parts.query))
+    sslmode = query.pop("sslmode", "")
+    url = urlunsplit(parts._replace(query=urlencode(query)))
+    host = parts.hostname or ""
+    if sslmode in {"require", "verify-ca", "verify-full"} or host.endswith((".supabase.com", ".supabase.co")):
+        return url, {"ssl_context": ssl.create_default_context()}
+    return url, {}
 
 
 def get_engine() -> Engine | None:
     s = get_settings()
     if not s.database_url:
         return None
+    url, connect_args = engine_args(s.database_url.get_secret_value())
     # Session pooler: small pool, pre-ping to survive Supabase idle disconnects.
-    return create_engine(
-        normalise_url(s.database_url.get_secret_value()), pool_pre_ping=True, pool_size=5, max_overflow=2
-    )
+    return create_engine(url, connect_args=connect_args, pool_pre_ping=True, pool_size=5, max_overflow=2)
 
 
 def ping() -> tuple[bool, str]:

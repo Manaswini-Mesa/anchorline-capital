@@ -54,10 +54,13 @@ def db_check() -> CheckResult:
         return CheckResult("Postgres", "waiting_for_credentials", "Set DATABASE_URL")
     from sqlalchemy import create_engine, text
 
-    if url.startswith("postgresql://"):
-        url = "postgresql+psycopg://" + url[len("postgresql://") :]
+    # Same driver choice as the app: psycopg, or pure-Python pg8000 when Windows
+    # Smart App Control blocks psycopg's DLLs (SSL handled for Supabase hosts).
+    from app.db.session import engine_args
+
+    url, connect_args = engine_args(url)
     try:
-        with create_engine(url, pool_pre_ping=True).connect() as c:
+        with create_engine(url, connect_args=connect_args, pool_pre_ping=True).connect() as c:
             v = c.execute(text("select version()")).scalar_one()
     except Exception as e:  # noqa: BLE001 - never echo the URL
         return CheckResult("Postgres", "failed", type(e).__name__)

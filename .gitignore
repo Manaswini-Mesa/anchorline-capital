@@ -70,3 +70,4 @@ scripts/setup/*-report.txt
 # transfer archive
 ANCHORLINE-CAPITAL-phase1.zip
 scripts/setup/*-log.txt
+.claude/
