@@ -32,7 +32,7 @@
   "devDependencies": {
     "@next/swc-wasm-nodejs": "16.5.2",
     "@playwright/test": "^1.66.0",
-    "@tailwindcss/postcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
