@@ -22,7 +22,7 @@ tenacity>=9.0
 
 # ---- Data ----
 pandas>=2.2
-numpy>=1.26
+numpy>=2.2.6
 pyarrow>=17.0
 pandera>=0.21
 exchange-calendars>=4.5
