@@ -14,7 +14,7 @@ celery>=5.4              # Windows: needs --pool=solo; prefer APScheduler locall
 # ---- Email / notifications ----
 google-api-python-client>=2.150
 google-auth-oauthlib>=1.2
-resend>=2.4
+resend>=2.57.1
 # ---- Observability ----
 opentelemetry-sdk>=1.28
 opentelemetry-instrumentation-fastapi>=0.49b0
