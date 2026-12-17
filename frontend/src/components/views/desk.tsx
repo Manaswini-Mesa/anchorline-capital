@@ -10,37 +10,32 @@ import {
 
 const card = "rounded-xl border border-edge bg-card";
 const num = "font-mono tabular-nums";
-const INDEX_ACCENT: Record<string, Accent> = { SPY: "sky", QQQ: "lav", DIA: "amber", IWM: "pink" };
-const INDEX_ORDER = ["SPY", "QQQ", "DIA", "IWM"];
 
 const viewColour = (v: Quote["view"]) => (v === "BULLISH" ? ACCENT.up : v === "BEARISH" ? ACCENT.down : ACCENT.amber);
 
-/** The prediction in plain words: what the model sees for the next 1-3 trading days, and why. */
-function outlook(q: Quote): { up: boolean | null; text: string }[] {
-  const out: { up: boolean | null; text: string }[] = [];
+/** The five signals behind the score, each as a crisp word and a centre-out bar (green = pushes up). */
+function factors(q: Quote): { label: string; word: string; v: number }[] {
   const n = q.parts.news;
-  out.push(q.news_count
-    ? { up: n > 0.1 ? true : n < -0.1 ? false : null, text: `${q.news_count} news · ${n > 0.1 ? "positive" : n < -0.1 ? "negative" : "neutral"}` }
-    : { up: null, text: "No news" });
-  if (q.ret5d !== null) out.push({ up: q.ret5d >= 0, text: `5d ${pct(q.ret5d)}` });
-  if (q.sma20_dist !== null) out.push({ up: q.sma20_dist >= 0, text: `${q.sma20_dist >= 0 ? "Above" : "Below"} 20d avg` });
-  if (q.change_pct !== null) out.push({ up: q.change_pct >= 0, text: `Today ${pct(q.change_pct)}` });
-  if (q.vol_ratio !== null) out.push({ up: q.vol_ratio >= 1.3 ? (q.change_pct ?? 0) >= 0 : null, text: `Vol ${q.vol_ratio.toFixed(1)}×` });
-  return out;
+  return [
+    { label: "News", word: q.news_count ? (n > 0.1 ? "Positive" : n < -0.1 ? "Negative" : "Neutral") : "None", v: n },
+    { label: "5-day", word: pct(q.ret5d), v: q.parts.momentum },
+    { label: "Trend", word: q.sma20_dist === null ? "-" : q.sma20_dist >= 0 ? "Above avg" : "Below avg", v: q.parts.trend },
+    { label: "Today", word: pct(q.change_pct), v: q.parts.today },
+    { label: "Volume", word: q.vol_ratio === null ? "-" : `${q.vol_ratio.toFixed(1)}× usual`, v: q.parts.volume },
+  ];
 }
 
-const FACTORS = [["news", "News"], ["momentum", "5-day"], ["trend", "Trend"], ["today", "Today"], ["volume", "Volume"]] as const;
-
-/** One signal as a centre-out bar: green right = pushes up, red left = pushes down. Grows in on change. */
-function FactorBar({ label, v }: { label: string; v: number }) {
+function FactorBar({ label, word, v }: { label: string; word: string; v: number }) {
   const w = Math.min(50, Math.abs(Math.tanh(v)) * 50);
+  const c = Math.abs(v) < 0.05 ? "text-mute" : v > 0 ? "text-up" : "text-down";
   return (
-    <div>
-      <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+    <div className="min-w-0">
+      <div className="text-[10px] uppercase tracking-wider text-dim">{label}</div>
+      <div className={`truncate font-mono text-[12px] tabular-nums ${c}`}>{word}</div>
+      <div className="relative mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
         <span className="absolute inset-y-0 left-1/2 w-px bg-white/20" />
         <span className="bar-grow absolute inset-y-0 rounded-full" style={{ width: `${w}%`, background: v >= 0 ? ACCENT.up : ACCENT.down, ...(v >= 0 ? { left: "50%" } : { right: "50%", transformOrigin: "right" }) }} />
       </div>
-      <div className="mt-1 text-center text-[9.5px] text-dim">{label}</div>
     </div>
   );
 }
@@ -53,13 +48,6 @@ function Countdown({ to }: { to?: string }) {
   return <span className="font-mono tabular-nums">{p(Math.floor(s / 3600))}:{p(Math.floor((s % 3600) / 60))}:{p(s % 60)}</span>;
 }
 
-function Dot({ up }: { up: boolean | null }) {
-  return (
-    <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full text-[9px] ${up === null ? "bg-[#26262c] text-mute" : up ? "bg-upbg text-up" : "bg-downbg text-down"}`}>
-      {up === null ? "●" : up ? "▲" : "▼"}
-    </span>
-  );
-}
 
 function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: [T, string, Accent][] }) {
   return (
@@ -99,7 +87,6 @@ export function DeskView() {
 
   const rows = useMemo(() => mkt?.symbols ?? [], [mkt]);
   const stocks = rows.filter((r) => !r.index);
-  const indexes = INDEX_ORDER.map((s) => rows.find((r) => r.symbol === s)).filter((r): r is Quote => !!r);
   const current = rows.find((r) => r.symbol === sel) ?? rows.find((r) => r.held) ?? stocks[0];
   const list = rows
     .filter((r) => (filter === "HELD" ? r.held : filter === "ALL" ? true : r.view === filter))
@@ -124,23 +111,6 @@ export function DeskView() {
         <Kpi label="Cash available" accent="teal" sub={`${(((snap?.cash ?? START) / equity) * 100).toFixed(1)}% of portfolio`}><Glide value={snap?.cash ?? START} fmt={(v) => usd(v)} /></Kpi>
         <Kpi label="Open profit / loss" accent={openPl >= 0 ? "up" : "down"} tone={openPl >= 0 ? "up" : "down"} sub={`${snap?.positions.length ?? 0} open positions`}><Glide value={openPl} fmt={(v) => usd(v)} /></Kpi>
         <Kpi label="Completed trades" accent="lav" sub={`goal ${PILOT_TARGET} · win rate ${s.winRate === undefined ? "-" : `${s.winRate.toFixed(0)}%`}`}>{s.closed} / {PILOT_TARGET}</Kpi>
-      </div>
-
-      {/* 2. indexes */}
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {indexes.map((r) => {
-          const a = INDEX_ACCENT[r.symbol];
-          return (
-            <button key={r.symbol} onClick={() => setSel(r.symbol)} className="flex items-center justify-between gap-3 rounded-xl border border-edge px-4 py-3 text-left transition hover:border-[#34343c]" style={{ background: tint(a) }}>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-mute"><span className="h-1.5 w-1.5 rounded-full" style={{ background: ACCENT[a] }} />{r.name}<span className="font-mono normal-case tracking-normal text-dim">· {r.symbol} today</span></div>
-                <div className={`mt-1 text-[16px] ${num}`}>{r.price.toFixed(2)}</div>
-                <div className={`text-[11px] ${num} ${tone(r.change_pct)}`}>{arrow(r.change_pct)} {pct(r.change_pct)}</div>
-              </div>
-              <MiniSpark data={r.spark} up={(r.change_pct ?? 0) >= 0} w={88} h={36} />
-            </button>
-          );
-        })}
       </div>
 
       {/* 3. watchlist | chart + outlook | model picks */}
@@ -223,15 +193,10 @@ export function DeskView() {
                   <div className="text-[17px] font-semibold" style={{ color: viewColour(current.view) }}>
                     {current.view === "BULLISH" ? "▲ Likely up" : current.view === "BEARISH" ? "▼ Likely down" : "● No clear direction"}
                   </div>
-                  <div className="mt-2 grid grid-cols-5 gap-2">
-                    {FACTORS.map(([k, label]) => <FactorBar key={`${current.symbol}${k}`} label={label} v={current.parts[k]} />)}
+                  <div className="mt-2 grid grid-cols-5 gap-4">
+                    {factors(current).map((f) => <FactorBar key={`${current.symbol}${f.label}`} {...f} />)}
                   </div>
                 </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {outlook(current).map((o, i) => (
-                  <span key={`${current.symbol}${i}`} className="chip-in flex items-center gap-1.5 rounded-full bg-white/[0.04] px-2.5 py-1 text-[10.5px] text-mute" style={{ animationDelay: `${i * 80}ms` }}><Dot up={o.up} />{o.text}</span>
-                ))}
               </div>
             </div>
           )}
