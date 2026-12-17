@@ -1,5 +1,5 @@
-import { HeadView } from "@/components/views/head";
+import { DeskView } from "@/components/views/desk";
 
 export default function Page() {
-  return <HeadView />;
+  return <DeskView />;
 }

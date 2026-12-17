@@ -44,7 +44,7 @@ export function HeadView() {
 
   return (
     <Shell title="Investment Head" sub="Every trade, the news behind it, the risk rules and the running cost, live.">
-      {error && <div className="mb-4 rounded-2xl bg-[#4a1f19] p-3 text-sm text-neg">Could not load the trade journal: {String(error)}</div>}
+      {error && <div className="mb-4 rounded-2xl bg-[#4a1f19] p-3 text-sm text-down">Could not load the trade journal: {String(error)}</div>}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Portfolio value" sub={`as of ${ist(snap?.as_of)}`} chart={<Spark data={eq.slice(-200).map((e) => e.equity)} />}>
@@ -125,7 +125,7 @@ export function HeadView() {
                   <td className="text-right">{t.qty}</td>
                   <td className="text-right">{usd(t.entry_price)}</td>
                   <td className="text-right">{usd(t.exit_price)}</td>
-                  <td className={`text-right ${(t.pnl ?? 0) >= 0 ? "text-pos" : "text-neg"}`}>{t.pnl === undefined ? "-" : `${usd(t.pnl)} ${pct(t.pnl_pct)}`}</td>
+                  <td className={`text-right ${(t.pnl ?? 0) >= 0 ? "text-up" : "text-down"}`}>{t.pnl === undefined ? "-" : `${usd(t.pnl)} ${pct(t.pnl_pct)}`}</td>
                   <td className="max-w-xl pl-4 font-public text-mute">
                     <div className="text-ink">{t.reason}</div>
                     <a href={t.news.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-lime hover:underline"><ExternalLink className="h-3 w-3" />{t.news.source}: {t.news.headline}</a>
@@ -143,7 +143,7 @@ export function HeadView() {
         <Panel title="Risk rules in force" right={snap?.rules.paused ? "PAUSED" : "ACTIVE"}>
           <div className="grid grid-cols-2 gap-2 font-mono text-[12px] sm:grid-cols-4">
             {[["max / stock", `${snap?.rules.max_position_pct ?? 10}%`], ["max hold", `${snap?.rules.max_hold_days ?? 3} days`], ["min cash", `${snap?.rules.min_cash_pct ?? 5}%`], ["max drawdown", s.maxDrawdown < 0 ? pct(s.maxDrawdown) : "0.00%"]].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-[#1c1c1c] p-3"><div className="text-[10px] uppercase tracking-widest text-mute">{k}</div><div className="mt-1 text-lg">{v}</div></div>
+              <div key={k} className="rounded-lg border border-edge bg-[#18181b] p-3"><div className="text-[10px] uppercase tracking-widest text-mute">{k}</div><div className="mt-1 text-lg">{v}</div></div>
             ))}
           </div>
           <div className="mt-2 text-[11px] text-mute">Blocked: {snap?.rules.blocked_symbols.join(", ") || "none"} · email changes can only tighten these limits.</div>
@@ -151,7 +151,7 @@ export function HeadView() {
         <Panel title="Rule changes received by email" right={`${changes.length}`}>
           <ul className="space-y-1.5 text-[12px]">
             {changes.slice(-6).reverse().map((c, i) => (
-              <li key={i}><span className="font-mono text-dim">{ist(c.received_at)}</span> {c.subject} <span className="text-pos">{c.applied?.join("; ")}</span></li>
+              <li key={i}><span className="font-mono text-dim">{ist(c.received_at)}</span> {c.subject} <span className="text-up">{c.applied?.join("; ")}</span></li>
             ))}
             {!changes.length && <li className="text-mute">No rule changes received yet.</li>}
           </ul>

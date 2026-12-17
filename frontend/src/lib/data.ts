@@ -89,6 +89,29 @@ export const useRuns = () => useState_<Run[]>("runs.json", []);
 export const useRuleChanges = () => useState_<RuleChange[]>("rule_changes.json", []);
 export const useTrust = () => useState_<Record<string, number>>("source_trust.json", {});
 
+/** Compact candle from the runner: [unix seconds, open, high, low, close, volume]. */
+export type Candle = [number, number, number, number, number, number];
+export type NewsItem = { headline: string; url: string; source: string; at: string; raw: number; events: string[] };
+export type Quote = {
+  symbol: string; name: string; price: number; prev_close: number | null; change: number | null; change_pct: number | null;
+  open: number | null; high: number | null; low: number | null; volume: number | null; ret5d: number | null;
+  sma20_dist: number | null; vol_ratio: number | null; news_count: number; held: boolean; index: boolean; spark: number[];
+  news: NewsItem[]; score: number; view: "BULLISH" | "BEARISH" | "NEUTRAL";
+  parts: { news: number; momentum: number; trend: number; today: number; volume: number }; news_sentiment: number;
+};
+export type Market = {
+  as_of: string; weights: Record<string, number>; articles_scanned: number; sources: string[];
+  symbols: Quote[]; bars_5m: Record<string, Candle[]>; bars_1d: Record<string, Candle[]>;
+};
+export const useMarket = () => useState_<Market | null>("market.json", null);
+
+export const UP = "#0ecb81";
+export const DOWN = "#f6465d";
+export const tone = (n: number | null | undefined) => ((n ?? 0) >= 0 ? "text-up" : "text-down");
+export const arrow = (n: number | null | undefined) => ((n ?? 0) >= 0 ? "▲" : "▼");
+export const compact = (n: number | null | undefined) =>
+  n === null || n === undefined ? "-" : Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+
 export const usd = (n: number | undefined | null, d = 2) =>
   n === undefined || n === null || Number.isNaN(n) ? "-" : n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: d, minimumFractionDigits: d });
 export const pct = (n: number | undefined | null, d = 2) => (n === undefined || n === null ? "-" : `${n >= 0 ? "+" : ""}${n.toFixed(d)}%`);

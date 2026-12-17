@@ -41,9 +41,9 @@ export function FamilyView() {
         <Panel title="Recent activity and why">
           <ul className="space-y-3 text-[12.5px]">
             {recent.map((t) => (
-              <li key={t.id} className="row-in rounded-2xl bg-[#1c1c1c] p-3">
+              <li key={t.id} className="row-in rounded-lg border border-edge bg-[#18181b] p-3">
                 <div className="flex items-center gap-2"><b>{t.status === "closed" ? "Sold" : "Bought"} {t.symbol}</b>
-                  {t.pnl !== undefined && <span className={`font-mono ${t.pnl >= 0 ? "text-pos" : "text-neg"}`}>{usd(t.pnl * share)}</span>}</div>
+                  {t.pnl !== undefined && <span className={`font-mono ${t.pnl >= 0 ? "text-up" : "text-down"}`}>{usd(t.pnl * share)}</span>}</div>
                 <div className="text-mute">Because: {t.news.headline} (<a className="text-lime hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</div>
               </li>
             ))}

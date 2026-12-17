@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Anchor, ShieldCheck } from "lucide-react";
-import { useDecisions, useNow, useSnapshot, type Tick } from "@/lib/data";
+import { useDecisions, useMarket, useNow, useSnapshot, type Tick } from "@/lib/data";
 
 const NAV = [
-  { href: "/", label: "Investment Head" },
+  { href: "/", label: "Trading Desk" },
+  { href: "/head", label: "Investment Head" },
   { href: "/family", label: "Family view" },
   { href: "/owner", label: "Owner summary" },
 ];
@@ -17,11 +18,10 @@ function TickerTape({ ticks }: { ticks: Tick[] }) {
       {ticks.map((t) => {
         const up = (t.change_pct ?? 0) >= 0;
         return (
-          <span key={`${k}${t.symbol}`} className="flex items-center gap-2 px-5 font-mono text-[12.5px]">
+          <span key={`${k}${t.symbol}`} className="flex items-center gap-2 border-r border-[#1f1f24] px-4 font-mono text-[12.5px]">
             <b className="text-ink">{t.symbol}</b>
-            <span key={t.price} className={up ? "flash-up" : "flash-down"}>{t.price.toFixed(2)}</span>
-            <span className={up ? "text-pos" : "text-neg"}>{up ? "▲" : "▼"} {t.change_pct === null ? "-" : `${Math.abs(t.change_pct).toFixed(2)}%`}</span>
-            <span className="text-line">|</span>
+            <span key={t.price} className={`text-ink ${up ? "flash-up" : "flash-down"}`}>{t.price.toFixed(2)}</span>
+            <span className={`rounded px-1.5 py-0.5 text-[11px] ${up ? "bg-upbg text-up" : "bg-downbg text-down"}`}>{up ? "▲" : "▼"} {t.change_pct === null ? "-" : `${Math.abs(t.change_pct).toFixed(2)}%`}</span>
           </span>
         );
       })}
@@ -69,6 +69,8 @@ function Countdown({ target, now }: { target?: string; now: number | null }) {
 export function Shell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   const path = usePathname();
   const { data: snap, isFetching } = useSnapshot();
+  const { data: mkt } = useMarket();
+  const ticks: Tick[] = mkt?.symbols.length ? mkt.symbols.map((r) => ({ symbol: r.symbol, price: r.price, change_pct: r.change_pct })) : snap?.tape ?? [];
   const now = useNow(1000);
   const syncAge = snap && now ? Math.max(0, Math.floor((now - new Date(snap.as_of).getTime()) / 1000)) : null;
   const live = syncAge !== null && syncAge < (snap?.market_open ? 600 : 3900);
@@ -77,9 +79,9 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
   const ago = syncAge === null ? "-" : syncAge < 90 ? `${syncAge}s` : syncAge < 5400 ? `${Math.floor(syncAge / 60)}m` : `${Math.floor(syncAge / 3600)}h`;
 
   return (
-    <div className="min-h-screen bg-app font-public text-[13px] text-ink">
-      <TickerTape ticks={snap?.tape ?? []} />
-      <header className="sticky top-0 z-20 border-b border-line bg-app/90 backdrop-blur">
+    <div className="min-h-screen bg-desk font-public text-[13px] text-ink">
+      <TickerTape ticks={ticks} />
+      <header className="sticky top-0 z-20 border-b border-edge bg-desk/90 backdrop-blur">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 md:px-6">
           <Link href="/" className="flex items-center gap-2 font-poppins text-[15px] font-medium">
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-lime text-[#161616]"><Anchor className="h-4 w-4" /></span>
@@ -95,8 +97,8 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
             <span className="flex items-center gap-1.5 rounded-full bg-panel px-3 py-1.5"><ShieldCheck className="h-3.5 w-3.5 text-lime" /><span className="font-public">PAPER TRADING ONLY</span></span>
             <span className="rounded-full bg-panel px-3 py-1.5">IST {clock("Asia/Kolkata")}</span>
             <span className="rounded-full bg-panel px-3 py-1.5">NY {clock("America/New_York")}</span>
-            <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${snap?.market_open ? "bg-[#26310f] text-pos" : "bg-panel text-mute"}`}>
-              <span className={`h-2 w-2 rounded-full ${snap?.market_open ? "animate-pulse bg-pos" : "bg-dim"}`} />
+            <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${snap?.market_open ? "bg-upbg text-up" : "bg-panel text-mute"}`}>
+              <span className={`h-2 w-2 rounded-full ${snap?.market_open ? "animate-pulse bg-up" : "bg-dim"}`} />
               {snap?.market_open ? "OPEN · closes in" : "CLOSED · opens in"} <Countdown target={snap?.market_open ? snap?.next_close : snap?.next_open} now={now} />
             </span>
             <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${live ? "bg-panel" : "bg-[#433010] text-amberish"}`}>
@@ -127,7 +129,7 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
 
 export function Panel({ title, children, right, className = "" }: { title: string; children: React.ReactNode; right?: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-3xl bg-sheet p-4 sm:p-5 ${className}`}>
+    <section className={`rounded-xl border border-edge bg-card p-4 ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-poppins text-[14px] font-medium"><span className="h-1.5 w-1.5 rounded-full bg-lime" />{title}</h2>
         {right && <div className="font-mono text-[11px] text-mute">{right}</div>}
@@ -139,9 +141,9 @@ export function Panel({ title, children, right, className = "" }: { title: strin
 
 export function Kpi({ label, children, sub, chart, tone }: { label: string; children: React.ReactNode; sub?: React.ReactNode; chart?: React.ReactNode; tone?: "up" | "down" }) {
   return (
-    <div className="flex flex-col rounded-3xl bg-sheet p-4">
+    <div className="flex flex-col rounded-xl border border-edge bg-card p-4">
       <div className="text-[11px] uppercase tracking-widest text-mute">{label}</div>
-      <div className={`mt-1.5 font-mono text-2xl tabular-nums ${tone === "up" ? "text-pos" : tone === "down" ? "text-neg" : ""}`}>{children}</div>
+      <div className={`mt-1.5 font-mono text-2xl tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : ""}`}>{children}</div>
       {sub && <div className="mt-0.5 text-[11px] text-mute">{sub}</div>}
       {chart && <div className="mt-auto pt-2">{chart}</div>}
     </div>

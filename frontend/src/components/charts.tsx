@@ -7,7 +7,7 @@ import {
 import { hhmm, ist, nice, usd, type Bar as SpyBar, type Position, type Trade } from "@/lib/data";
 
 export const C = {
-  lime: "#d6ee6f", lav: "#a99fe8", pos: "#a4d94d", neg: "#f0907e", amber: "#e9c46a",
+  lime: "#d6ee6f", lav: "#a99fe8", pos: "#0ecb81", neg: "#f6465d", amber: "#e9c46a",
   grid: "#2a2a2a", axis: "#85857f", sheet: "#242424", panel: "#161616", ink: "#ecece8",
 };
 const tip = { background: "#101010", border: "1px solid #323232", borderRadius: 12, fontSize: 12 };
@@ -172,7 +172,7 @@ export function Heatmap({ positions, h = 220 }: { positions: Position[]; h?: num
 function HeatCell(props: { x?: number; y?: number; width?: number; height?: number; name?: string; pnl?: number }) {
   const { x = 0, y = 0, width = 0, height = 0, name, pnl = 0 } = props;
   const k = Math.min(1, Math.abs(pnl) / 4);
-  const fill = pnl >= 0 ? `rgba(164,217,77,${0.25 + 0.6 * k})` : `rgba(240,144,126,${0.25 + 0.6 * k})`;
+  const fill = pnl >= 0 ? `rgba(14,203,129,${0.3 + 0.6 * k})` : `rgba(246,70,93,${0.3 + 0.6 * k})`;
   return (
     <g>
       <rect x={x} y={y} width={width} height={height} rx={10} fill={fill} stroke="#161616" strokeWidth={3} />

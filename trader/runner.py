@@ -130,6 +130,13 @@ def one_pass() -> int:
         return CLOSED_INTERVAL
 
 
+def nap(seconds: float) -> None:
+    """Sleep in short steps against the wall clock, so a PC sleep/wake never stalls the runner."""
+    deadline = time.time() + seconds
+    while (left := deadline - time.time()) > 0:
+        time.sleep(min(30.0, left))
+
+
 def main() -> None:
     try:
         from dotenv import load_dotenv
@@ -146,7 +153,7 @@ def main() -> None:
         if "--once" in args:
             return
         log(f"next pass in {wait}s")
-        time.sleep(wait)
+        nap(wait)
 
 
 if __name__ == "__main__":
