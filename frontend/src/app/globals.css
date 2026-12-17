@@ -96,7 +96,8 @@ body { font-family: var(--font-public); background: #0e0e0e; color: #ecece8; }
   --font-mono: var(--font-mono-src), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee 55s linear infinite; }
+/* ticker moves left -> right */
+.marquee { animation: marquee 70s linear infinite reverse; }
 .marquee-slow { animation: marquee 120s linear infinite; }
 @keyframes flashUp { 0% { background: rgba(164,217,77,.55); color: #0e0e0e; } 100% { background: transparent; } }
 @keyframes flashDown { 0% { background: rgba(240,144,126,.55); color: #0e0e0e; } 100% { background: transparent; } }
@@ -121,3 +122,12 @@ body { font-family: var(--font-public); background: #0e0e0e; color: #ecece8; }
   --color-card: #141416;
   --color-edge: #24242a;
 }
+
+/* motion: bars grow in, chips rise in, live price flashes */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: left; animation: bar-grow 0.9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes chip-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.chip-in { animation: chip-in 0.45s ease-out both; }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(214,238,111,0); } 50% { box-shadow: 0 0 24px -6px rgba(214,238,111,.35); } }
+.glow { animation: glow 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bar-grow, .chip-in, .glow { animation: none; } }
