@@ -44,6 +44,11 @@ jobs:
           if [ -z "$TASK" ]; then
             if [ "${{ github.event.schedule }}" = "0 14 * * 1-5" ]; then TASK=report; else TASK=cycle; fi
           fi
+          # Backup only: if the always-on runner cycled in the last 15 min, stand down (no duplicate orders).
+          if [ "$TASK" = "cycle" ] && [ "${{ github.event_name }}" = "schedule" ] && python -m trader.runner fresh; then
+            echo "live runner is active; backup standing down"; exit 0
+          fi
+          if [ -z "$ALPACA_API_KEY_ID" ]; then echo "no Alpaca secrets in this repo; backup idle"; exit 0; fi
           python -m trader.engine "$TASK"
       - name: Commit journal
         if: always()

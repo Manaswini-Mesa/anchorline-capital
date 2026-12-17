@@ -399,9 +399,12 @@ def cycle() -> None:
 def report() -> None:
     from trader.report import build_report
 
+    day = now().astimezone(ET).date().isoformat()
+    if load_json(f"reports/{day}.json", {}).get("email_status") == "SENT":
+        print(f"report {day}: already sent")
+        return
     subject, text, html = build_report()
     status = inbox.send(subject, text, html)
-    day = now().astimezone(ET).date().isoformat()
     save_json(
         f"reports/{day}.json",
         {"subject": subject, "text": text, "email_status": status, "at": now().isoformat()},

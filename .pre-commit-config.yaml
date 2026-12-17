@@ -1,6 +1,8 @@
 # Hooks run as 'python -m <module>' because Windows Smart App Control blocks pip's unsigned .exe launchers.
 # Install once (after `git init`):  .venv\Scripts\pre-commit install
 # Runs on every commit: lint/format, secret scanning, big-file and private-key checks.
+# state/ is the bot's public trade journal, committed every few minutes; it holds no secrets.
+exclude: ^state/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
