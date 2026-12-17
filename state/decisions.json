@@ -281,5 +281,19 @@
     "score": 1.5,
     "headline": "Aebi Schmidt Secures Third High-Performance Snow Blower Order from Bane NOR",
     "url": "https://www.globenewswire.com/news-release/2026/12/17/3423433/0/en/aebi-schmidt-group-to-supply-third-high-performance-snow-blower-for-norway-s-rail-network-worth-more-than-usd-10-million.html"
+  },
+  {
+    "at": "2026-12-17T16:35:47.849817+00:00",
+    "symbol": "SOAG",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Norne Securities Raises Price Target for SpareBank 1 \u00d8stfold Akershus",
+    "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F1_6c356385-745b-40a8-9ccd-12b6113a90f2"
   }
 ]
