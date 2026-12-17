@@ -204,5 +204,82 @@
     "score": 1.5,
     "headline": "Shell Selects Halliburton for Deepwater Completions Project in Malaysia",
     "url": "https://www.finanznachrichten.de/nachrichten-index/europe-50.htm"
+  },
+  {
+    "at": "2026-12-17T16:33:13.319887+00:00",
+    "symbol": "JOMA",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "NO_VALID_PRICE"
+    ],
+    "score": 3.5,
+    "headline": "John Mattson Initiates New Share Buyback Program",
+    "url": "https://www.avanza.se/nyheter-bevaka-app.html?a=%2Fnyheter%2Fnvidia-avancerar-i-teknikledd-uppgang-2026-12-17"
+  },
+  {
+    "at": "2026-12-17T16:33:13.703024+00:00",
+    "symbol": "ABG",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "ABG Sundal Collier Raises Price Target for Himalaya Shipping",
+    "url": "https://www.avanza.se/hall-koll/nyheter.html?a=%2Ftelegram%2Favanza%2F13_4a9398a1-e8e1-4778-b2d0-4748842eb1fc"
+  },
+  {
+    "at": "2026-12-17T16:33:14.211406+00:00",
+    "symbol": "BILL",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Danske Bank Raises Price Target for Billerud",
+    "url": "https://www.avanza.se/hall-koll/nyheter.html?a=%2Ftelegram%2Favanza%2F13_488637cc-fdda-4176-bbbb-a2395ff11b89"
+  },
+  {
+    "at": "2026-12-17T16:33:14.605439+00:00",
+    "symbol": "PCZ",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Analyst MPCM Raises Price Target for ProCredit Holding",
+    "url": "https://www.finanzen.at/analyse/procredit-buy-1125555"
+  },
+  {
+    "at": "2026-12-17T16:33:14.901737+00:00",
+    "symbol": "CLOUD",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Pareto Securities Raises Price Target for Cloudberry Clean Energy",
+    "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F13_1cc861f1-0b90-4185-b8b1-dd1fb2020610"
+  },
+  {
+    "at": "2026-12-17T16:33:15.183372+00:00",
+    "symbol": "AEBI",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Aebi Schmidt Secures Third High-Performance Snow Blower Order from Bane NOR",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423433/0/en/aebi-schmidt-group-to-supply-third-high-performance-snow-blower-for-norway-s-rail-network-worth-more-than-usd-10-million.html"
   }
 ]
