@@ -6,6 +6,11 @@ python -m trader.engine report   # before the US open: email the daily report to
 
 from __future__ import annotations
 
+import os
+
+# numpy/pandas (via exchange_calendars) must not reserve a buffer per CPU thread on a busy PC
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
 import hashlib
 import os
 import sys
@@ -21,6 +26,7 @@ from trader.signals import TRUST_DEFAULT, explain, score_article, score_text
 
 ET = ZoneInfo("America/New_York")
 US_EXCHANGES = {"NYSE", "NASDAQ", "AMEX", "ARCA", "BATS", "NYSEARCA"}
+WATCHLIST = ["SPY", "QQQ", "DIA", "IWM", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "JPM"]
 
 
 def now() -> datetime:
@@ -101,6 +107,53 @@ class PaperBroker:
             if not token:
                 break
         return out
+
+    def tape(self, symbols: list[str]) -> list[dict]:
+        """Latest price and day change for the dashboard ticker (IEX feed, free)."""
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockSnapshotRequest
+
+        snaps = self.data.get_stock_snapshot(
+            StockSnapshotRequest(symbol_or_symbols=symbols, feed=DataFeed.IEX)
+        )
+        out = []
+        for s in symbols:
+            sn = snaps.get(s)
+            if not sn or not sn.latest_trade:
+                continue
+            px = float(sn.latest_trade.price)
+            prev = float(sn.previous_daily_bar.close) if sn.previous_daily_bar else None
+            out.append(
+                {
+                    "symbol": s,
+                    "price": round(px, 2),
+                    "change_pct": round((px / prev - 1) * 100, 2) if prev else None,
+                }
+            )
+        return out
+
+    def intraday(self, symbol: str) -> list[dict]:
+        """5-minute bars for the most recent session (for the market chart)."""
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+
+        bars = self.data.get_stock_bars(
+            StockBarsRequest(
+                symbol_or_symbols=symbol,
+                timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                start=now() - timedelta(days=5),
+                feed=DataFeed.IEX,
+            )
+        ).data.get(symbol, [])
+        if not bars:
+            return []
+        last_day = bars[-1].timestamp.astimezone(ET).date()
+        return [
+            {"t": b.timestamp.isoformat(), "c": round(float(b.close), 2), "v": int(b.volume)}
+            for b in bars
+            if b.timestamp.astimezone(ET).date() == last_day
+        ]
 
     def buy(self, symbol: str, qty: int, client_id: str):
         from alpaca.trading.enums import OrderSide, TimeInForce
@@ -375,6 +428,14 @@ def cycle() -> None:
         "rules": asdict(rules),
         "kill_switch": bool(control.get("kill_switch")),
     }
+    # Market context for the dashboard (never used for trading decisions; failures are harmless).
+    try:
+        recent = [d["symbol"] for d in decisions[-40:] if d.get("type") == "ENTRY"]
+        watch = list(dict.fromkeys(WATCHLIST + list(positions) + recent[::-1]))[:30]
+        snap["tape"] = b.tape(watch)
+        snap["spy"] = b.intraday("SPY")
+    except Exception as e:  # noqa: BLE001
+        run["notes"].append(f"market data error: {type(e).__name__}")
     hist = load_json("equity_history.json", [])
     hist.append({"t": snap["as_of"], "equity": snap["equity"], "cash": snap["cash"]})
     run.update(

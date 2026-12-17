@@ -13,6 +13,11 @@ The GitHub Actions worker is the backup: it only acts when this runner has gone 
 
 from __future__ import annotations
 
+import os
+
+# numpy/pandas (via exchange_calendars) must not reserve a buffer per CPU thread on a busy PC
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
 import shutil
 import subprocess
 import sys
