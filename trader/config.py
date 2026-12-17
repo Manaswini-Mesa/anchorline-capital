@@ -49,11 +49,16 @@ def load_json(name: str, default):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def save_json(name: str, data) -> None:
+def save_json(name: str, data, compact: bool = False) -> None:
     p = STATE / name
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2, default=str) + "\n", encoding="utf-8")
+    text = (
+        json.dumps(data, separators=(",", ":"), default=str)
+        if compact
+        else json.dumps(data, indent=2, default=str)
+    )
+    tmp.write_text(text + "\n", encoding="utf-8")
     tmp.replace(p)
 
 

@@ -95,12 +95,13 @@ class PaperBroker:
         )
         return {s: float(t.price) for s, t in res.items()}
 
-    def recent_news(self, since: datetime) -> list[dict]:
+    def recent_news(self, since: datetime, max_pages: int = 5) -> list[dict]:
         from alpaca.data.requests import NewsRequest
 
+        # alpaca-py pages internally up to `limit`, so ask for the whole amount at once.
         out, token = [], None
-        for _ in range(5):
-            res = self.news.get_news(NewsRequest(start=since, limit=50, page_token=token))
+        for _ in range(1):
+            res = self.news.get_news(NewsRequest(start=since, limit=50 * max_pages, page_token=token))
             items = res.data.get("news", [])
             out += [n.model_dump() for n in items]
             token = getattr(res, "next_page_token", None)
@@ -436,6 +437,12 @@ def cycle() -> None:
         snap["spy"] = b.intraday("SPY")
     except Exception as e:  # noqa: BLE001
         run["notes"].append(f"market data error: {type(e).__name__}")
+    try:
+        from trader import market
+
+        save_json("market.json", market.scan(b, list(positions), trust), compact=True)
+    except Exception as e:  # noqa: BLE001
+        run["notes"].append(f"market scan error: {type(e).__name__}: {str(e)[:120]}")
     hist = load_json("equity_history.json", [])
     hist.append({"t": snap["as_of"], "equity": snap["equity"], "cash": snap["cash"]})
     run.update(
