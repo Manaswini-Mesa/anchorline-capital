@@ -295,5 +295,85 @@
     "score": 2.0,
     "headline": "Norne Securities Raises Price Target for SpareBank 1 \u00d8stfold Akershus",
     "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F1_6c356385-745b-40a8-9ccd-12b6113a90f2"
+  },
+  {
+    "at": "2026-12-17T17:05:05.475793+00:00",
+    "symbol": "MTX",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "AlphaValue/Baader Europe Upgrades MTU Aero Engines to Add",
+    "url": "https://www.marketscreener.com/news/alphavalue-baader-europe-upgrades-mtu-aero-engines-to-add-ce7850ddd88cf124"
+  },
+  {
+    "at": "2026-12-17T17:05:06.291317+00:00",
+    "symbol": "PUB",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "AlphaValue/Baader Europe Raises Publicis Groupe to Add Rating",
+    "url": "https://www.marketscreener.com/news/alphavalue-baader-europe-raises-publicis-groupe-to-add-rating-ce7850ddd88dfe27"
+  },
+  {
+    "at": "2026-12-17T17:05:06.795863+00:00",
+    "symbol": "ALE",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Allegro Reports Record Sales During Holiday Peak",
+    "url": "https://www.pap.pl/mediaroom/rekord-sprzedazy-na-allegro-trwa-szczyt-swiatecznych-zakupow"
+  },
+  {
+    "at": "2026-12-17T17:05:07.320766+00:00",
+    "symbol": "RHM",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Rheinmetall Secures \u20ac1 Billion Artillery Ammunition Order from Bundeswehr",
+    "url": "https://www.marketscreener.com/news/rheinmetall-secures-1-07-billion-german-artillery-ammunition-contract-ce7850ddd88ff12d"
+  },
+  {
+    "at": "2026-12-17T17:05:07.779329+00:00",
+    "symbol": "STR",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "STRABAG Subsidiary Z\u00fcblin Awarded Contract for New Zentralklinikum Hochrhein",
+    "url": "https://www.finanzen.at/nachrichten/aktien/strabag-aktie-gefragt-zueblin-baut-neues-zentralklinikum-hochrhein-1036845178"
+  },
+  {
+    "at": "2026-12-17T17:05:08.259124+00:00",
+    "symbol": "OHB",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Airbus Awarded German Armed Forces Contract for Early-Warning Satellites with OHB as Subcontractor",
+    "url": "https://www.finanzen.ch/nachrichten/aktien/airbus-aktie-zieht-an-bundeswehr-setzt-bei-raketenfruehwarnung-auf-airbus-satelliten-1036846132"
   }
 ]
