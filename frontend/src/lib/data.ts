@@ -61,7 +61,7 @@ async function latestSha(): Promise<string> {
 }
 
 export function useSha() {
-  return useQuery({ queryKey: ["sha"], queryFn: latestSha, refetchInterval: 15_000, staleTime: 10_000 });
+  return useQuery({ queryKey: ["sha"], queryFn: latestSha, refetchInterval: 30_000, staleTime: 20_000 });
 }
 
 function useState_<T>(name: string, fallback: T) {

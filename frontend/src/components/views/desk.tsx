@@ -79,7 +79,7 @@ export function DeskView() {
           <div className="flex items-center gap-1 border-b border-edge p-2">
             {([["ALL", "lime"], ["HELD", "lav"], ["BULLISH", "up"], ["BEARISH", "down"]] as const).map(([f, a]) => (
               <button key={f} onClick={() => setFilter(f)} style={filter === f ? { background: ACCENT[a], color: "#161616" } : { color: ACCENT[a] }}
-                className="rounded-md px-2 py-1 font-mono text-[10px]">{f === "BULLISH" ? "▲ BULL" : f === "BEARISH" ? "▼ BEAR" : f}</button>
+                className="whitespace-nowrap rounded-md px-2 py-1 font-mono text-[10px]">{f === "BULLISH" ? "▲ BULL" : f === "BEARISH" ? "▼ BEAR" : f}</button>
             ))}
             <label className="ml-auto flex items-center gap-1 rounded-md bg-[#1d1d22] px-2 py-1">
               <Search className="h-3 w-3 text-mute" />
