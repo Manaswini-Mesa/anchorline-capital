@@ -9,7 +9,9 @@ $names = "ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY", "GMAIL_APP_PASSWORD"
 $values = @{}
 foreach ($line in Get-Content $envFile) {
     if ($line -match '^\s*([A-Z_]+)\s*=(.*)$' -and $names -contains $Matches[1]) {
-        $values[$Matches[1]] = $Matches[2].Trim().Trim('"').Trim("'")
+        $v = $Matches[2].Trim()
+        if ($v.StartsWith("#")) { $v = "" }  # placeholder note, not a value
+        $values[$Matches[1]] = $v.Trim('"').Trim("'")
     }
 }
 foreach ($n in $names) {
