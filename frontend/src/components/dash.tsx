@@ -43,7 +43,7 @@ function TickerTape({ ticks }: { ticks: Tick[] }) {
       {ticks.map((t) => {
         const up = (t.change_pct ?? 0) >= 0;
         return (
-          <span key={`${k}${t.symbol}`} className="flex items-center gap-2 px-4 font-mono text-[12px] tabular-nums">
+          <span key={`${k}${t.symbol}`} className="flex items-center gap-2 px-4 font-mono text-[11px] tabular-nums">
             <span className="font-medium text-ink">{t.symbol}</span>
             <span className="text-mute">{t.price.toFixed(2)}</span>
             <span className={up ? "text-up" : "text-down"}>{up ? "▲" : "▼"} {t.change_pct === null ? "-" : `${Math.abs(t.change_pct).toFixed(2)}%`}</span>
@@ -80,11 +80,11 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
   const open = !!snap?.market_open;
 
   return (
-    <div className="min-h-screen bg-desk font-public text-[13px] leading-5 text-ink antialiased">
+    <div className="min-h-screen bg-desk font-public text-[12px] leading-5 text-ink antialiased">
       <TickerTape ticks={ticks} />
       <header className="sticky top-0 z-20 border-b border-edge bg-desk/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-6 px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight">
+          <Link href="/" className="flex shrink-0 items-center gap-2 text-[14px] font-semibold tracking-tight">
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-lime text-[#161616]"><Anchor className="h-4 w-4" /></span>
             Anchorline
           </Link>
@@ -93,12 +93,12 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
               const on = path === href;
               return (
                 <Link key={href} href={href} aria-current={on ? "page" : undefined}
-                  className={`flex items-center whitespace-nowrap border-b-2 px-3 text-[13px] transition ${on ? "font-medium text-ink" : "border-transparent text-mute hover:text-ink"}`}
+                  className={`flex items-center whitespace-nowrap border-b-2 px-3 text-[12px] transition ${on ? "font-medium text-ink" : "border-transparent text-mute hover:text-ink"}`}
                   style={on ? { borderColor: ACCENT[accent] } : undefined}>{label}</Link>
               );
             })}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-4 text-[12px]">
+          <div className="ml-auto flex shrink-0 items-center gap-4 text-[11px]">
             <span className="hidden items-center gap-1.5 text-lime lg:flex"><span className="h-1.5 w-1.5 rounded-full bg-lime" />PAPER TRADING ONLY</span>
             <span className="hidden font-mono tabular-nums text-mute md:inline">{ist} IST</span>
             <span className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono tabular-nums ${open ? "bg-upbg text-up" : "bg-[#1b1b1f] text-mute"}`}>
@@ -118,11 +118,11 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
       </header>
       <main id="main" className="mx-auto max-w-[1400px] px-6 pb-10 pt-6">
         <div className="mb-5">
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
           <p className="mt-1 text-mute">{sub}</p>
         </div>
         {children}
-        <p className="mt-6 text-[11px] text-dim">Pilot 14-18 Dec 2026 · Alpaca paper account, no real money · updates every 2 minutes in US market hours · not investment advice</p>
+        <p className="mt-6 text-[10px] text-dim">Pilot 14-18 Dec 2026 · Alpaca paper account, no real money · updates every 2 minutes in US market hours · not investment advice</p>
       </main>
     </div>
   );
@@ -131,8 +131,8 @@ export function Shell({ title, sub, children }: { title: string; sub: string; ch
 export function SectionTitle({ title, accent = "lime", right }: { title: string; accent?: Accent; right?: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 text-[14px] font-semibold"><span className="h-2 w-2 rounded-full" style={{ background: ACCENT[accent] }} />{title}</h2>
-      {right && <div className="text-[11px] text-mute">{right}</div>}
+      <h2 className="flex items-center gap-2 text-[13px] font-semibold"><span className="h-2 w-2 rounded-full" style={{ background: ACCENT[accent] }} />{title}</h2>
+      {right && <div className="text-[10px] text-mute">{right}</div>}
     </div>
   );
 }
@@ -149,11 +149,11 @@ export function Panel({ title, children, right, className = "", accent = "lime" 
 export function Kpi({ label, children, sub, accent = "lime", tone }: { label: string; children: React.ReactNode; sub?: React.ReactNode; accent?: Accent; tone?: "up" | "down" }) {
   return (
     <div className="min-w-0 rounded-xl border border-edge p-4" style={{ background: tint(accent) }}>
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-mute">
+      <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-mute">
         <span className="h-1.5 w-1.5 rounded-full" style={{ background: ACCENT[accent] }} />{label}
       </div>
-      <div className={`mt-2 truncate font-mono text-[22px] leading-7 tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : ""}`}>{children}</div>
-      {sub && <div className="mt-1 truncate text-[11px] text-mute">{sub}</div>}
+      <div className={`mt-2 truncate font-mono text-[21px] leading-7 tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : ""}`}>{children}</div>
+      {sub && <div className="mt-1 truncate text-[10px] text-mute">{sub}</div>}
     </div>
   );
 }
@@ -163,5 +163,5 @@ export function Status({ s }: { s: string }) {
     open: "bg-[#0f2a28] text-[#5ad1c4]", closed: "bg-[#221d3a] text-lav", pending_entry: "bg-[#433010] text-amberish",
     pending_exit: "bg-[#433010] text-amberish", entry_failed: "bg-downbg text-down",
   };
-  return <span className={`inline-block rounded px-1.5 py-0.5 text-[10.5px] font-medium capitalize ${c[s] ?? "bg-[#333331] text-mute"}`}>{s.replace("_", " ")}</span>;
+  return <span className={`inline-block rounded px-1.5 py-0.5 text-[9.5px] font-medium capitalize ${c[s] ?? "bg-[#333331] text-mute"}`}>{s.replace("_", " ")}</span>;
 }

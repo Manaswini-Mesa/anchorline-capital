@@ -132,8 +132,8 @@ export function Allocation({ positions, cash, scale = 1, h = 220 }: { positions:
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="font-mono text-lg">{((1 - (cash * scale) / (total || 1)) * 100).toFixed(1)}%</div>
-          <div className="text-[10px] uppercase tracking-widest text-mute">invested</div>
+          <div className="font-mono text-base">{((1 - (cash * scale) / (total || 1)) * 100).toFixed(1)}%</div>
+          <div className="text-[9px] uppercase tracking-widest text-mute">invested</div>
         </div>
       </div>
     </div>
@@ -150,7 +150,7 @@ export function Ring({ value, max, label, color = C.lime, h = 130 }: { value: nu
         </RadialBarChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
-        <div><div className="font-mono text-xl">{label}</div></div>
+        <div><div className="font-mono text-lg">{label}</div></div>
       </div>
     </div>
   );

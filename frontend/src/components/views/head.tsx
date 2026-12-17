@@ -24,7 +24,7 @@ export function HeadView() {
 
   return (
     <Shell title="Investment Head" sub="Every trade and why it was made, the rules in force, and what it costs to run.">
-      {error && <div className="mb-3 rounded-xl bg-downbg p-3 text-sm text-down">Could not load the trade journal: {String(error)}</div>}
+      {error && <div className="mb-3 rounded-xl bg-downbg p-3 text-xs text-down">Could not load the trade journal: {String(error)}</div>}
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         <Kpi label="Portfolio value" accent="lime" sub={`as of ${ist(snap?.as_of)}`}><Glide value={equity} fmt={(v) => usd(v)} /></Kpi>
         <Kpi label="Return" accent={ret >= 0 ? "up" : "down"} tone={ret >= 0 ? "up" : "down"} sub={`${arrow(ret)} ${usd(equity - START)} since $100,000`}><Glide value={ret} fmt={(v) => pct(v)} /></Kpi>
@@ -36,8 +36,8 @@ export function HeadView() {
 
       <Panel title="Every trade and its reason" accent="lav" className="mt-2" right={`${trades.length} trades`}>
         <div className="max-h-[440px] overflow-auto">
-          <table className="w-full text-[12px]">
-            <thead className="sticky top-0 bg-card text-left text-[10px] uppercase tracking-widest text-dim">
+          <table className="w-full text-[11px]">
+            <thead className="sticky top-0 bg-card text-left text-[9px] uppercase tracking-widest text-dim">
               <tr><th className="py-2 font-normal">Time (IST)</th><th className="font-normal">Symbol</th><th className="font-normal">Status</th><th className="text-right font-normal">Qty</th><th className="text-right font-normal">Entry</th><th className="text-right font-normal">Exit</th><th className="text-right font-normal">P&amp;L</th><th className="pl-4 font-normal">Reason · news link</th></tr>
             </thead>
             <tbody className="font-mono">
@@ -64,7 +64,7 @@ export function HeadView() {
 
       <div className="mt-2 grid gap-2 lg:grid-cols-3">
         <Panel title="Rules in force" accent="amber" right={snap?.rules.paused ? "PAUSED" : "ACTIVE"}>
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[11px]">
             <li className="flex justify-between"><span className="text-mute">Max per stock</span>{snap?.rules.max_position_pct ?? 10}%</li>
             <li className="flex justify-between"><span className="text-mute">Max holding</span>{snap?.rules.max_hold_days ?? 3} trading days</li>
             <li className="flex justify-between"><span className="text-mute">Cash always kept</span>{snap?.rules.min_cash_pct ?? 5}%</li>
@@ -72,7 +72,7 @@ export function HeadView() {
           </ul>
         </Panel>
         <Panel title="Rule changes from email" accent="pink" right={`${changes.length}`}>
-          <ul className="space-y-1.5 text-[12px]">
+          <ul className="space-y-1.5 text-[11px]">
             {changes.slice(-5).reverse().map((c, i) => (
               <li key={i}><span className="font-mono text-dim">{ist(c.received_at)}</span> <span className="text-up">{c.applied?.join("; ")}</span></li>
             ))}
@@ -80,7 +80,7 @@ export function HeadView() {
           </ul>
         </Panel>
         <Panel title="Learning: trust in news sources" accent="teal" right="1.0 = neutral">
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[11px]">
             {trustRows.map(([src, v]) => (
               <li key={src} className="flex justify-between"><span>{src}</span><span className={v < 1 ? "text-down" : v > 1 ? "text-up" : ""}>{v < 1 ? "▼ " : v > 1 ? "▲ " : ""}{v.toFixed(2)}</span></li>
             ))}

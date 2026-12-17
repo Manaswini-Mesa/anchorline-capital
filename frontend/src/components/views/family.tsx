@@ -22,10 +22,10 @@ export function FamilyView() {
       </div>
       <Panel title="Your share over time" accent="teal" className="mt-2" right="dashed line = starting value"><EquityArea data={eq} scale={share} h={260} /></Panel>
       <Panel title="What happened and why" accent="lav" className="mt-2">
-        <ul className="space-y-2 text-[12.5px]">
+        <ul className="space-y-2 text-[11.5px]">
           {recent.map((t) => (
             <li key={t.id} className="flex flex-wrap items-baseline gap-x-2 border-t border-[#1b1b1f] pt-2 first:border-0 first:pt-0">
-              <span className={`rounded px-1.5 font-mono text-[10px] ${t.status === "closed" ? "bg-downbg text-down" : "bg-upbg text-up"}`}>{t.status === "closed" ? "SOLD" : "BOUGHT"}</span>
+              <span className={`rounded px-1.5 font-mono text-[9px] ${t.status === "closed" ? "bg-downbg text-down" : "bg-upbg text-up"}`}>{t.status === "closed" ? "SOLD" : "BOUGHT"}</span>
               <b>{t.symbol}</b>
               {t.pnl !== undefined && <span className={`font-mono ${tone(t.pnl)}`}>{arrow(t.pnl)} {usd(t.pnl * share)} for your family</span>}
               <span className="text-mute">because: {t.news.headline} (<a className="text-lime hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</span>

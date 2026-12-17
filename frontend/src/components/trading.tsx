@@ -88,7 +88,7 @@ export function CandleChart({ candles, intraday, h = 360 }: { candles: Candle[];
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-1 flex gap-4 font-mono text-[10.5px] text-mute">
+      <div className="mt-1 flex gap-4 font-mono text-[9.5px] text-mute">
         <span>O <b className="text-ink">{last.o}</b></span><span>H <b className="text-up">{last.h}</b></span>
         <span>L <b className="text-down">{last.l}</b></span><span>C <b className="text-ink">{last.c}</b></span>
         <span>V <b className="text-ink">{compact(last.v)}</b></span><span className="text-lime">— MA{intraday ? 12 : 10}</span>
@@ -106,7 +106,7 @@ export function ScoreBreakdown({ q, weights }: { q: Quote; weights: Record<strin
   return (
     <div className="space-y-2">
       {Object.entries(q.parts).map(([k, v]) => (
-        <div key={k} className="grid grid-cols-[130px_1fr_52px] items-center gap-2 text-[11px]">
+        <div key={k} className="grid grid-cols-[130px_1fr_52px] items-center gap-2 text-[10px]">
           <span className="text-mute">{PART_LABEL[k]} <span className="text-dim">{Math.round((weights[k] ?? 0) * 100)}%</span></span>
           <div className="relative h-2.5 rounded-sm bg-[#1d1d22]">
             <div className="absolute left-1/2 top-0 h-full w-px bg-[#3a3a44]" />

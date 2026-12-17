@@ -11,7 +11,7 @@ export function CardTitle({ className, ...props }: React.ComponentProps<"div">) 
   return <div data-slot="card-title" className={cn("font-semibold leading-none", className)} {...props} />;
 }
 export function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-description" className={cn("text-sm text-muted-foreground", className)} {...props} />;
+  return <div data-slot="card-description" className={cn("text-xs text-muted-foreground", className)} {...props} />;
 }
 export function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("px-6 pb-6 pt-4", className)} {...props} />;
