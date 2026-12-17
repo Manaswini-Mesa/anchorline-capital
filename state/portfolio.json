@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-17T17:40:33.808742+00:00",
+  "as_of": "2026-12-17T17:43:05.089993+00:00",
   "market_open": true,
   "next_open": "2026-12-18 09:30:00-05:00",
   "next_close": "2026-12-17 16:00:00-05:00",
-  "equity": 100278.16,
+  "equity": 100232.25,
   "cash": 74421.39,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,31 +11,31 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.66,
-      "market_value": 8538.66,
-      "unrealized_pl": 24.03,
-      "unrealized_pct": 0.282,
+      "price": 10.65,
+      "market_value": 8530.65,
+      "unrealized_pl": 16.02,
+      "unrealized_pct": 0.188,
       "weight_pct": 8.51
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 222.795,
-      "market_value": 8466.21,
-      "unrealized_pl": 45.03,
-      "unrealized_pct": 0.535,
-      "weight_pct": 8.44
+      "price": 223.265,
+      "market_value": 8484.07,
+      "unrealized_pl": 62.89,
+      "unrealized_pct": 0.747,
+      "weight_pct": 8.46
     },
     {
       "symbol": "DRTS",
       "qty": 697.0,
       "avg_entry": 12.4,
-      "price": 12.7,
-      "market_value": 8851.9,
-      "unrealized_pl": 209.1,
-      "unrealized_pct": 2.419,
-      "weight_pct": 8.83
+      "price": 12.62,
+      "market_value": 8796.14,
+      "unrealized_pl": 153.34,
+      "unrealized_pct": 1.774,
+      "weight_pct": 8.78
     }
   ],
   "rules": {
@@ -57,63 +57,63 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 716.17,
-      "change_pct": 2.88
+      "price": 716.21,
+      "change_pct": 2.89
     },
     {
       "symbol": "QQQ",
-      "price": 663.77,
-      "change_pct": 3.87
+      "price": 663.9,
+      "change_pct": 3.89
     },
     {
       "symbol": "DIA",
-      "price": 489.07,
-      "change_pct": 1.97
+      "price": 489.14,
+      "change_pct": 1.99
     },
     {
       "symbol": "IWM",
-      "price": 264.35,
+      "price": 264.33,
       "change_pct": 2.27
     },
     {
       "symbol": "AAPL",
-      "price": 329.27,
-      "change_pct": 0.84
+      "price": 329.24,
+      "change_pct": 0.83
     },
     {
       "symbol": "MSFT",
-      "price": 440.45,
-      "change_pct": 4.46
+      "price": 440.82,
+      "change_pct": 4.55
     },
     {
       "symbol": "NVDA",
-      "price": 135.9,
-      "change_pct": 10.43
+      "price": 135.84,
+      "change_pct": 10.39
     },
     {
       "symbol": "AMZN",
-      "price": 259.53,
-      "change_pct": 3.78
+      "price": 259.64,
+      "change_pct": 3.82
     },
     {
       "symbol": "GOOGL",
-      "price": 277.72,
-      "change_pct": 4.49
+      "price": 277.62,
+      "change_pct": 4.46
     },
     {
       "symbol": "META",
-      "price": 708.74,
-      "change_pct": 4.61
+      "price": 708.62,
+      "change_pct": 4.59
     },
     {
       "symbol": "TSLA",
-      "price": 376.39,
-      "change_pct": 3.55
+      "price": 376.81,
+      "change_pct": 3.66
     },
     {
       "symbol": "JPM",
-      "price": 300.64,
-      "change_pct": 3.06
+      "price": 300.5,
+      "change_pct": 3.01
     },
     {
       "symbol": "CMPS",
@@ -122,8 +122,8 @@
     },
     {
       "symbol": "CTAS",
-      "price": 222.9,
-      "change_pct": 2.51
+      "price": 223.13,
+      "change_pct": 2.62
     },
     {
       "symbol": "DRTS",
@@ -133,7 +133,7 @@
     {
       "symbol": "BRSL",
       "price": 8.97,
-      "change_pct": 2.87
+      "change_pct": 2.92
     },
     {
       "symbol": "STR",
@@ -157,13 +157,13 @@
     },
     {
       "symbol": "BILL",
-      "price": 61.82,
-      "change_pct": -0.13
+      "price": 61.83,
+      "change_pct": -0.12
     },
     {
       "symbol": "ABG",
-      "price": 198.56,
-      "change_pct": 1.31
+      "price": 198.25,
+      "change_pct": 1.16
     }
   ],
   "spy": [
@@ -356,6 +356,11 @@
       "t": "2026-12-17T17:35:00+00:00",
       "c": 715.96,
       "v": 4831
+    },
+    {
+      "t": "2026-12-17T17:40:00+00:00",
+      "c": 716.27,
+      "v": 6460
     }
   ]
 }
