@@ -11,6 +11,9 @@ import {
 const card = "rounded-xl border border-edge bg-card";
 const num = "font-mono tabular-nums";
 
+const INDEX_ACCENT: Record<string, Accent> = { SPY: "sky", QQQ: "lav", DIA: "amber", IWM: "pink" };
+const INDEX_ORDER = ["SPY", "QQQ", "DIA", "IWM"];
+
 const viewColour = (v: Quote["view"]) => (v === "BULLISH" ? ACCENT.up : v === "BEARISH" ? ACCENT.down : ACCENT.amber);
 
 /** The five signals behind the score, each as a crisp word and a centre-out bar (green = pushes up). */
@@ -87,6 +90,7 @@ export function DeskView() {
 
   const rows = useMemo(() => mkt?.symbols ?? [], [mkt]);
   const stocks = rows.filter((r) => !r.index);
+  const indexes = INDEX_ORDER.map((s) => rows.find((r) => r.symbol === s)).filter((r): r is Quote => !!r);
   const current = rows.find((r) => r.symbol === sel) ?? rows.find((r) => r.held) ?? stocks[0];
   const list = rows
     .filter((r) => (filter === "HELD" ? r.held : filter === "ALL" ? true : r.view === filter))
@@ -112,6 +116,21 @@ export function DeskView() {
         <Kpi label="Open profit / loss" accent={openPl >= 0 ? "up" : "down"} tone={openPl >= 0 ? "up" : "down"} sub={`${snap?.positions.length ?? 0} open positions`}><Glide value={openPl} fmt={(v) => usd(v)} /></Kpi>
         <Kpi label="Completed trades" accent="lav" sub={`goal ${PILOT_TARGET} · win rate ${s.winRate === undefined ? "-" : `${s.winRate.toFixed(0)}%`}`}>{s.closed} / {PILOT_TARGET}</Kpi>
       </div>
+
+      {/* 2. indexes: one slim strip */}
+      {indexes.length > 0 && (
+        <div className="mt-3 grid grid-cols-2 divide-x divide-edge rounded-xl border border-edge bg-card lg:grid-cols-4">
+          {indexes.map((r) => (
+            <button key={r.symbol} onClick={() => setSel(r.symbol)} className="flex items-center justify-between gap-3 px-4 py-2 text-left transition hover:bg-white/[0.03]">
+              <span className="flex items-center gap-2 text-[11.5px] text-mute"><span className="h-1.5 w-1.5 rounded-full" style={{ background: ACCENT[INDEX_ACCENT[r.symbol]] }} />{r.name}</span>
+              <span className="flex items-center gap-3">
+                <MiniSpark data={r.spark} up={(r.change_pct ?? 0) >= 0} w={56} h={18} />
+                <span className={`${num} text-right`}><span className="text-[12px]">{r.price.toFixed(2)}</span> <span className={`text-[11px] ${tone(r.change_pct)}`}>{arrow(r.change_pct)} {pct(r.change_pct)}</span></span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* 3. watchlist | chart + outlook | model picks */}
       <div className="mt-3 grid gap-3 xl:h-[668px] xl:grid-cols-[288px_minmax(0,1fr)_272px]">
