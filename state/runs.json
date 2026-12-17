@@ -234,5 +234,35 @@
     "seconds": 15.3,
     "news_scanned": 0,
     "signals": 0
+  },
+  {
+    "started_at": "2026-12-17T16:48:03.716778+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T16:48:20.060236+00:00",
+    "seconds": 16.3,
+    "news_scanned": 0,
+    "signals": 0
+  },
+  {
+    "started_at": "2026-12-17T16:50:28.403693+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T16:50:44.267074+00:00",
+    "seconds": 15.9,
+    "news_scanned": 0,
+    "signals": 0
+  },
+  {
+    "started_at": "2026-12-17T16:52:54.091220+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T16:53:10.703905+00:00",
+    "seconds": 16.6,
+    "news_scanned": 0,
+    "signals": 0
   }
 ]
