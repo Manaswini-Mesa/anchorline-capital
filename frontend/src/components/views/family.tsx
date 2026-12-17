@@ -1,7 +1,7 @@
 "use client";
-import { Allocation, C, EquityArea, Glide, PnlBars, Spark } from "@/components/charts";
+import { EquityArea, Glide } from "@/components/charts";
 import { Kpi, Panel, Shell } from "@/components/dash";
-import { FAMILIES, pct, START, usd, useEquity, useSnapshot, useTrades } from "@/lib/data";
+import { arrow, FAMILIES, pct, START, tone, usd, useEquity, useSnapshot, useTrades } from "@/lib/data";
 
 export function FamilyView() {
   const { data: snap } = useSnapshot();
@@ -13,44 +13,27 @@ export function FamilyView() {
   const mine = equity * share;
   const ret = (equity / START - 1) * 100;
   const recent = [...trades].filter((t) => t.status !== "entry_failed").sort((a, b) => b.decided_at.localeCompare(a.decided_at)).slice(0, 6);
-  const series = eq.slice(-200).map((e) => e.equity * share);
   return (
     <Shell title="Family view" sub="Representative family view: one of 14 families, each holding an equal 1/14 share. Read-only.">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Kpi label="Your family's share" sub={`started at ${usd(START * share)}`} chart={<Spark data={series} />}>
-          <Glide value={mine} fmt={(v) => usd(v)} />
-        </Kpi>
-        <Kpi label="Gain / loss" tone={ret >= 0 ? "up" : "down"} sub={pct(ret)} chart={<Spark data={series.map((v) => v - START * share)} color={ret >= 0 ? C.pos : C.neg} />}>
-          <Glide value={mine - START * share} fmt={(v) => usd(v)} />
-        </Kpi>
-        <Kpi label="Share in cash" sub={`${((cash / equity) * 100).toFixed(1)}% of your share`}
-          chart={<div className="h-2 overflow-hidden rounded-full bg-[#333]"><div className="h-full rounded-full bg-lav transition-all duration-1000" style={{ width: `${(cash / equity) * 100}%` }} /></div>}>
-          <Glide value={cash * share} fmt={(v) => usd(v)} />
-        </Kpi>
-        <Kpi label="Share invested" sub={`${snap?.positions.length ?? 0} companies, max 10% each`}
-          chart={<div className="h-2 overflow-hidden rounded-full bg-[#333]"><div className="h-full rounded-full bg-lime transition-all duration-1000" style={{ width: `${(1 - cash / equity) * 100}%` }} /></div>}>
-          <Glide value={(equity - cash) * share} fmt={(v) => usd(v)} />
-        </Kpi>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Kpi label="Your family's share" accent="teal" sub={`started at ${usd(START * share)}`}><Glide value={mine} fmt={(v) => usd(v)} /></Kpi>
+        <Kpi label="Gain / loss" accent={ret >= 0 ? "up" : "down"} tone={ret >= 0 ? "up" : "down"} sub={`${arrow(ret)} ${pct(ret)}`}><Glide value={mine - START * share} fmt={(v) => usd(v)} /></Kpi>
+        <Kpi label="Invested / cash" accent="lav" sub={`${snap?.positions.length ?? 0} companies, max 10% each`}>{((1 - cash / equity) * 100).toFixed(0)}% / {((cash / equity) * 100).toFixed(0)}%</Kpi>
       </div>
-      <div className="mt-3 grid gap-3 xl:grid-cols-12">
-        <Panel title="Your share over time" right="dashed line = starting value" className="xl:col-span-8"><EquityArea data={eq} scale={share} h={300} /></Panel>
-        <Panel title="What your share holds" className="xl:col-span-4"><Allocation positions={snap?.positions ?? []} cash={cash} scale={share} h={300} /></Panel>
-      </div>
-      <div className="mt-3 grid gap-3 xl:grid-cols-2">
-        <Panel title="Profit or loss per trade, for your family"><PnlBars trades={trades} scale={share} h={240} /></Panel>
-        <Panel title="Recent activity and why">
-          <ul className="space-y-3 text-[12.5px]">
-            {recent.map((t) => (
-              <li key={t.id} className="row-in rounded-lg border border-edge bg-[#18181b] p-3">
-                <div className="flex items-center gap-2"><b>{t.status === "closed" ? "Sold" : "Bought"} {t.symbol}</b>
-                  {t.pnl !== undefined && <span className={`font-mono ${t.pnl >= 0 ? "text-up" : "text-down"}`}>{usd(t.pnl * share)}</span>}</div>
-                <div className="text-mute">Because: {t.news.headline} (<a className="text-lime hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</div>
-              </li>
-            ))}
-            {!recent.length && <li className="text-mute">No activity yet. Trades happen only during US market hours (8 pm-2:30 am IST).</li>}
-          </ul>
-        </Panel>
-      </div>
+      <Panel title="Your share over time" accent="teal" className="mt-2" right="dashed line = starting value"><EquityArea data={eq} scale={share} h={260} /></Panel>
+      <Panel title="What happened and why" accent="lav" className="mt-2">
+        <ul className="space-y-2 text-[12.5px]">
+          {recent.map((t) => (
+            <li key={t.id} className="flex flex-wrap items-baseline gap-x-2 border-t border-[#1b1b1f] pt-2 first:border-0 first:pt-0">
+              <span className={`rounded px-1.5 font-mono text-[10px] ${t.status === "closed" ? "bg-downbg text-down" : "bg-upbg text-up"}`}>{t.status === "closed" ? "SOLD" : "BOUGHT"}</span>
+              <b>{t.symbol}</b>
+              {t.pnl !== undefined && <span className={`font-mono ${tone(t.pnl)}`}>{arrow(t.pnl)} {usd(t.pnl * share)} for your family</span>}
+              <span className="text-mute">because: {t.news.headline} (<a className="text-lime hover:underline" href={t.news.url} target="_blank" rel="noreferrer">source</a>)</span>
+            </li>
+          ))}
+          {!recent.length && <li className="text-mute">No activity yet. Trades happen only while the US market is open (8 pm-2:30 am IST).</li>}
+        </ul>
+      </Panel>
     </Shell>
   );
 }

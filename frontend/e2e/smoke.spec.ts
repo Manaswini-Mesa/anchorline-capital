@@ -18,10 +18,11 @@ for (const v of views) {
 
 test("trading desk line-item tabs switch", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("button", { name: /All stocks/ })).toBeVisible();
+  await page.getByRole("button", { name: /Positions \(/ }).click();
+  await expect(page.getByText("Avg cost")).toBeVisible();
   await page.getByRole("button", { name: /Trades & orders/ }).click();
-  await expect(page.getByText("Why bought · news")).toBeVisible();
-  await page.getByRole("button", { name: /Signal log/ }).click();
-  await expect(page.getByText("Decision", { exact: true })).toBeVisible();
+  await expect(page.getByText("Why · news")).toBeVisible();
 });
 
 test("navigation between the views works", async ({ page }) => {
