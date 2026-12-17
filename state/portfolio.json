@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-17T18:57:58.305253+00:00",
+  "as_of": "2026-12-17T19:00:24.648984+00:00",
   "market_open": true,
   "next_open": "2026-12-18 09:30:00-05:00",
   "next_close": "2026-12-17 16:00:00-05:00",
-  "equity": 100558.97,
+  "equity": 100527.93,
   "cash": 74421.39,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,31 +11,31 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.9714,
-      "market_value": 8788.0914,
-      "unrealized_pl": 273.4614,
-      "unrealized_pct": 3.212,
+      "price": 10.965,
+      "market_value": 8782.965,
+      "unrealized_pl": 268.335,
+      "unrealized_pct": 3.151,
       "weight_pct": 8.74
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 225.73,
-      "market_value": 8577.74,
-      "unrealized_pl": 156.56,
-      "unrealized_pct": 1.859,
+      "price": 225.69,
+      "market_value": 8576.22,
+      "unrealized_pl": 155.04,
+      "unrealized_pct": 1.841,
       "weight_pct": 8.53
     },
     {
       "symbol": "DRTS",
       "qty": 697.0,
       "avg_entry": 12.4,
-      "price": 12.585,
-      "market_value": 8771.745,
-      "unrealized_pl": 128.945,
-      "unrealized_pct": 1.492,
-      "weight_pct": 8.72
+      "price": 12.55,
+      "market_value": 8747.35,
+      "unrealized_pl": 104.55,
+      "unrealized_pct": 1.21,
+      "weight_pct": 8.7
     }
   ],
   "rules": {
@@ -57,73 +57,73 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 717.16,
-      "change_pct": 3.02
+      "price": 716.87,
+      "change_pct": 2.98
     },
     {
       "symbol": "QQQ",
-      "price": 665.01,
-      "change_pct": 4.07
+      "price": 664.86,
+      "change_pct": 4.04
     },
     {
       "symbol": "DIA",
-      "price": 489.21,
-      "change_pct": 2.0
+      "price": 489.04,
+      "change_pct": 1.96
     },
     {
       "symbol": "IWM",
-      "price": 264.57,
-      "change_pct": 2.36
+      "price": 264.52,
+      "change_pct": 2.34
     },
     {
       "symbol": "AAPL",
-      "price": 328.88,
-      "change_pct": 0.72
+      "price": 328.99,
+      "change_pct": 0.75
     },
     {
       "symbol": "MSFT",
-      "price": 440.23,
-      "change_pct": 4.41
+      "price": 440.27,
+      "change_pct": 4.42
     },
     {
       "symbol": "NVDA",
-      "price": 137.48,
-      "change_pct": 11.72
+      "price": 137.35,
+      "change_pct": 11.61
     },
     {
       "symbol": "AMZN",
-      "price": 259.15,
-      "change_pct": 3.62
+      "price": 259.21,
+      "change_pct": 3.65
     },
     {
       "symbol": "GOOGL",
-      "price": 279.59,
-      "change_pct": 5.2
+      "price": 279.58,
+      "change_pct": 5.19
     },
     {
       "symbol": "META",
-      "price": 708.17,
-      "change_pct": 4.53
+      "price": 707.41,
+      "change_pct": 4.41
     },
     {
       "symbol": "TSLA",
-      "price": 376.86,
-      "change_pct": 3.68
+      "price": 376.5,
+      "change_pct": 3.58
     },
     {
       "symbol": "JPM",
-      "price": 300.56,
-      "change_pct": 3.03
+      "price": 300.48,
+      "change_pct": 3.01
     },
     {
       "symbol": "CMPS",
-      "price": 10.97,
-      "change_pct": 14.38
+      "price": 10.96,
+      "change_pct": 14.28
     },
     {
       "symbol": "CTAS",
-      "price": 225.73,
-      "change_pct": 3.81
+      "price": 225.71,
+      "change_pct": 3.8
     },
     {
       "symbol": "DRTS",
@@ -132,8 +132,8 @@
     },
     {
       "symbol": "BRSL",
-      "price": 9.0,
-      "change_pct": 3.21
+      "price": 8.99,
+      "change_pct": 3.15
     },
     {
       "symbol": "STR",
@@ -152,8 +152,8 @@
     },
     {
       "symbol": "AEBI",
-      "price": 8.77,
-      "change_pct": 1.92
+      "price": 8.8,
+      "change_pct": 2.38
     },
     {
       "symbol": "BILL",
@@ -162,8 +162,8 @@
     },
     {
       "symbol": "ABG",
-      "price": 199.94,
-      "change_pct": 2.02
+      "price": 200.35,
+      "change_pct": 2.23
     }
   ],
   "spy": [
@@ -434,8 +434,8 @@
     },
     {
       "t": "2026-12-17T18:55:00+00:00",
-      "c": 717.16,
-      "v": 3267
+      "c": 717.1,
+      "v": 5085
     }
   ]
 }
