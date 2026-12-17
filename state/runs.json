@@ -164,5 +164,15 @@
     "seconds": 28.1,
     "news_scanned": 250,
     "signals": 16
+  },
+  {
+    "started_at": "2026-12-17T16:30:20.661607+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T16:30:45.411162+00:00",
+    "seconds": 24.8,
+    "news_scanned": 0,
+    "signals": 0
   }
 ]

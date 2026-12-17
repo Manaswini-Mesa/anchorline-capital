@@ -2,8 +2,8 @@
   {
     "id": "al-fc61e8cb7276ce12480c",
     "symbol": "CTAS",
-    "qty": 38,
-    "status": "pending_entry",
+    "qty": 38.0,
+    "status": "open",
     "entry_order_id": "22f896fe-1ad4-43eb-ae22-f0327e44f5e2",
     "decided_at": "2026-12-17T11:27:50.893629-05:00",
     "price_at_decision": 221.15,
@@ -37,13 +37,15 @@
       "take_profit_pct": 6.0,
       "blocked_symbols": [],
       "paused": false
-    }
+    },
+    "entry_price": 221.61,
+    "opened_at": "2026-12-17 16:27:56.661665+00:00"
   },
   {
     "id": "al-6bd79e5a5f9084fd97ea",
     "symbol": "DRTS",
-    "qty": 697,
-    "status": "pending_entry",
+    "qty": 697.0,
+    "status": "open",
     "entry_order_id": "7e99b480-1276-47c2-bee7-52d3447b42c2",
     "decided_at": "2026-12-17T11:27:50.893629-05:00",
     "price_at_decision": 12.19,
@@ -77,6 +79,8 @@
       "take_profit_pct": 6.0,
       "blocked_symbols": [],
       "paused": false
-    }
+    },
+    "entry_price": 12.4,
+    "opened_at": "2026-12-17 16:27:57.600463+00:00"
   }
 ]
