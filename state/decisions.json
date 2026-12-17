@@ -1,1 +1,208 @@
-[]
+[
+  {
+    "at": "2026-12-17T16:27:56.427218+00:00",
+    "symbol": "CTAS",
+    "type": "ENTRY",
+    "status": "APPROVED",
+    "reasons": [
+      "ALL_CHECKS_PASSED"
+    ],
+    "score": 3.0,
+    "headline": "Cintas Corporation Reports Q2 Fiscal 2027 Financial Results and Raises Outlook",
+    "url": "https://www.marketscreener.com/news/earnings-flash-ctas-cintas-corporation-reports-q2-revenue-3-07b-vs-factset-est-of-3-03b-ce7850ddd88ef52c"
+  },
+  {
+    "at": "2026-12-17T16:27:57.058502+00:00",
+    "symbol": "DRTS",
+    "type": "ENTRY",
+    "status": "APPROVED",
+    "reasons": [
+      "ALL_CHECKS_PASSED"
+    ],
+    "score": 2.5,
+    "headline": "Alpha Tau Medical Receives FDA Approval for OUTSMART Clinical Trial",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423509/0/en/alpha-tau-receives-fda-approval-to-initiate-first-alpha-dart-clinical-trial-for-recurrent-brain-metastases.html"
+  },
+  {
+    "at": "2026-12-17T16:27:57.697230+00:00",
+    "symbol": "ATEX",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Oppenheimer Initiates Coverage on Anterix With Outperform Rating",
+    "url": "https://www.marketscreener.com/news/oppenheimer-initiates-coverage-on-anterix-with-outperform-rating-170-price-target-ce7850ddd98fff2c"
+  },
+  {
+    "at": "2026-12-17T16:27:57.977759+00:00",
+    "symbol": "HRMY",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Oppenheimer Raises Price Target on Harmony Biosciences",
+    "url": "https://www.marketscreener.com/news/oppenheimer-adjusts-price-target-on-harmony-biosciences-to-80-from-70-keeps-outperform-rating-ce7850ddd88fff21"
+  },
+  {
+    "at": "2026-12-17T16:27:58.706119+00:00",
+    "symbol": "ABM",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Deutsche Bank Raises Price Target on ABM Industries to $58 From $54",
+    "url": "https://www.marketscreener.com/news/deutsche-bank-raises-price-target-on-abm-industries-to-58-from-54-keeps-hold-rating-ce7850ddd981f42d"
+  },
+  {
+    "at": "2026-12-17T16:27:59.027646+00:00",
+    "symbol": "UBSI",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Raymond James Upgrades United Bankshares to Strong Buy",
+    "url": "https://www.marketscreener.com/news/raymond-james-upgrades-united-bankshares-to-strong-buy-from-outperform-price-target-52-ce7850dcd08af620"
+  },
+  {
+    "at": "2026-12-17T16:27:59.306740+00:00",
+    "symbol": "FISV",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Autonomous Research Upgrades Fiserv to Outperform",
+    "url": "https://www.marketscreener.com/news/autonomous-research-upgrades-fiserv-to-outperform-57-price-target-ce7850ddd981ff2c"
+  },
+  {
+    "at": "2026-12-17T16:27:59.608977+00:00",
+    "symbol": "NDAQ",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Keefe, Bruyette & Woods Upgrades Nasdaq to Outperform",
+    "url": "https://www.marketscreener.com/news/keefe-bruyette-woods-upgrades-nasdaq-to-outperform-from-market-perform-price-target-is-130-ce7850ddd98ffe2c"
+  },
+  {
+    "at": "2026-12-17T16:27:59.944506+00:00",
+    "symbol": "GS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 2.0,
+    "headline": "Goldman Sachs Initiates Coverage on RS Group with Buy Rating",
+    "url": "https://www.marketscreener.com/news/goldman-sachs-kicks-off-rs-group-coverage-with-buy-rating-ce7850ddd88dfe24"
+  },
+  {
+    "at": "2026-12-17T16:28:00.270451+00:00",
+    "symbol": "SNPS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "Synopsys Authorizes New $2.5 Billion Share Repurchase Program",
+    "url": "https://www.marketscreener.com/news/synopsys-tops-up-share-buyback-capacity-to-up-to-2-50-billion-ce7850dddb8bf42d"
+  },
+  {
+    "at": "2026-12-17T16:28:00.556292+00:00",
+    "symbol": "RTX",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "RTX's Raytheon Awarded $1.9 Billion Contract for Patriot Systems in Germany",
+    "url": "https://www.prnewswire.com/news-releases/rtxs-raytheon-awarded-1-9-billion-contract-to-produce-truck-mounted-patriot-interceptor-configuration-for-germany-302970792.html"
+  },
+  {
+    "at": "2026-12-17T16:28:00.864163+00:00",
+    "symbol": "AIR",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "Airbus Wins German Armed Forces Contract for Missile Detection Satellites",
+    "url": "https://www.marketscreener.com/news/airbus-wins-german-army-contract-for-space-based-missile-detection-satellites-ce7850dddb8ef025"
+  },
+  {
+    "at": "2026-12-17T16:28:01.263806+00:00",
+    "symbol": "HSBC",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "HSBC Holdings plc Announces Share Repurchase and Cancellation",
+    "url": "https://www.moomoo.com/ja/news/post/1007889826/hsbc-holdings-00005-hk-repurchased-980000-shares-on-december-16"
+  },
+  {
+    "at": "2026-12-17T16:28:01.585763+00:00",
+    "symbol": "FDS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "FactSet Board Approves $1 Billion Share Repurchase Authorization",
+    "url": "https://www.nasdaq.com/articles/factset-q1-net-income-rises-reaffirms-fy27-outlook"
+  },
+  {
+    "at": "2026-12-17T16:28:01.879929+00:00",
+    "symbol": "ALL",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "The Allstate Corporation Announces New $5 Billion Share Repurchase Program",
+    "url": "https://www.prnewswire.com/news-releases/allstate-announces-5-billion-share-repurchase-authorization-302970849.html"
+  },
+  {
+    "at": "2026-12-17T16:28:02.202974+00:00",
+    "symbol": "HAL",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "CYCLE_TRADE_LIMIT"
+    ],
+    "score": 1.5,
+    "headline": "Shell Selects Halliburton for Deepwater Completions Project in Malaysia",
+    "url": "https://www.finanznachrichten.de/nachrichten-index/europe-50.htm"
+  }
+]

@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "al-fc61e8cb7276ce12480c",
+    "symbol": "CTAS",
+    "qty": 38,
+    "status": "pending_entry",
+    "entry_order_id": "22f896fe-1ad4-43eb-ae22-f0327e44f5e2",
+    "decided_at": "2026-12-17T11:27:50.893629-05:00",
+    "price_at_decision": 221.15,
+    "reason": "News event (guidance raise) in 'Cintas Corporation Reports Q2 Fiscal 2027 Financial Results and Raises Outlook' from fiscal.ai (score +3.0 x source trust 1.00 = +3.00).",
+    "news": {
+      "symbol": "CTAS",
+      "score": 3.0,
+      "raw_score": 3.0,
+      "events": [
+        "guidance_raise"
+      ],
+      "source": "fiscal.ai",
+      "trust": 1.0,
+      "headline": "Cintas Corporation Reports Q2 Fiscal 2027 Financial Results and Raises Outlook",
+      "url": "https://www.marketscreener.com/news/earnings-flash-ctas-cintas-corporation-reports-q2-revenue-3-07b-vs-factset-est-of-3-03b-ce7850ddd88ef52c",
+      "published_at": "2026-12-17 14:32:36+00:00",
+      "article_id": "146456064",
+      "reasons": []
+    },
+    "rules_version": {
+      "max_position_pct": 10.0,
+      "target_position_pct": 8.5,
+      "max_hold_days": 3,
+      "min_cash_pct": 5.0,
+      "max_new_trades_per_day": 5,
+      "max_new_trades_per_cycle": 2,
+      "min_signal_score": 2.5,
+      "max_news_age_minutes": 180,
+      "min_price": 5.0,
+      "stop_loss_pct": -5.0,
+      "take_profit_pct": 6.0,
+      "blocked_symbols": [],
+      "paused": false
+    }
+  },
+  {
+    "id": "al-6bd79e5a5f9084fd97ea",
+    "symbol": "DRTS",
+    "qty": 697,
+    "status": "pending_entry",
+    "entry_order_id": "7e99b480-1276-47c2-bee7-52d3447b42c2",
+    "decided_at": "2026-12-17T11:27:50.893629-05:00",
+    "price_at_decision": 12.19,
+    "reason": "News event (regulatory approval) in 'Alpha Tau Medical Receives FDA Approval for OUTSMART Clinical Trial' from fiscal.ai (score +2.5 x source trust 1.00 = +2.50).",
+    "news": {
+      "symbol": "DRTS",
+      "score": 2.5,
+      "raw_score": 2.5,
+      "events": [
+        "regulatory_approval"
+      ],
+      "source": "fiscal.ai",
+      "trust": 1.0,
+      "headline": "Alpha Tau Medical Receives FDA Approval for OUTSMART Clinical Trial",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423509/0/en/alpha-tau-receives-fda-approval-to-initiate-first-alpha-dart-clinical-trial-for-recurrent-brain-metastases.html",
+      "published_at": "2026-12-17 15:31:55+00:00",
+      "article_id": "146530284",
+      "reasons": []
+    },
+    "rules_version": {
+      "max_position_pct": 10.0,
+      "target_position_pct": 8.5,
+      "max_hold_days": 3,
+      "min_cash_pct": 5.0,
+      "max_new_trades_per_day": 5,
+      "max_new_trades_per_cycle": 2,
+      "min_signal_score": 2.5,
+      "max_news_age_minutes": 180,
+      "min_price": 5.0,
+      "stop_loss_pct": -5.0,
+      "take_profit_pct": 6.0,
+      "blocked_symbols": [],
+      "paused": false
+    }
+  }
+]
