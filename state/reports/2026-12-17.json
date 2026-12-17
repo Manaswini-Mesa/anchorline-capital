@@ -1,0 +1,6 @@
+{
+  "subject": "Anchorline daily report 2026-12-17: 0 bought, 0 sold, +0.00%",
+  "text": "Anchorline Capital - daily pilot report (2026-12-17)\n\nPortfolio: $100,000.00 (+0.00% since $100,000 start). Cash $100,000.00.\nCompleted trades so far: 0 (0 winners). Open positions: 0.\n\nBOUGHT (last 24h): nothing.\n\nSOLD / CLOSED (last 24h): nothing.\n\nQUIET DAY: no trade was made. Main reasons: no qualifying news events. A trade without a good reason is worse than no trade.\n\nRunning cost today: $0.00 (GitHub Actions on a public repo, Alpaca paper, Vercel Hobby, no paid AI calls).\nFull dashboard: https://anchorline-capital-alpha.vercel.app\nPaper trading only. Learning exercise, not investment advice.",
+  "email_status": "NOT_CONFIGURED",
+  "at": "2026-12-17T16:27:34.534841+00:00"
+}
