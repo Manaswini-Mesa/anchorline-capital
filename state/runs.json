@@ -544,5 +544,25 @@
     "seconds": 16.1,
     "news_scanned": 0,
     "signals": 0
+  },
+  {
+    "started_at": "2026-12-17T18:12:22.435745+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T18:12:37.700495+00:00",
+    "seconds": 15.3,
+    "news_scanned": 0,
+    "signals": 0
+  },
+  {
+    "started_at": "2026-12-17T18:16:21.071948+00:00",
+    "kind": "cycle",
+    "notes": [],
+    "emails_read": 0,
+    "finished_at": "2026-12-17T18:16:41.486068+00:00",
+    "seconds": 20.4,
+    "news_scanned": 0,
+    "signals": 0
   }
 ]
