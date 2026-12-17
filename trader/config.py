@@ -23,13 +23,16 @@ class Rules:
     target_position_pct: float = 8.5  # size of a new position (buffer under the cap)
     max_hold_days: int = 3  # trading days, entry day counts as day 1
     min_cash_pct: float = 5.0  # never let cash fall below this share of equity
-    max_new_trades_per_day: int = 12
-    max_new_trades_per_cycle: int = 3
-    min_signal_score: float = 2.0
-    max_news_age_minutes: int = 90
+    # Soft settings, tuned 17 Dec on a replay of 8 trading days of Alpaca news (4-15 Dec):
+    # score >= 2.5 gave ~3 qualifying stocks/day with a positive average 3-day result, while
+    # 2.0 let in ~47/day (mostly lone analyst upgrades) averaging -1.1%. Wider stop/target won.
+    max_new_trades_per_day: int = 5
+    max_new_trades_per_cycle: int = 2
+    min_signal_score: float = 2.5
+    max_news_age_minutes: int = 180  # catches pre-market news from 6:30 ET at the open
     min_price: float = 5.0
-    stop_loss_pct: float = -3.0
-    take_profit_pct: float = 4.0
+    stop_loss_pct: float = -5.0
+    take_profit_pct: float = 6.0
     blocked_symbols: list[str] = field(default_factory=list)
     paused: bool = False
 

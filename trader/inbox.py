@@ -28,6 +28,11 @@ def send(subject: str, body_text: str, body_html: str | None = None, to: str = R
         return "NOT_CONFIGURED"
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = os.environ["EMAIL_FROM"], to, subject
+    # Owner gets a blind copy (REPORT_BCC, default: the sending account). smtplib delivers Bcc
+    # recipients and strips the header, so the squad never sees it.
+    bcc = os.getenv("REPORT_BCC") or os.environ["EMAIL_FROM"]
+    if bcc and bcc.lower() != to.lower():
+        msg["Bcc"] = bcc
     msg.set_content(body_text)
     if body_html:
         msg.add_alternative(body_html, subtype="html")

@@ -88,8 +88,9 @@ def test_exit_reasons():
     r = Rules()
     kw = dict(negative_news=False, final_day_close=False)
     assert exit_reason(0, True, 5, r, **kw).startswith("MAX_HOLD")
-    assert exit_reason(-3.5, False, 5, r, **kw) == "STOP_LOSS"
-    assert exit_reason(4.5, False, 5, r, **kw) == "TAKE_PROFIT"
+    assert exit_reason(-3.5, False, 5, r, **kw) is None  # inside the -5% stop
+    assert exit_reason(-5.5, False, 5, r, **kw) == "STOP_LOSS"
+    assert exit_reason(6.5, False, 5, r, **kw) == "TAKE_PROFIT"
     assert exit_reason(1, False, 10.5, r, **kw) == "ABOVE_POSITION_CAP"
     assert exit_reason(1, False, 5, r, negative_news=True, final_day_close=False) == "NEGATIVE_NEWS"
     assert exit_reason(1, False, 5, r, negative_news=False, final_day_close=True) == "PILOT_END_FLATTEN"
