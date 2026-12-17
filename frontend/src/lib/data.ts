@@ -14,21 +14,23 @@ export function useNow(intervalMs = 30_000): number | null {
   return now;
 }
 
-// Public trade journal written by the GitHub Actions worker (no secrets in it).
-const BASE =
-  process.env.NEXT_PUBLIC_STATE_BASE_URL ??
-  "https://raw.githubusercontent.com/Manaswini-Mesa/anchorline-capital/main/state";
+// Public trade journal written by the live runner (no secrets in it).
+const REPO = "Manaswini-Mesa/anchorline-capital";
+const RAW = `https://raw.githubusercontent.com/${REPO}`;
 
 export const FAMILIES = 14;
 export const START = 100_000;
+export const PILOT_TARGET = 20;
 
 export type Position = {
   symbol: string; qty: number; avg_entry: number; price: number; market_value: number;
   unrealized_pl: number; unrealized_pct: number; weight_pct: number;
 };
+export type Tick = { symbol: string; price: number; change_pct: number | null };
+export type Bar = { t: string; c: number; v: number };
 export type Snapshot = {
   as_of: string; market_open: boolean; next_open: string; next_close: string; equity: number; cash: number;
-  starting_capital: number; positions: Position[]; kill_switch: boolean;
+  starting_capital: number; positions: Position[]; kill_switch: boolean; tape?: Tick[]; spy?: Bar[];
   rules: { max_position_pct: number; max_hold_days: number; min_cash_pct: number; paused: boolean; blocked_symbols: string[] };
 };
 export type Trade = {
@@ -37,30 +39,64 @@ export type Trade = {
   news: { headline: string; url: string; source: string; published_at: string; events: string[]; score: number; trust: number };
 };
 export type Decision = { at: string; symbol: string; type: string; status: string; reasons: string[]; headline?: string; url?: string; score?: number };
-export type Run = { started_at: string; finished_at?: string; seconds?: number; news_scanned?: number; signals?: number; notes?: string[] };
+export type Run = { started_at: string; finished_at?: string; seconds?: number; news_scanned?: number; signals?: number; notes?: string[]; kind?: string };
 export type RuleChange = { received_at: string; from: string; subject: string; applied?: string[]; flagged?: string[] };
 
-async function get<T>(name: string, fallback: T): Promise<T> {
-  const r = await fetch(`${BASE}/${name}?t=${Math.floor(Date.now() / 60_000)}`, { cache: "no-store" });
-  if (r.status === 404) return fallback;
-  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-  return (await r.json()) as T;
+/**
+ * Newest commit id on main. Conditional requests (ETag, 304) do not count against GitHub's
+ * public rate limit, so polling every 15 s is cheap. Files are then read at that exact commit,
+ * which avoids the 5-minute cache on the branch URL. Falls back to the branch if rate-limited.
+ */
+async function latestSha(): Promise<string> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/commits/main`, {
+      cache: "no-cache",
+      headers: { Accept: "application/vnd.github.sha" },
+    });
+    if (r.ok) return (await r.text()).trim();
+  } catch {
+    /* network hiccup: use the branch */
+  }
+  return "main";
 }
 
-const opts = { refetchInterval: 60_000 };
-export const useSnapshot = () => useQuery({ queryKey: ["snap"], queryFn: () => get<Snapshot | null>("portfolio.json", null), ...opts });
-export const useTrades = () => useQuery({ queryKey: ["trades"], queryFn: () => get<Trade[]>("trades.json", []), ...opts });
-export const useEquity = () =>
-  useQuery({ queryKey: ["equity"], queryFn: () => get<{ t: string; equity: number; cash: number }[]>("equity_history.json", []), ...opts });
-export const useDecisions = () => useQuery({ queryKey: ["dec"], queryFn: () => get<Decision[]>("decisions.json", []), ...opts });
-export const useRuns = () => useQuery({ queryKey: ["runs"], queryFn: () => get<Run[]>("runs.json", []), ...opts });
-export const useRuleChanges = () => useQuery({ queryKey: ["rules"], queryFn: () => get<RuleChange[]>("rule_changes.json", []), ...opts });
+export function useSha() {
+  return useQuery({ queryKey: ["sha"], queryFn: latestSha, refetchInterval: 15_000, staleTime: 10_000 });
+}
 
-export const usd = (n: number | undefined, d = 2) =>
-  n === undefined || Number.isNaN(n) ? "-" : n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: d, minimumFractionDigits: d });
-export const pct = (n: number | undefined, d = 2) => (n === undefined ? "-" : `${n >= 0 ? "+" : ""}${n.toFixed(d)}%`);
+function useState_<T>(name: string, fallback: T) {
+  const { data: sha } = useSha();
+  return useQuery({
+    queryKey: ["state", name, sha],
+    enabled: !!sha,
+    placeholderData: (prev) => prev,
+    staleTime: sha === "main" ? 30_000 : Infinity,
+    refetchInterval: sha === "main" ? 60_000 : false,
+    queryFn: async (): Promise<T> => {
+      const r = await fetch(`${RAW}/${sha}/state/${name}`, { cache: sha === "main" ? "no-store" : "force-cache" });
+      if (r.status === 404) return fallback;
+      if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+      return (await r.json()) as T;
+    },
+  });
+}
+
+export const useSnapshot = () => useState_<Snapshot | null>("portfolio.json", null);
+export const useTrades = () => useState_<Trade[]>("trades.json", []);
+export const useEquity = () => useState_<{ t: string; equity: number; cash: number }[]>("equity_history.json", []);
+export const useDecisions = () => useState_<Decision[]>("decisions.json", []);
+export const useRuns = () => useState_<Run[]>("runs.json", []);
+export const useRuleChanges = () => useState_<RuleChange[]>("rule_changes.json", []);
+export const useTrust = () => useState_<Record<string, number>>("source_trust.json", {});
+
+export const usd = (n: number | undefined | null, d = 2) =>
+  n === undefined || n === null || Number.isNaN(n) ? "-" : n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: d, minimumFractionDigits: d });
+export const pct = (n: number | undefined | null, d = 2) => (n === undefined || n === null ? "-" : `${n >= 0 ? "+" : ""}${n.toFixed(d)}%`);
 export const ist = (iso?: string) =>
   iso ? new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + " IST" : "-";
+export const hhmm = (iso: string, tz = "Asia/Kolkata") =>
+  new Date(iso).toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+export const nice = (code: string) => code.toLowerCase().replaceAll("_", " ");
 
 export function stats(trades: Trade[], equity: { equity: number }[]) {
   const closed = trades.filter((t) => t.status === "closed");
@@ -70,7 +106,8 @@ export function stats(trades: Trade[], equity: { equity: number }[]) {
   let peak = START, mdd = 0;
   for (const e of equity) { peak = Math.max(peak, e.equity); mdd = Math.min(mdd, (e.equity / peak - 1) * 100); }
   return {
-    closed: closed.length, open: trades.filter((t) => ["open", "pending_exit", "pending_entry"].includes(t.status)).length,
+    closed: closed.length, wins: wins.length, losses: losses.length,
+    open: trades.filter((t) => ["open", "pending_exit", "pending_entry"].includes(t.status)).length,
     winRate: closed.length ? (wins.length / closed.length) * 100 : undefined,
     realized: gross(closed), profitFactor: gross(losses) ? gross(wins) / Math.abs(gross(losses)) : undefined, maxDrawdown: mdd,
   };

@@ -1,134 +1,151 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Activity, Anchor, Briefcase, Home, ShieldCheck, Users } from "lucide-react";
-import { ist, useNow, useRuns, useSnapshot } from "@/lib/data";
+import { Anchor, ShieldCheck } from "lucide-react";
+import { useDecisions, useNow, useSnapshot, type Tick } from "@/lib/data";
 
 const NAV = [
-  { href: "/", label: "Investment Head", icon: Home },
-  { href: "/family", label: "Family view", icon: Users },
-  { href: "/owner", label: "Owner summary", icon: Briefcase },
+  { href: "/", label: "Investment Head" },
+  { href: "/family", label: "Family view" },
+  { href: "/owner", label: "Owner summary" },
 ];
 
-const TITLES: Record<string, [string, string]> = {
-  "/": ["Investment Head", "Every trade, its reason, and what the system costs to run."],
-  "/family": ["Family view", "One family's share of the pilot portfolio."],
-  "/owner": ["Owner summary", "How the pilot is doing, in one place."],
-};
-
-export function Shell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
-  const { data: snap } = useSnapshot();
-  const { data: runs } = useRuns();
-  const last = runs?.at(-1);
-  const now = useNow();
-  const stale = !last || (now !== null && now - new Date(last.started_at).getTime() > 30 * 60_000);
-  const [title, sub] = TITLES[path] ?? TITLES["/"];
+function TickerTape({ ticks }: { ticks: Tick[] }) {
+  if (!ticks.length) return <div className="h-9 border-b border-line bg-[#0a0a0a]" />;
+  const row = (k: string) => (
+    <div key={k} className="flex shrink-0 items-center">
+      {ticks.map((t) => {
+        const up = (t.change_pct ?? 0) >= 0;
+        return (
+          <span key={`${k}${t.symbol}`} className="flex items-center gap-2 px-5 font-mono text-[12.5px]">
+            <b className="text-ink">{t.symbol}</b>
+            <span key={t.price} className={up ? "flash-up" : "flash-down"}>{t.price.toFixed(2)}</span>
+            <span className={up ? "text-pos" : "text-neg"}>{up ? "▲" : "▼"} {t.change_pct === null ? "-" : `${Math.abs(t.change_pct).toFixed(2)}%`}</span>
+            <span className="text-line">|</span>
+          </span>
+        );
+      })}
+    </div>
+  );
   return (
-    <div className="flex min-h-screen bg-app font-public text-[14px] text-ink">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col px-3 py-4 md:flex">
-        <div className="mb-5 flex items-center justify-between px-2">
-          <Link href="/" className="flex items-center gap-2 font-poppins text-[15px] font-medium">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-lime text-[#161616]"><Anchor className="h-4 w-4" /></span>
-            Anchorline
-          </Link>
-          <span className="text-xs text-mute">Paper</span>
-        </div>
-        <nav aria-label="Main" className="space-y-1">
-          {NAV.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-full px-4 py-2.5 transition ${path === href ? "bg-lime font-medium text-[#161616]" : "text-ink hover:bg-sheet"}`}>
-              <Icon className="h-4 w-4" />{label}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-auto space-y-2 px-2 text-xs leading-relaxed text-mute">
-          <p>Autonomous news-driven pilot, 14-18 Dec 2026. Alpaca paper account only: no real money.</p>
-          <p>Learning exercise, not investment advice.</p>
-        </div>
-      </aside>
+    <div className="group relative h-9 overflow-hidden border-b border-line bg-[#0a0a0a]">
+      <div className="marquee flex h-full w-max items-center group-hover:[animation-play-state:paused]">{row("a")}{row("b")}</div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0a0a0a]" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0a0a0a]" />
+    </div>
+  );
+}
 
-      <div className="flex min-w-0 flex-1 flex-col p-2 md:pl-0">
-        <div className="flex-1 rounded-3xl bg-panel">
-          <div className="flex flex-wrap items-center gap-2 px-5 pt-4 md:px-8">
-            <nav className="flex gap-1 md:hidden">
-              {NAV.map(({ href, label }) => (
-                <Link key={href} href={href} className={`rounded-full px-3 py-1.5 text-xs ${path === href ? "bg-lime text-[#161616]" : "bg-sheet"}`}>{label}</Link>
-              ))}
-            </nav>
-            <div className="ml-auto flex flex-wrap items-center gap-2 text-xs">
-              <span className="flex items-center gap-1.5 rounded-full bg-sheet px-3 py-1.5"><ShieldCheck className="h-3.5 w-3.5 text-lime" />PAPER TRADING ONLY</span>
-              <span className="flex items-center gap-1.5 rounded-full bg-sheet px-3 py-1.5">
-                <span className={`h-2 w-2 rounded-full ${snap?.market_open ? "bg-pos" : "bg-dim"}`} />US market {snap?.market_open ? "OPEN" : "CLOSED"}
-              </span>
-              <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${stale ? "bg-[#433010] text-amberish" : "bg-sheet"}`}>
-                <Activity className="h-3.5 w-3.5" />worker {last ? `ran ${ist(last.started_at)}` : "not run yet"}
-              </span>
-              {snap?.kill_switch && <span className="rounded-full bg-[#4a1f19] px-3 py-1.5 text-neg">KILL SWITCH ON</span>}
-            </div>
+function NewsCrawl() {
+  const { data: dec = [] } = useDecisions();
+  const items = dec.filter((d) => d.headline).slice(-25).reverse();
+  if (!items.length) return null;
+  return (
+    <div className="relative h-8 overflow-hidden border-b border-line bg-[#121212]">
+      <div className="absolute inset-y-0 left-0 z-10 flex items-center bg-lime px-3 font-mono text-[11px] font-semibold text-[#161616]">NEWSWIRE</div>
+      <div className="marquee-slow flex h-full w-max items-center pl-28">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0 items-center">
+            {items.map((d, i) => (
+              <a key={`${k}-${i}`} href={d.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 text-[12px] hover:text-lime">
+                <span className={`rounded px-1.5 font-mono text-[10px] ${d.status === "APPROVED" ? "bg-lime text-[#161616]" : "bg-[#333331] text-mute"}`}>{d.symbol}</span>
+                <span className="text-mute">{d.headline}</span>
+              </a>
+            ))}
           </div>
-          <main id="main" className="px-5 pb-10 pt-4 md:px-8">
-            <h1 className="font-poppins text-4xl font-medium tracking-tight">{title}</h1>
-            <p className="mt-1 text-mute">{sub}</p>
-            <div className="mt-6">{children}</div>
-          </main>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Countdown({ target, now }: { target?: string; now: number | null }) {
+  if (!target || now === null) return <span className="font-mono">--:--:--</span>;
+  const s = Math.max(0, Math.floor((new Date(target).getTime() - now) / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return <span className="font-mono tabular-nums">{String(h).padStart(2, "0")}:{String(m).padStart(2, "0")}:{String(sec).padStart(2, "0")}</span>;
+}
+
+export function Shell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
+  const path = usePathname();
+  const { data: snap, isFetching } = useSnapshot();
+  const now = useNow(1000);
+  const syncAge = snap && now ? Math.max(0, Math.floor((now - new Date(snap.as_of).getTime()) / 1000)) : null;
+  const live = syncAge !== null && syncAge < (snap?.market_open ? 600 : 3900);
+  const clock = (tz: string) =>
+    now ? new Date(now).toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "--:--:--";
+  const ago = syncAge === null ? "-" : syncAge < 90 ? `${syncAge}s` : syncAge < 5400 ? `${Math.floor(syncAge / 60)}m` : `${Math.floor(syncAge / 3600)}h`;
+
+  return (
+    <div className="min-h-screen bg-app font-public text-[13px] text-ink">
+      <TickerTape ticks={snap?.tape ?? []} />
+      <header className="sticky top-0 z-20 border-b border-line bg-app/90 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 md:px-6">
+          <Link href="/" className="flex items-center gap-2 font-poppins text-[15px] font-medium">
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-lime text-[#161616]"><Anchor className="h-4 w-4" /></span>
+            Anchorline <span className="font-mono text-[11px] text-mute">TERMINAL</span>
+          </Link>
+          <nav aria-label="Main" className="flex gap-1 rounded-full bg-panel p-1">
+            {NAV.map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
+                className={`rounded-full px-3.5 py-1.5 text-[12.5px] transition ${path === href ? "bg-lime font-medium text-[#161616]" : "text-mute hover:text-ink"}`}>{label}</Link>
+            ))}
+          </nav>
+          <div className="ml-auto flex flex-wrap items-center gap-2 font-mono text-[11.5px]">
+            <span className="flex items-center gap-1.5 rounded-full bg-panel px-3 py-1.5"><ShieldCheck className="h-3.5 w-3.5 text-lime" /><span className="font-public">PAPER TRADING ONLY</span></span>
+            <span className="rounded-full bg-panel px-3 py-1.5">IST {clock("Asia/Kolkata")}</span>
+            <span className="rounded-full bg-panel px-3 py-1.5">NY {clock("America/New_York")}</span>
+            <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${snap?.market_open ? "bg-[#26310f] text-pos" : "bg-panel text-mute"}`}>
+              <span className={`h-2 w-2 rounded-full ${snap?.market_open ? "animate-pulse bg-pos" : "bg-dim"}`} />
+              {snap?.market_open ? "OPEN · closes in" : "CLOSED · opens in"} <Countdown target={snap?.market_open ? snap?.next_close : snap?.next_open} now={now} />
+            </span>
+            <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 ${live ? "bg-panel" : "bg-[#433010] text-amberish"}`}>
+              <span className={`relative flex h-2 w-2`}>
+                {live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />}
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${live ? "bg-lime" : "bg-amberish"}`} />
+              </span>
+              {live ? "LIVE" : "STALE"} · synced {ago} ago{isFetching ? " ⟳" : ""}
+            </span>
+            {snap?.kill_switch && <span className="rounded-full bg-[#4a1f19] px-3 py-1.5 text-neg">KILL SWITCH</span>}
+          </div>
         </div>
-      </div>
+      </header>
+      <NewsCrawl />
+      <main id="main" className="px-4 pb-10 pt-5 md:px-6">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 className="font-poppins text-3xl font-medium tracking-tight">{title}</h1>
+            <p className="mt-0.5 text-mute">{sub}</p>
+          </div>
+          <p className="max-w-md text-right text-[11px] text-dim">Pilot 14-18 Dec 2026 · Alpaca paper account, no real money · updates every 2 min in US market hours · not investment advice</p>
+        </div>
+        {children}
+      </main>
     </div>
   );
 }
 
-export function Kpi({ label, value, sub, tone, badge }: { label: string; value: string; sub?: string; tone?: "up" | "down"; badge?: string }) {
+export function Panel({ title, children, right, className = "" }: { title: string; children: React.ReactNode; right?: React.ReactNode; className?: string }) {
   return (
-    <div className="rounded-3xl bg-sheet p-5">
-      <div className="font-poppins text-[15px] font-medium">{label}</div>
-      <div className="mt-3 flex items-end gap-2">
-        <div className={`font-poppins text-3xl font-medium tabular-nums ${tone === "up" ? "text-pos" : tone === "down" ? "text-neg" : ""}`}>{value}</div>
-        {badge && <span className="mb-1 rounded-full bg-lime px-2 py-0.5 text-[11px] font-medium text-[#161616]">{badge}</span>}
-      </div>
-      {sub && <div className="mt-1 text-xs text-mute">{sub}</div>}
-    </div>
-  );
-}
-
-export function Panel({ title, children, right }: { title: string; children: React.ReactNode; right?: React.ReactNode }) {
-  return (
-    <section className="rounded-3xl bg-sheet p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-poppins text-[17px] font-medium">{title}</h2>
-        {right}
+    <section className={`rounded-3xl bg-sheet p-4 sm:p-5 ${className}`}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 font-poppins text-[14px] font-medium"><span className="h-1.5 w-1.5 rounded-full bg-lime" />{title}</h2>
+        {right && <div className="font-mono text-[11px] text-mute">{right}</div>}
       </div>
       {children}
     </section>
   );
 }
 
-export function EquityChart({ data, scale = 1 }: { data: { t: string; equity: number }[]; scale?: number }) {
-  const pts = data.map((d) => ({ t: d.t, v: +(d.equity * scale).toFixed(2) }));
-  if (pts.length < 2) return <Empty text="The chart fills in as the worker records the portfolio during market hours." />;
-  const lo = Math.min(...pts.map((p) => p.v)), hi = Math.max(...pts.map((p) => p.v)), pad = Math.max((hi - lo) * 0.15, hi * 0.002);
+export function Kpi({ label, children, sub, chart, tone }: { label: string; children: React.ReactNode; sub?: React.ReactNode; chart?: React.ReactNode; tone?: "up" | "down" }) {
   return (
-    <div className="h-64">
-      <ResponsiveContainer>
-        <AreaChart data={pts}>
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#d6ee6f" stopOpacity={0.35} /><stop offset="100%" stopColor="#d6ee6f" stopOpacity={0} /></linearGradient>
-          </defs>
-          <CartesianGrid stroke="#323232" vertical={false} />
-          <XAxis dataKey="t" tickFormatter={(t) => new Date(t).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })} stroke="#85857f" fontSize={11} minTickGap={40} />
-          <YAxis domain={[lo - pad, hi + pad]} tickFormatter={(v) => `$${(v / 1000).toFixed(1)}k`} stroke="#85857f" fontSize={11} width={56} />
-          <Tooltip contentStyle={{ background: "#161616", border: "1px solid #323232", borderRadius: 16 }}
-            labelFormatter={(t) => ist(String(t))} formatter={(v) => [`$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2 })}`, "Value"]} />
-          <Area type="monotone" dataKey="v" stroke="#d6ee6f" strokeWidth={2} fill="url(#g)" />
-        </AreaChart>
-      </ResponsiveContainer>
+    <div className="flex flex-col rounded-3xl bg-sheet p-4">
+      <div className="text-[11px] uppercase tracking-widest text-mute">{label}</div>
+      <div className={`mt-1.5 font-mono text-2xl tabular-nums ${tone === "up" ? "text-pos" : tone === "down" ? "text-neg" : ""}`}>{children}</div>
+      {sub && <div className="mt-0.5 text-[11px] text-mute">{sub}</div>}
+      {chart && <div className="mt-auto pt-2">{chart}</div>}
     </div>
   );
-}
-
-export function Empty({ text }: { text: string }) {
-  return <div className="rounded-2xl bg-[#1c1c1c] px-4 py-8 text-center text-sm text-mute">{text}</div>;
 }
 
 export function Status({ s }: { s: string }) {
@@ -136,5 +153,5 @@ export function Status({ s }: { s: string }) {
     open: "bg-lav text-[#161616]", closed: "bg-lime text-[#161616]", pending_entry: "bg-[#433010] text-amberish",
     pending_exit: "bg-[#433010] text-amberish", entry_failed: "bg-[#4a1f19] text-neg",
   };
-  return <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${c[s] ?? "bg-[#333331] text-mute"}`}>{s.replace("_", " ")}</span>;
+  return <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${c[s] ?? "bg-[#333331] text-mute"}`}>{s.replace("_", " ")}</span>;
 }

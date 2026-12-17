@@ -90,3 +90,23 @@
   --font-public: var(--font-public-src), ui-sans-serif, system-ui, sans-serif;
 }
 body { font-family: var(--font-public); background: #0e0e0e; color: #ecece8; }
+
+/* TERMINAL MOTION: ticker tape, news crawl, price flashes, grid */
+@theme {
+  --font-mono: var(--font-mono-src), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 55s linear infinite; }
+.marquee-slow { animation: marquee 120s linear infinite; }
+@keyframes flashUp { 0% { background: rgba(164,217,77,.55); color: #0e0e0e; } 100% { background: transparent; } }
+@keyframes flashDown { 0% { background: rgba(240,144,126,.55); color: #0e0e0e; } 100% { background: transparent; } }
+.flash-up { animation: flashUp 1.6s ease-out; border-radius: 4px; padding: 0 3px; }
+.flash-down { animation: flashDown 1.6s ease-out; border-radius: 4px; padding: 0 3px; }
+.terminal-grid {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@keyframes rowIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.row-in { animation: rowIn .5s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .marquee, .marquee-slow, .flash-up, .flash-down, .row-in { animation: none; } }
