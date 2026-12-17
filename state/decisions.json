@@ -375,5 +375,43 @@
     "score": 1.5,
     "headline": "Airbus Awarded German Armed Forces Contract for Early-Warning Satellites with OHB as Subcontractor",
     "url": "https://www.finanzen.ch/nachrichten/aktien/airbus-aktie-zieht-an-bundeswehr-setzt-bei-raketenfruehwarnung-auf-airbus-satelliten-1036846132"
+  },
+  {
+    "at": "2026-12-17T17:33:10.309529+00:00",
+    "symbol": "CMPS",
+    "type": "ENTRY",
+    "status": "APPROVED",
+    "reasons": [
+      "ALL_CHECKS_PASSED"
+    ],
+    "score": 2.5,
+    "headline": "COMPASS Pathways Plans to Donate COMP360 to VA for Veterans if FDA-Approved",
+    "url": "https://www.marketscreener.com/news/compass-pathways-plans-to-donate-comp360-to-va-for-veterans-if-fda-approved-ce7850ddd98ff220"
+  },
+  {
+    "at": "2026-12-17T17:33:10.998161+00:00",
+    "symbol": "BRSL",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Brightstar Lottery Extends Contract with WestLotto to Upgrade Central System",
+    "url": "https://www.prnewswire.com/news-releases/financial-services-latest-news/contracts-list/"
+  },
+  {
+    "at": "2026-12-17T17:33:11.301572+00:00",
+    "symbol": "HTG",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Hunting PLC Announces Share Buyback Results",
+    "url": "https://www.investegate.co.uk/announcement/rns/hunting--htg/transaction-in-own-shares/9931648"
   }
 ]

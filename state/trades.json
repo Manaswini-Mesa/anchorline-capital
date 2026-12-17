@@ -82,5 +82,47 @@
     },
     "entry_price": 12.4,
     "opened_at": "2026-12-17 16:27:57.600463+00:00"
+  },
+  {
+    "id": "al-58eb303233bf4d38c6dd",
+    "symbol": "CMPS",
+    "qty": 801.0,
+    "status": "open",
+    "entry_order_id": "8f10da4b-b139-4a77-be6e-f58126c4d0ec",
+    "decided_at": "2026-12-17T12:33:04.042744-05:00",
+    "price_at_decision": 10.63,
+    "reason": "News event (regulatory approval) in 'COMPASS Pathways Plans to Donate COMP360 to VA for Veterans if FDA-Approved' from fiscal.ai (score +2.5 x source trust 1.00 = +2.50).",
+    "news": {
+      "symbol": "CMPS",
+      "score": 2.5,
+      "raw_score": 2.5,
+      "events": [
+        "regulatory_approval"
+      ],
+      "source": "fiscal.ai",
+      "trust": 1.0,
+      "headline": "COMPASS Pathways Plans to Donate COMP360 to VA for Veterans if FDA-Approved",
+      "url": "https://www.marketscreener.com/news/compass-pathways-plans-to-donate-comp360-to-va-for-veterans-if-fda-approved-ce7850ddd98ff220",
+      "published_at": "2026-12-17 17:32:17+00:00",
+      "article_id": "146692808",
+      "reasons": []
+    },
+    "rules_version": {
+      "max_position_pct": 10.0,
+      "target_position_pct": 8.5,
+      "max_hold_days": 3,
+      "min_cash_pct": 5.0,
+      "max_new_trades_per_day": 5,
+      "max_new_trades_per_cycle": 2,
+      "min_signal_score": 2.5,
+      "max_news_age_minutes": 180,
+      "min_price": 5.0,
+      "stop_loss_pct": -5.0,
+      "take_profit_pct": 6.0,
+      "blocked_symbols": [],
+      "paused": false
+    },
+    "entry_price": 10.63,
+    "opened_at": "2026-12-17 17:33:11.861955+00:00"
   }
 ]
