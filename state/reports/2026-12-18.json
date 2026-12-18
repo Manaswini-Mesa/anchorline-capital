@@ -1,0 +1,6 @@
+{
+  "subject": "Anchorline daily report 2026-12-18: 0 bought, 0 sold, +0.88%",
+  "text": "Anchorline Capital - daily pilot report (2026-12-18)\n\nPortfolio: $100,883.06 (+0.88% since $100,000 start). Cash $74,421.38.\nCompleted trades so far: 0 (0 winners). Open positions: 3.\n\nBOUGHT (last 24h): nothing.\n\nSOLD / CLOSED (last 24h): nothing.\n\nSTILL OPEN:\n- CTAS x38.0 entry $221.61, now +2.00% (8.5% of portfolio)\n- DRTS x697.0 entry $12.40, now +1.13% (8.7% of portfolio)\n- CMPS x801.0 entry $10.63, now +7.24% (9.1% of portfolio)\n\nQUIET DAY: no trade was made. Main reasons: no qualifying news events. A trade without a good reason is worse than no trade.\n\nRunning cost today: $0.00 (GitHub Actions on a public repo, Alpaca paper, Vercel Hobby, no paid AI calls).\nFull dashboard: https://anchorline-capital-alpha.vercel.app\nPaper trading only. Learning exercise, not investment advice.",
+  "email_status": "NOT_CONFIGURED",
+  "at": "2026-12-18T18:01:14.948018+00:00"
+}

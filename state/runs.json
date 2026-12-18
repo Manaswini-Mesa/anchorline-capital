@@ -684,5 +684,29 @@
     "seconds": 16.8,
     "news_scanned": 0,
     "signals": 0
+  },
+  {
+    "started_at": "2026-12-18T08:51:01.959417+00:00",
+    "kind": "cycle",
+    "notes": [
+      "market closed"
+    ],
+    "emails_read": 0,
+    "finished_at": "2026-12-18T08:51:20.492602+00:00",
+    "seconds": 18.5,
+    "news_scanned": 0,
+    "signals": 0
+  },
+  {
+    "started_at": "2026-12-18T09:36:30.657874+00:00",
+    "kind": "cycle",
+    "notes": [
+      "market closed"
+    ],
+    "emails_read": 0,
+    "finished_at": "2026-12-18T09:36:49.358834+00:00",
+    "seconds": 18.7,
+    "news_scanned": 0,
+    "signals": 0
   }
 ]

@@ -1,41 +1,41 @@
 {
-  "as_of": "2026-12-17T19:00:24.648984+00:00",
-  "market_open": true,
+  "as_of": "2026-12-18T09:36:35.251833+00:00",
+  "market_open": false,
   "next_open": "2026-12-18 09:30:00-05:00",
-  "next_close": "2026-12-17 16:00:00-05:00",
-  "equity": 100527.93,
-  "cash": 74421.39,
+  "next_close": "2026-12-18 16:00:00-05:00",
+  "equity": 100883.06,
+  "cash": 74421.38,
   "starting_capital": 100000.0,
   "positions": [
     {
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.965,
-      "market_value": 8782.965,
-      "unrealized_pl": 268.335,
-      "unrealized_pct": 3.151,
-      "weight_pct": 8.74
+      "price": 11.4,
+      "market_value": 9131.4,
+      "unrealized_pl": 616.77,
+      "unrealized_pct": 7.244,
+      "weight_pct": 9.05
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 225.69,
-      "market_value": 8576.22,
-      "unrealized_pl": 155.04,
-      "unrealized_pct": 1.841,
-      "weight_pct": 8.53
+      "price": 226.05,
+      "market_value": 8589.9,
+      "unrealized_pl": 168.72,
+      "unrealized_pct": 2.004,
+      "weight_pct": 8.51
     },
     {
       "symbol": "DRTS",
       "qty": 697.0,
       "avg_entry": 12.4,
-      "price": 12.55,
-      "market_value": 8747.35,
-      "unrealized_pl": 104.55,
-      "unrealized_pct": 1.21,
-      "weight_pct": 8.7
+      "price": 12.54,
+      "market_value": 8740.38,
+      "unrealized_pl": 97.58,
+      "unrealized_pct": 1.129,
+      "weight_pct": 8.66
     }
   ],
   "rules": {
@@ -57,83 +57,83 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 716.87,
-      "change_pct": 2.98
+      "price": 719.07,
+      "change_pct": 3.3
     },
     {
       "symbol": "QQQ",
-      "price": 664.86,
-      "change_pct": 4.04
+      "price": 663.52,
+      "change_pct": 3.83
     },
     {
       "symbol": "DIA",
-      "price": 489.04,
-      "change_pct": 1.96
+      "price": 490.04,
+      "change_pct": 2.17
     },
     {
       "symbol": "IWM",
-      "price": 264.52,
-      "change_pct": 2.34
+      "price": 264.77,
+      "change_pct": 2.44
     },
     {
       "symbol": "AAPL",
-      "price": 328.99,
-      "change_pct": 0.75
+      "price": 328.29,
+      "change_pct": 0.54
     },
     {
       "symbol": "MSFT",
-      "price": 440.27,
-      "change_pct": 4.42
+      "price": 439.64,
+      "change_pct": 4.27
     },
     {
       "symbol": "NVDA",
-      "price": 137.35,
-      "change_pct": 11.61
+      "price": 137.93,
+      "change_pct": 12.08
     },
     {
       "symbol": "AMZN",
-      "price": 259.21,
-      "change_pct": 3.65
+      "price": 258.81,
+      "change_pct": 3.49
     },
     {
       "symbol": "GOOGL",
-      "price": 279.58,
-      "change_pct": 5.19
+      "price": 278.43,
+      "change_pct": 4.76
     },
     {
       "symbol": "META",
-      "price": 707.41,
-      "change_pct": 4.41
+      "price": 703.41,
+      "change_pct": 3.82
     },
     {
       "symbol": "TSLA",
-      "price": 376.5,
-      "change_pct": 3.58
+      "price": 376.44,
+      "change_pct": 3.56
     },
     {
       "symbol": "JPM",
-      "price": 300.48,
-      "change_pct": 3.01
+      "price": 300.86,
+      "change_pct": 3.14
     },
     {
       "symbol": "CMPS",
-      "price": 10.96,
-      "change_pct": 14.28
+      "price": 11.21,
+      "change_pct": 16.83
     },
     {
       "symbol": "CTAS",
-      "price": 225.71,
-      "change_pct": 3.8
+      "price": 225.37,
+      "change_pct": 3.65
     },
     {
       "symbol": "DRTS",
-      "price": 12.65,
-      "change_pct": 5.55
+      "price": 12.6,
+      "change_pct": 5.13
     },
     {
       "symbol": "BRSL",
-      "price": 8.99,
-      "change_pct": 3.15
+      "price": 8.98,
+      "change_pct": 2.98
     },
     {
       "symbol": "STR",
@@ -147,23 +147,23 @@
     },
     {
       "symbol": "MTX",
-      "price": 54.65,
-      "change_pct": 0.33
+      "price": 55.16,
+      "change_pct": 1.28
     },
     {
       "symbol": "AEBI",
-      "price": 8.8,
-      "change_pct": 2.38
+      "price": 8.78,
+      "change_pct": 2.09
     },
     {
       "symbol": "BILL",
-      "price": 61.82,
-      "change_pct": -0.13
+      "price": 61.84,
+      "change_pct": -0.09
     },
     {
       "symbol": "ABG",
-      "price": 200.35,
-      "change_pct": 2.23
+      "price": 201.95,
+      "change_pct": 3.04
     }
   ],
   "spy": [
@@ -436,6 +436,126 @@
       "t": "2026-12-17T18:55:00+00:00",
       "c": 717.1,
       "v": 5085
+    },
+    {
+      "t": "2026-12-17T19:00:00+00:00",
+      "c": 716.22,
+      "v": 13729
+    },
+    {
+      "t": "2026-12-17T19:05:00+00:00",
+      "c": 716.44,
+      "v": 6544
+    },
+    {
+      "t": "2026-12-17T19:10:00+00:00",
+      "c": 716.61,
+      "v": 12559
+    },
+    {
+      "t": "2026-12-17T19:15:00+00:00",
+      "c": 716.67,
+      "v": 8573
+    },
+    {
+      "t": "2026-12-17T19:20:00+00:00",
+      "c": 716.66,
+      "v": 10073
+    },
+    {
+      "t": "2026-12-17T19:25:00+00:00",
+      "c": 716.33,
+      "v": 11221
+    },
+    {
+      "t": "2026-12-17T19:30:00+00:00",
+      "c": 716.19,
+      "v": 26704
+    },
+    {
+      "t": "2026-12-17T19:35:00+00:00",
+      "c": 716.55,
+      "v": 8517
+    },
+    {
+      "t": "2026-12-17T19:40:00+00:00",
+      "c": 717.35,
+      "v": 7062
+    },
+    {
+      "t": "2026-12-17T19:45:00+00:00",
+      "c": 717.34,
+      "v": 8814
+    },
+    {
+      "t": "2026-12-17T19:50:00+00:00",
+      "c": 717.82,
+      "v": 6090
+    },
+    {
+      "t": "2026-12-17T19:55:00+00:00",
+      "c": 718.21,
+      "v": 8287
+    },
+    {
+      "t": "2026-12-17T20:00:00+00:00",
+      "c": 718.37,
+      "v": 14328
+    },
+    {
+      "t": "2026-12-17T20:05:00+00:00",
+      "c": 718.0,
+      "v": 13059
+    },
+    {
+      "t": "2026-12-17T20:10:00+00:00",
+      "c": 718.31,
+      "v": 24638
+    },
+    {
+      "t": "2026-12-17T20:15:00+00:00",
+      "c": 718.28,
+      "v": 19224
+    },
+    {
+      "t": "2026-12-17T20:20:00+00:00",
+      "c": 718.38,
+      "v": 11599
+    },
+    {
+      "t": "2026-12-17T20:25:00+00:00",
+      "c": 718.53,
+      "v": 9928
+    },
+    {
+      "t": "2026-12-17T20:30:00+00:00",
+      "c": 717.93,
+      "v": 20922
+    },
+    {
+      "t": "2026-12-17T20:35:00+00:00",
+      "c": 717.45,
+      "v": 15901
+    },
+    {
+      "t": "2026-12-17T20:40:00+00:00",
+      "c": 717.5,
+      "v": 15924
+    },
+    {
+      "t": "2026-12-17T20:45:00+00:00",
+      "c": 717.41,
+      "v": 34046
+    },
+    {
+      "t": "2026-12-17T20:50:00+00:00",
+      "c": 717.34,
+      "v": 49002
+    },
+    {
+      "t": "2026-12-17T20:55:00+00:00",
+      "c": 719.07,
+      "v": 189253
     }
   ]
 }
