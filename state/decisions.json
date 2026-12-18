@@ -518,5 +518,114 @@
     "score": 1.5,
     "headline": "Emerald Horizon AG Announces Share Buyback Authorization",
     "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-cms-emerald-horizon-ag-other-issuer-company-information-1036847154"
+  },
+  {
+    "at": "2026-12-18T19:04:02.475799+00:00",
+    "symbol": "CSQR",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Bernstein Initiates Coverage on Csquare with Outperform Rating",
+    "url": "https://www.moomoo.com/ja/news/post/1008046567"
+  },
+  {
+    "at": "2026-12-18T19:04:02.759469+00:00",
+    "symbol": "HNGE",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Canaccord Genuity Raises Price Target for Hinge Health, Inc.",
+    "url": "https://www.moomoo.com/hans/news/flash/1008053438/hinge-health-inc-canaccord-genuity-raises-target-price-to-144"
+  },
+  {
+    "at": "2026-12-18T19:04:03.067420+00:00",
+    "symbol": "SMTC",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Rosenblatt Securities Initiates Coverage of Semtech with Buy Rating",
+    "url": "https://www.marketscreener.com/news/rosenblatt-initiates-semtech-at-buy-ce7850d2d980f023"
+  },
+  {
+    "at": "2026-12-18T19:04:03.438291+00:00",
+    "symbol": "NA",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "PRICE_BELOW_MINIMUM"
+    ],
+    "score": 2.0,
+    "headline": "National Bank Upgrades Canadian Imperial Bank of Commerce to Outperform",
+    "url": "https://www.moomoo.com/news/post/1008040198/national-bank-upgrades-canadian-imperial-bank-of-commerce-to-outperform"
+  },
+  {
+    "at": "2026-12-18T19:04:03.726284+00:00",
+    "symbol": "GEN",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Wells Fargo Raises Price Target on Gen Digital to $30 From $28",
+    "url": "https://www.moomoo.com/hans/news/flash/1008037334/gen-digital-inc-wells-fargo-raises-target-price-to-30"
+  },
+  {
+    "at": "2026-12-18T19:04:04.011874+00:00",
+    "symbol": "BSX",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Truist Financial Maintains Buy Rating and Raises Price Target for Boston Scientific",
+    "url": "https://www.moomoo.com/news/post/1008055789/truist-financial-maintains-boston-scientific-bsxus-with-buy-rating-raises"
+  },
+  {
+    "at": "2026-12-18T19:04:04.423276+00:00",
+    "symbol": "PFS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Provident Financial Services, Inc. Announces New Stock Repurchase Program",
+    "url": "https://www.quantisnow.com/insight/provident-financial-services-inc-announces-authorization-of-new-stock-repurchase-6835159"
+  },
+  {
+    "at": "2026-12-18T19:04:04.723218+00:00",
+    "symbol": "LILA",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Liberty Latin America Announces New $100 Million Share Buyback Program",
+    "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications"
+  },
+  {
+    "at": "2026-12-18T19:04:04.995042+00:00",
+    "symbol": "HSBC",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "HSBC Continues Share Repurchase Program",
+    "url": "https://www.moomoo.com/hans/news/post/1008020703/hsbc-holdings-repurchased-800000-shares-in-london-involving-gbp-9"
   }
 ]
