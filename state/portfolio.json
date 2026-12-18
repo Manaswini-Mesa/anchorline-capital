@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-18T20:22:41.637104+00:00",
+  "as_of": "2026-12-18T20:25:02.097494+00:00",
   "market_open": true,
   "next_open": "2026-12-21 09:30:00-05:00",
   "next_close": "2026-12-18 16:00:00-05:00",
-  "equity": 100274.46,
+  "equity": 100285.13,
   "cash": 74421.38,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,20 +11,20 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.955,
-      "market_value": 8774.955,
-      "unrealized_pl": 260.325,
-      "unrealized_pct": 3.057,
-      "weight_pct": 8.75
+      "price": 10.965,
+      "market_value": 8782.965,
+      "unrealized_pl": 268.335,
+      "unrealized_pct": 3.151,
+      "weight_pct": 8.76
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 224.55,
-      "market_value": 8532.9,
-      "unrealized_pl": 111.72,
-      "unrealized_pct": 1.327,
+      "price": 224.62,
+      "market_value": 8535.56,
+      "unrealized_pl": 114.38,
+      "unrealized_pct": 1.358,
       "weight_pct": 8.51
     },
     {
@@ -57,48 +57,48 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 726.11,
-      "change_pct": 0.98
+      "price": 726.26,
+      "change_pct": 1.0
     },
     {
       "symbol": "QQQ",
-      "price": 675.59,
-      "change_pct": 1.21
+      "price": 675.77,
+      "change_pct": 1.23
     },
     {
       "symbol": "DIA",
-      "price": 495.55,
-      "change_pct": 1.13
+      "price": 495.61,
+      "change_pct": 1.14
     },
     {
       "symbol": "IWM",
-      "price": 266.71,
-      "change_pct": 0.68
+      "price": 266.82,
+      "change_pct": 0.72
     },
     {
       "symbol": "AAPL",
-      "price": 337.21,
-      "change_pct": 2.6
+      "price": 337.14,
+      "change_pct": 2.58
     },
     {
       "symbol": "MSFT",
-      "price": 452.76,
-      "change_pct": 3.03
+      "price": 452.64,
+      "change_pct": 3.0
     },
     {
       "symbol": "NVDA",
-      "price": 139.73,
-      "change_pct": 1.41
+      "price": 139.97,
+      "change_pct": 1.58
     },
     {
       "symbol": "AMZN",
-      "price": 265.17,
-      "change_pct": 2.19
+      "price": 265.25,
+      "change_pct": 2.22
     },
     {
       "symbol": "GOOGL",
-      "price": 282.55,
-      "change_pct": 0.98
+      "price": 282.73,
+      "change_pct": 1.04
     },
     {
       "symbol": "META",
@@ -107,28 +107,28 @@
     },
     {
       "symbol": "TSLA",
-      "price": 388.66,
-      "change_pct": 3.41
+      "price": 389.16,
+      "change_pct": 3.54
     },
     {
       "symbol": "JPM",
-      "price": 304.96,
-      "change_pct": 1.36
+      "price": 305.08,
+      "change_pct": 1.4
     },
     {
       "symbol": "CMPS",
-      "price": 10.95,
-      "change_pct": -2.32
+      "price": 10.96,
+      "change_pct": -2.19
     },
     {
       "symbol": "CTAS",
-      "price": 224.54,
-      "change_pct": -0.37
+      "price": 224.68,
+      "change_pct": -0.31
     },
     {
       "symbol": "DRTS",
-      "price": 12.24,
-      "change_pct": -2.86
+      "price": 12.27,
+      "change_pct": -2.66
     },
     {
       "symbol": "HSBC",
@@ -137,23 +137,23 @@
     },
     {
       "symbol": "LILA",
-      "price": 10.36,
-      "change_pct": 2.83
+      "price": 10.37,
+      "change_pct": 2.98
     },
     {
       "symbol": "PFS",
-      "price": 19.08,
-      "change_pct": 0.9
+      "price": 19.07,
+      "change_pct": 0.85
     },
     {
       "symbol": "BSX",
-      "price": 45.38,
-      "change_pct": 0.0
+      "price": 45.4,
+      "change_pct": 0.03
     },
     {
       "symbol": "GEN",
-      "price": 32.18,
-      "change_pct": 4.28
+      "price": 32.19,
+      "change_pct": 4.29
     },
     {
       "symbol": "NA",
@@ -188,7 +188,7 @@
     {
       "symbol": "ITUB",
       "price": 6.78,
-      "change_pct": 1.12
+      "change_pct": 1.04
     }
   ],
   "spy": [
@@ -544,8 +544,8 @@
     },
     {
       "t": "2026-12-18T20:20:00+00:00",
-      "c": 726.06,
-      "v": 9360
+      "c": 726.26,
+      "v": 20110
     }
   ]
 }
