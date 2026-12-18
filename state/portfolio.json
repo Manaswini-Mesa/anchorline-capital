@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-18T18:08:55.203384+00:00",
+  "as_of": "2026-12-18T18:11:21.099160+00:00",
   "market_open": true,
   "next_open": "2026-12-21 09:30:00-05:00",
   "next_close": "2026-12-18 16:00:00-05:00",
-  "equity": 100378.88,
+  "equity": 100377.88,
   "cash": 74421.38,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,31 +11,31 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.99,
-      "market_value": 8802.99,
-      "unrealized_pl": 288.36,
-      "unrealized_pct": 3.387,
-      "weight_pct": 8.77
+      "price": 10.97,
+      "market_value": 8786.97,
+      "unrealized_pl": 272.34,
+      "unrealized_pct": 3.198,
+      "weight_pct": 8.75
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 226.01,
-      "market_value": 8588.38,
-      "unrealized_pl": 167.2,
-      "unrealized_pct": 1.985,
-      "weight_pct": 8.56
+      "price": 225.855,
+      "market_value": 8582.49,
+      "unrealized_pl": 161.31,
+      "unrealized_pct": 1.916,
+      "weight_pct": 8.55
     },
     {
       "symbol": "DRTS",
       "qty": 697.0,
       "avg_entry": 12.4,
-      "price": 12.29,
-      "market_value": 8566.13,
-      "unrealized_pl": -76.67,
-      "unrealized_pct": -0.887,
-      "weight_pct": 8.53
+      "price": 12.32,
+      "market_value": 8587.04,
+      "unrealized_pl": -55.76,
+      "unrealized_pct": -0.645,
+      "weight_pct": 8.55
     }
   ],
   "rules": {
@@ -57,73 +57,73 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 725.9,
+      "price": 725.89,
       "change_pct": 0.95
     },
     {
       "symbol": "QQQ",
-      "price": 674.58,
-      "change_pct": 1.05
+      "price": 674.93,
+      "change_pct": 1.11
     },
     {
       "symbol": "DIA",
-      "price": 495.5,
-      "change_pct": 1.12
+      "price": 495.49,
+      "change_pct": 1.11
     },
     {
       "symbol": "IWM",
-      "price": 266.83,
-      "change_pct": 0.73
+      "price": 266.8,
+      "change_pct": 0.72
     },
     {
       "symbol": "AAPL",
-      "price": 337.26,
-      "change_pct": 2.61
+      "price": 337.22,
+      "change_pct": 2.6
     },
     {
       "symbol": "MSFT",
-      "price": 448.14,
+      "price": 448.15,
       "change_pct": 1.98
     },
     {
       "symbol": "NVDA",
-      "price": 138.96,
-      "change_pct": 0.85
+      "price": 138.99,
+      "change_pct": 0.87
     },
     {
       "symbol": "AMZN",
-      "price": 265.61,
-      "change_pct": 2.36
+      "price": 266.21,
+      "change_pct": 2.59
     },
     {
       "symbol": "GOOGL",
-      "price": 282.48,
-      "change_pct": 0.95
+      "price": 282.27,
+      "change_pct": 0.88
     },
     {
       "symbol": "META",
-      "price": 714.54,
-      "change_pct": 1.58
+      "price": 715.22,
+      "change_pct": 1.68
     },
     {
       "symbol": "TSLA",
-      "price": 390.43,
-      "change_pct": 3.88
+      "price": 390.53,
+      "change_pct": 3.9
     },
     {
       "symbol": "JPM",
-      "price": 305.46,
-      "change_pct": 1.53
+      "price": 305.41,
+      "change_pct": 1.51
     },
     {
       "symbol": "CMPS",
-      "price": 10.98,
-      "change_pct": -2.01
+      "price": 10.97,
+      "change_pct": -2.14
     },
     {
       "symbol": "CTAS",
-      "price": 225.98,
-      "change_pct": 0.27
+      "price": 226.04,
+      "change_pct": 0.3
     },
     {
       "symbol": "DRTS",
@@ -142,8 +142,8 @@
     },
     {
       "symbol": "ITUB",
-      "price": 6.79,
-      "change_pct": 1.19
+      "price": 6.78,
+      "change_pct": 1.04
     },
     {
       "symbol": "BNR",
@@ -384,8 +384,13 @@
     },
     {
       "t": "2026-12-18T18:05:00+00:00",
-      "c": 725.46,
-      "v": 4977
+      "c": 725.86,
+      "v": 8621
+    },
+    {
+      "t": "2026-12-18T18:10:00+00:00",
+      "c": 725.75,
+      "v": 2505
     }
   ]
 }
