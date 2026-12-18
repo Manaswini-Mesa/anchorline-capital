@@ -413,5 +413,110 @@
     "score": 1.5,
     "headline": "Hunting PLC Announces Share Buyback Results",
     "url": "https://www.investegate.co.uk/announcement/rns/hunting--htg/transaction-in-own-shares/9931648"
+  },
+  {
+    "at": "2026-12-18T18:01:42.131286+00:00",
+    "symbol": "GFRD",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Railpen Selects Galliford Try for Smithfield Office Upgrade",
+    "url": "https://www.finanznachrichten.de/nachrichten/nachrichten-alle.htm"
+  },
+  {
+    "at": "2026-12-18T18:01:42.395250+00:00",
+    "symbol": "BNR",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "AlsterResearch Upgrades Brenntag to Buy Rating",
+    "url": "https://www.marketscreener.com/news/alsterresearch-upgrades-brenntag-to-buy-rating-ce7850d2d88af72c"
+  },
+  {
+    "at": "2026-12-18T18:01:42.684845+00:00",
+    "symbol": "ITUB",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "HSBC Upgrades Ita\u00fa Unibanco Holding to Buy",
+    "url": "https://www.moomoo.com/hans/news/post/1008049413"
+  },
+  {
+    "at": "2026-12-18T18:01:42.957478+00:00",
+    "symbol": "SNG",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Analyst Firm MPCM Raises Price Target for Singulus Technologies AG",
+    "url": "https://www.finanzen.at/analyse/singulus-technologies-buy-1125594"
+  },
+  {
+    "at": "2026-12-18T18:01:43.230029+00:00",
+    "symbol": "ITAB",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "Arctic Securities Initiates Coverage of ITAB Group with Buy Rating",
+    "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F39_ddd1e3d8-a066-4567-971e-78c91a50afd6"
+  },
+  {
+    "at": "2026-12-18T18:01:43.560602+00:00",
+    "symbol": "E",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Mediobanca Research Upgrades Eni S.p.A. Target Price",
+    "url": "https://www.milanofinanza.it/newsmarketdriver/market-driver-eni-1-3-mb-alza-target-price-202612181420021373"
+  },
+  {
+    "at": "2026-12-18T18:01:43.834427+00:00",
+    "symbol": "VWS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Vestas Secures 65 MW Order in Germany",
+    "url": "https://www.avanza.se/nyheter-bevaka-app.html?a=%2Fnyheter%2Fsaabs-miljardorder-brasilien-bestaller-ytterligare-16-gripen-e-2026-12-18"
+  },
+  {
+    "at": "2026-12-18T18:01:44.098586+00:00",
+    "symbol": "SMRX",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "PRICE_BELOW_MINIMUM"
+    ],
+    "score": 1.5,
+    "headline": "Emerald Horizon AG Announces Share Buyback Authorization",
+    "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-cms-emerald-horizon-ag-other-issuer-company-information-1036847154"
   }
 ]
