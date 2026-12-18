@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-18T20:01:40.503225+00:00",
+  "as_of": "2026-12-18T20:04:02.296581+00:00",
   "market_open": true,
   "next_open": "2026-12-21 09:30:00-05:00",
   "next_close": "2026-12-18 16:00:00-05:00",
-  "equity": 100323.39,
+  "equity": 100303.91,
   "cash": 74421.38,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,21 +11,21 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 10.99,
-      "market_value": 8802.99,
-      "unrealized_pl": 288.36,
-      "unrealized_pct": 3.387,
-      "weight_pct": 8.77
+      "price": 10.955,
+      "market_value": 8774.955,
+      "unrealized_pl": 260.325,
+      "unrealized_pct": 3.057,
+      "weight_pct": 8.75
     },
     {
       "symbol": "CTAS",
       "qty": 38.0,
       "avg_entry": 221.61,
-      "price": 225.1,
-      "market_value": 8553.8,
-      "unrealized_pl": 132.62,
-      "unrealized_pct": 1.575,
-      "weight_pct": 8.53
+      "price": 225.325,
+      "market_value": 8562.35,
+      "unrealized_pl": 141.17,
+      "unrealized_pct": 1.676,
+      "weight_pct": 8.54
     },
     {
       "symbol": "DRTS",
@@ -57,73 +57,73 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 727.05,
-      "change_pct": 1.11
+      "price": 727.23,
+      "change_pct": 1.13
     },
     {
       "symbol": "QQQ",
-      "price": 676.73,
-      "change_pct": 1.38
+      "price": 676.98,
+      "change_pct": 1.41
     },
     {
       "symbol": "DIA",
-      "price": 496.29,
-      "change_pct": 1.28
+      "price": 496.17,
+      "change_pct": 1.25
     },
     {
       "symbol": "IWM",
-      "price": 267.0,
-      "change_pct": 0.79
+      "price": 266.92,
+      "change_pct": 0.76
     },
     {
       "symbol": "AAPL",
-      "price": 337.9,
-      "change_pct": 2.81
+      "price": 337.82,
+      "change_pct": 2.78
     },
     {
       "symbol": "MSFT",
-      "price": 453.41,
-      "change_pct": 3.17
+      "price": 453.43,
+      "change_pct": 3.18
     },
     {
       "symbol": "NVDA",
-      "price": 139.93,
-      "change_pct": 1.55
+      "price": 140.18,
+      "change_pct": 1.73
     },
     {
       "symbol": "AMZN",
-      "price": 266.08,
-      "change_pct": 2.54
+      "price": 265.88,
+      "change_pct": 2.46
     },
     {
       "symbol": "GOOGL",
-      "price": 283.02,
-      "change_pct": 1.15
+      "price": 282.96,
+      "change_pct": 1.12
     },
     {
       "symbol": "META",
-      "price": 714.0,
-      "change_pct": 1.51
+      "price": 714.11,
+      "change_pct": 1.52
     },
     {
       "symbol": "TSLA",
-      "price": 388.9,
+      "price": 388.89,
       "change_pct": 3.47
     },
     {
       "symbol": "JPM",
-      "price": 305.32,
-      "change_pct": 1.48
+      "price": 305.23,
+      "change_pct": 1.45
     },
     {
       "symbol": "CMPS",
-      "price": 10.99,
-      "change_pct": -1.92
+      "price": 10.96,
+      "change_pct": -2.19
     },
     {
       "symbol": "CTAS",
-      "price": 225.1,
-      "change_pct": -0.12
+      "price": 225.31,
+      "change_pct": -0.03
     },
     {
       "symbol": "DRTS",
@@ -132,8 +132,8 @@
     },
     {
       "symbol": "HSBC",
-      "price": 76.53,
-      "change_pct": 1.08
+      "price": 76.52,
+      "change_pct": 1.06
     },
     {
       "symbol": "LILA",
@@ -147,13 +147,13 @@
     },
     {
       "symbol": "BSX",
-      "price": 45.41,
-      "change_pct": 0.07
+      "price": 45.31,
+      "change_pct": -0.14
     },
     {
       "symbol": "GEN",
-      "price": 32.12,
-      "change_pct": 4.08
+      "price": 32.13,
+      "change_pct": 4.12
     },
     {
       "symbol": "NA",
@@ -162,13 +162,13 @@
     },
     {
       "symbol": "SMTC",
-      "price": 125.56,
-      "change_pct": 1.55
+      "price": 125.64,
+      "change_pct": 1.61
     },
     {
       "symbol": "HNGE",
-      "price": 130.06,
-      "change_pct": 1.66
+      "price": 129.96,
+      "change_pct": 1.59
     },
     {
       "symbol": "CSQR",
@@ -524,8 +524,8 @@
     },
     {
       "t": "2026-12-18T20:00:00+00:00",
-      "c": 727.15,
-      "v": 3233
+      "c": 727.24,
+      "v": 12987
     }
   ]
 }
