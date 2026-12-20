@@ -1282,5 +1282,17 @@
     "seconds": 13.1,
     "news_scanned": 0,
     "signals": 0
+  },
+  {
+    "started_at": "2026-12-20T14:31:53.359170+00:00",
+    "kind": "cycle",
+    "notes": [
+      "market closed"
+    ],
+    "emails_read": 0,
+    "finished_at": "2026-12-20T14:32:04.976724+00:00",
+    "seconds": 11.6,
+    "news_scanned": 0,
+    "signals": 0
   }
 ]
