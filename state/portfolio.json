@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-21T03:17:38.644821+00:00",
+  "as_of": "2026-12-21T03:47:58.610596+00:00",
   "market_open": false,
   "next_open": "2026-12-21 09:30:00-05:00",
   "next_close": "2026-12-21 16:00:00-05:00",
-  "equity": 100587.06,
+  "equity": 100706.09,
   "cash": 74421.38,
   "starting_capital": 100000.0,
   "positions": [
@@ -11,11 +11,11 @@
       "symbol": "CMPS",
       "qty": 801.0,
       "avg_entry": 10.63,
-      "price": 11.2,
-      "market_value": 8971.2,
-      "unrealized_pl": 456.57,
-      "unrealized_pct": 5.362,
-      "weight_pct": 8.92
+      "price": 11.3486,
+      "market_value": 9090.2286,
+      "unrealized_pl": 575.5986,
+      "unrealized_pct": 6.76,
+      "weight_pct": 9.03
     },
     {
       "symbol": "CTAS",
@@ -25,7 +25,7 @@
       "market_value": 8530.7682,
       "unrealized_pl": 109.5882,
       "unrealized_pct": 1.301,
-      "weight_pct": 8.48
+      "weight_pct": 8.47
     },
     {
       "symbol": "DRTS",
@@ -35,7 +35,7 @@
       "market_value": 8663.71,
       "unrealized_pl": 20.91,
       "unrealized_pct": 0.242,
-      "weight_pct": 8.61
+      "weight_pct": 8.6
     }
   ],
   "rules": {
