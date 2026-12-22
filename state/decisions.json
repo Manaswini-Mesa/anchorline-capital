@@ -627,5 +627,227 @@
     "score": 1.5,
     "headline": "HSBC Continues Share Repurchase Program",
     "url": "https://www.moomoo.com/hans/news/post/1008020703/hsbc-holdings-repurchased-800000-shares-in-london-involving-gbp-9"
+  },
+  {
+    "at": "2026-12-22T18:59:39.819197+00:00",
+    "symbol": "CTAS",
+    "type": "EXIT",
+    "status": "APPROVED",
+    "reasons": [
+      "MAX_HOLD_3_TRADING_DAYS"
+    ]
+  },
+  {
+    "at": "2026-12-22T18:59:40.150505+00:00",
+    "symbol": "DRTS",
+    "type": "EXIT",
+    "status": "APPROVED",
+    "reasons": [
+      "MAX_HOLD_3_TRADING_DAYS"
+    ]
+  },
+  {
+    "at": "2026-12-22T18:59:40.455526+00:00",
+    "symbol": "CMPS",
+    "type": "EXIT",
+    "status": "APPROVED",
+    "reasons": [
+      "MAX_HOLD_3_TRADING_DAYS"
+    ]
+  },
+  {
+    "at": "2026-12-22T18:59:48.464896+00:00",
+    "symbol": "RILBA",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "NO_VALID_PRICE"
+    ],
+    "score": 3.5,
+    "headline": "Ringkj\u00f8bing Landbobank A/S Initiates New Share Buyback Programme",
+    "url": "https://www.globenewswire.com/news-release/2026/12/22/3426291/0/da/iv%C3%A6rks%C3%A6ttelse-af-aktietilbagek%C3%B8bsprogram.html"
+  },
+  {
+    "at": "2026-12-22T18:59:48.902453+00:00",
+    "symbol": "RIG",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK",
+      "PRICE_BELOW_MINIMUM"
+    ],
+    "score": 2.0,
+    "headline": "Citigroup Maintains Neutral Rating and Raises Price Target for Transocean Ltd.",
+    "url": "https://www.moomoo.com/ja/news/post/1008296043/citi-maintains-transocean-rigus-with-hold-rating-raises-target-price"
+  },
+  {
+    "at": "2026-12-22T18:59:49.211803+00:00",
+    "symbol": "SPM",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 2.0,
+    "headline": "S&P Upgrades Saipem to Investment Grade",
+    "url": "https://www.milanofinanza.it/newsmarketdriver/market-driver-saipem-potenziali-benefici-su-costo-garanzie-da-upgrade-s-p-equita-202612221516013299"
+  },
+  {
+    "at": "2026-12-22T18:59:49.569503+00:00",
+    "symbol": "IOT",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Intesa Sanpaolo Raises Price Target for SECO S.p.A.",
+    "url": "https://www.milanofinanza.it/newsmarketdriver/market-driver-seco-1-4-isp-alza-target-price-202612220948029356"
+  },
+  {
+    "at": "2026-12-22T18:59:50.080428+00:00",
+    "symbol": "QCOM",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.0,
+    "headline": "Tigress Financial Raises Price Target on Qualcomm to $285",
+    "url": "https://www.marketscreener.com/news/tigress-financial-raises-price-target-on-qualcomm-to-285-from-280-maintains-buy-rating-ce7959dad988f620"
+  },
+  {
+    "at": "2026-12-22T18:59:50.698061+00:00",
+    "symbol": "MPE",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "M.P. Evans Group PLC Announces Share Buyback Transaction",
+    "url": "https://www.investegate.co.uk/announcement/rns/m-p-evans-group--mpe/transaction-in-own-shares/9938412"
+  },
+  {
+    "at": "2026-12-22T18:59:51.048917+00:00",
+    "symbol": "ELM",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Elementis plc Announces Share Buyback Transactions",
+    "url": "https://www.investegate.co.uk/announcement/rns/elementis--elm/transaction-in-own-shares/9936991"
+  },
+  {
+    "at": "2026-12-22T18:59:51.512196+00:00",
+    "symbol": "HSBC",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "HSBC Holdings plc Announces Share Repurchase Results",
+    "url": "https://www.moomoo.com/ja/news/post/1008277044/hsbc-holdings-00005-hk-repurchased-980000-shares-on-december-21"
+  },
+  {
+    "at": "2026-12-22T18:59:51.823003+00:00",
+    "symbol": "PAY",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "PayPoint plc Announces Share Buyback and Cancellation",
+    "url": "https://www.investegate.co.uk/announcement/rns/paypoint--pay/transaction-in-own-shares/9938775"
+  },
+  {
+    "at": "2026-12-22T18:59:52.132347+00:00",
+    "symbol": "FCT",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Fincantieri Subsidiary Vard Secures \u20ac300 Million Contract for Cable-Laying Vessels",
+    "url": "https://www.milanofinanza.it/news/vard-fincantieri-commessa-da-oltre-300-milioni-per-due-navi-posacavi-sottomarini-202612221504355386"
+  },
+  {
+    "at": "2026-12-22T18:59:52.432381+00:00",
+    "symbol": "RILBA",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Ringkj\u00f8bing Landbobank A/S Concludes Share Buyback Programme",
+    "url": "https://www.globenewswire.com/news-release/2026/12/22/3426290/0/en/share-buyback-programme-conclusion.html"
+  },
+  {
+    "at": "2026-12-22T18:59:52.742324+00:00",
+    "symbol": "ALMB",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Alm. Brand A/S \u2013 Weekly report on share buybacks",
+    "url": "https://www.globenewswire.com/news-release/2026/12/22/3425884/0/en/alm-brand-a-s-weekly-report-on-share-buybacks.html"
+  },
+  {
+    "at": "2026-12-22T18:59:53.050726+00:00",
+    "symbol": "CMP",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 1.5,
+    "headline": "Comp S.A. Discloses Insider Share Transactions",
+    "url": "https://pap-mediaroom.pl/biznes-i-finanse/comp-sa-452026-zawiadomienie-o-zawarciu-transakcji-przez-osobe-pelniaca-obowiazki"
+  },
+  {
+    "at": "2026-12-22T18:59:53.462484+00:00",
+    "symbol": "CRAP",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Caisse R\u00e9gionale de Cr\u00e9dit Agricole Mutuel Alpes Provence Weekly Share Buyback Disclosure",
+    "url": "https://www.globenewswire.com/news-release/2026/12/21/3425500/0/fr/crcam-alpes-provence-d%C3%A9clarations_hebdomadaires_caap_s51-2026.html"
+  },
+  {
+    "at": "2026-12-22T18:59:53.870440+00:00",
+    "symbol": "LSS",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "NOT_TRADABLE_US_EQUITY",
+      "SIGNAL_TOO_WEAK",
+      "NO_VALID_PRICE"
+    ],
+    "score": 1.5,
+    "headline": "Lectra S.A. Reports Aggregated Share Buyback Transactions",
+    "url": "https://www.globenewswire.com/news-release/2026/12/21/3425459/0/en/lectra-share-buyback-program-aggregated-disclosure-of-transactions-in-own-shares-carried-out-from-december-14-to-december-18-2026.html"
   }
 ]
