@@ -849,5 +849,41 @@
     "score": 1.5,
     "headline": "Lectra S.A. Reports Aggregated Share Buyback Transactions",
     "url": "https://www.globenewswire.com/news-release/2026/12/21/3425459/0/en/lectra-share-buyback-program-aggregated-disclosure-of-transactions-in-own-shares-carried-out-from-december-14-to-december-18-2026.html"
+  },
+  {
+    "at": "2026-12-22T19:05:02.895533+00:00",
+    "symbol": "SF",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.176,
+    "headline": "Stifel Nicolaus Initiates Coverage on Nextpower With Buy Rating",
+    "url": "https://www.marketscreener.com/news/stifel-nicolaus-initiates-coverage-on-nextpower-with-buy-rating-93-price-target-ce7850d3d18ef326"
+  },
+  {
+    "at": "2026-12-22T19:05:03.390849+00:00",
+    "symbol": "KEY",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.176,
+    "headline": "Keyera Corp. Receives Analyst Rating Upgrade and Price Target Increase",
+    "url": "https://www.moomoo.com/news/post/1008310749?futusource=nnq_personal_guest"
+  },
+  {
+    "at": "2026-12-22T19:05:03.896532+00:00",
+    "symbol": "XNCR",
+    "type": "ENTRY",
+    "status": "REJECTED",
+    "reasons": [
+      "SIGNAL_TOO_WEAK"
+    ],
+    "score": 2.176,
+    "headline": "Canaccord Genuity Maintains Buy Rating and Raises Price Target for Xencor",
+    "url": "https://www.moomoo.com/ja/news/post/1008296057/ccorf-maintains-xencor-xncrus-with-buy-rating-raises-target-price"
   }
 ]
