@@ -3,7 +3,7 @@
     "id": "al-fc61e8cb7276ce12480c",
     "symbol": "CTAS",
     "qty": 38.0,
-    "status": "pending_exit",
+    "status": "closed",
     "entry_order_id": "22f896fe-1ad4-43eb-ae22-f0327e44f5e2",
     "decided_at": "2026-12-17T11:27:50.893629-05:00",
     "price_at_decision": 221.15,
@@ -42,13 +42,18 @@
     "opened_at": "2026-12-17 16:27:56.661665+00:00",
     "exit_order_id": "9bca9049-91aa-4ea1-966e-70d6025384a7",
     "exit_reason": "MAX_HOLD_3_TRADING_DAYS",
-    "exit_decided_at": "2026-12-22T18:59:39.819197+00:00"
+    "exit_decided_at": "2026-12-22T18:59:39.819197+00:00",
+    "exit_price": 224.27,
+    "closed_at": "2026-12-22 18:59:40.543728+00:00",
+    "pnl": 101.08,
+    "pnl_pct": 1.2,
+    "trust_after": 1.024
   },
   {
     "id": "al-6bd79e5a5f9084fd97ea",
     "symbol": "DRTS",
     "qty": 697.0,
-    "status": "pending_exit",
+    "status": "closed",
     "entry_order_id": "7e99b480-1276-47c2-bee7-52d3447b42c2",
     "decided_at": "2026-12-17T11:27:50.893629-05:00",
     "price_at_decision": 12.19,
@@ -87,13 +92,18 @@
     "opened_at": "2026-12-17 16:27:57.600463+00:00",
     "exit_order_id": "a056b136-dd26-4369-8800-c3a338abe12a",
     "exit_reason": "MAX_HOLD_3_TRADING_DAYS",
-    "exit_decided_at": "2026-12-22T18:59:40.150505+00:00"
+    "exit_decided_at": "2026-12-22T18:59:40.150505+00:00",
+    "exit_price": 12.09,
+    "closed_at": "2026-12-22 18:59:44.050140+00:00",
+    "pnl": -216.07,
+    "pnl_pct": -2.5,
+    "trust_after": 0.9728
   },
   {
     "id": "al-58eb303233bf4d38c6dd",
     "symbol": "CMPS",
     "qty": 801.0,
-    "status": "pending_exit",
+    "status": "closed",
     "entry_order_id": "8f10da4b-b139-4a77-be6e-f58126c4d0ec",
     "decided_at": "2026-12-17T12:33:04.042744-05:00",
     "price_at_decision": 10.63,
@@ -132,6 +142,11 @@
     "opened_at": "2026-12-17 17:33:11.861955+00:00",
     "exit_order_id": "7a16bf52-7c1e-4376-8060-f2df053b71f6",
     "exit_reason": "MAX_HOLD_3_TRADING_DAYS",
-    "exit_decided_at": "2026-12-22T18:59:40.455526+00:00"
+    "exit_decided_at": "2026-12-22T18:59:40.455526+00:00",
+    "exit_price": 11.259625,
+    "closed_at": "2026-12-22 18:59:44.854141+00:00",
+    "pnl": 504.33,
+    "pnl_pct": 5.923,
+    "trust_after": 1.088
   }
 ]
