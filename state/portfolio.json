@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22T19:43:40.218237+00:00",
+  "as_of": "2026-12-22T19:46:05.438180+00:00",
   "market_open": true,
   "next_open": "2026-12-23 09:30:00-05:00",
   "next_close": "2026-12-22 16:00:00-05:00",
@@ -26,17 +26,17 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 727.66,
-      "change_pct": -0.53
+      "price": 727.59,
+      "change_pct": -0.54
     },
     {
       "symbol": "QQQ",
-      "price": 668.33,
+      "price": 668.34,
       "change_pct": -1.42
     },
     {
       "symbol": "DIA",
-      "price": 496.48,
+      "price": 496.51,
       "change_pct": -0.16
     },
     {
@@ -46,42 +46,42 @@
     },
     {
       "symbol": "AAPL",
-      "price": 341.9,
-      "change_pct": -0.0
+      "price": 341.79,
+      "change_pct": -0.04
     },
     {
       "symbol": "MSFT",
-      "price": 457.64,
-      "change_pct": -0.29
+      "price": 457.5,
+      "change_pct": -0.32
     },
     {
       "symbol": "NVDA",
-      "price": 135.5,
-      "change_pct": -4.2
+      "price": 135.43,
+      "change_pct": -4.26
     },
     {
       "symbol": "AMZN",
-      "price": 272.25,
+      "price": 272.23,
       "change_pct": 1.01
     },
     {
       "symbol": "GOOGL",
-      "price": 289.56,
-      "change_pct": -0.14
+      "price": 289.43,
+      "change_pct": -0.19
     },
     {
       "symbol": "META",
-      "price": 733.67,
-      "change_pct": 1.56
+      "price": 733.51,
+      "change_pct": 1.54
     },
     {
       "symbol": "TSLA",
-      "price": 392.44,
-      "change_pct": 0.25
+      "price": 392.52,
+      "change_pct": 0.27
     },
     {
       "symbol": "JPM",
-      "price": 307.48,
+      "price": 307.5,
       "change_pct": 0.5
     },
     {
@@ -91,13 +91,13 @@
     },
     {
       "symbol": "KEY",
-      "price": 17.86,
-      "change_pct": -0.7
+      "price": 17.85,
+      "change_pct": -0.72
     },
     {
       "symbol": "SF",
-      "price": 64.27,
-      "change_pct": -0.21
+      "price": 64.21,
+      "change_pct": -0.3
     },
     {
       "symbol": "CMP",
@@ -116,8 +116,8 @@
     },
     {
       "symbol": "HSBC",
-      "price": 77.24,
-      "change_pct": 0.34
+      "price": 77.27,
+      "change_pct": 0.37
     },
     {
       "symbol": "ELM",
@@ -126,8 +126,8 @@
     },
     {
       "symbol": "QCOM",
-      "price": 161.82,
-      "change_pct": -2.0
+      "price": 161.79,
+      "change_pct": -2.01
     },
     {
       "symbol": "IOT",
@@ -458,8 +458,13 @@
     },
     {
       "t": "2026-12-22T19:40:00+00:00",
-      "c": 727.75,
-      "v": 8820
+      "c": 727.65,
+      "v": 11421
+    },
+    {
+      "t": "2026-12-22T19:45:00+00:00",
+      "c": 727.59,
+      "v": 587
     }
   ]
 }
