@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22T20:02:02.094203+00:00",
+  "as_of": "2026-12-22T20:04:30.169806+00:00",
   "market_open": true,
   "next_open": "2026-12-23 09:30:00-05:00",
   "next_close": "2026-12-22 16:00:00-05:00",
@@ -26,73 +26,73 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 727.37,
+      "price": 727.35,
       "change_pct": -0.57
     },
     {
       "symbol": "QQQ",
-      "price": 667.41,
+      "price": 667.42,
       "change_pct": -1.56
     },
     {
       "symbol": "DIA",
-      "price": 496.55,
-      "change_pct": -0.15
+      "price": 496.62,
+      "change_pct": -0.14
     },
     {
       "symbol": "IWM",
-      "price": 265.5,
-      "change_pct": -0.78
+      "price": 265.52,
+      "change_pct": -0.77
     },
     {
       "symbol": "AAPL",
-      "price": 341.68,
-      "change_pct": -0.07
+      "price": 341.45,
+      "change_pct": -0.14
     },
     {
       "symbol": "MSFT",
-      "price": 457.26,
-      "change_pct": -0.37
+      "price": 457.07,
+      "change_pct": -0.42
     },
     {
       "symbol": "NVDA",
-      "price": 135.25,
-      "change_pct": -4.38
+      "price": 135.3,
+      "change_pct": -4.35
     },
     {
       "symbol": "AMZN",
-      "price": 271.94,
+      "price": 271.93,
       "change_pct": 0.9
     },
     {
       "symbol": "GOOGL",
-      "price": 289.23,
-      "change_pct": -0.26
+      "price": 289.18,
+      "change_pct": -0.28
     },
     {
       "symbol": "META",
-      "price": 732.55,
-      "change_pct": 1.41
+      "price": 732.36,
+      "change_pct": 1.38
     },
     {
       "symbol": "TSLA",
-      "price": 391.72,
-      "change_pct": 0.07
+      "price": 391.33,
+      "change_pct": -0.03
     },
     {
       "symbol": "JPM",
-      "price": 307.21,
-      "change_pct": 0.41
+      "price": 307.15,
+      "change_pct": 0.39
     },
     {
       "symbol": "XNCR",
-      "price": 36.7,
-      "change_pct": -3.56
+      "price": 36.52,
+      "change_pct": -4.05
     },
     {
       "symbol": "KEY",
       "price": 17.86,
-      "change_pct": -0.64
+      "change_pct": -0.7
     },
     {
       "symbol": "SF",
@@ -126,18 +126,18 @@
     },
     {
       "symbol": "QCOM",
-      "price": 161.99,
-      "change_pct": -1.9
+      "price": 162.11,
+      "change_pct": -1.82
     },
     {
       "symbol": "IOT",
-      "price": 42.81,
-      "change_pct": -0.12
+      "price": 42.9,
+      "change_pct": 0.09
     },
     {
       "symbol": "RIG",
-      "price": 4.89,
-      "change_pct": -0.91
+      "price": 4.88,
+      "change_pct": -1.01
     },
     {
       "symbol": "LILA",
@@ -478,8 +478,8 @@
     },
     {
       "t": "2026-12-22T20:00:00+00:00",
-      "c": 727.37,
-      "v": 3081
+      "c": 727.48,
+      "v": 8183
     }
   ]
 }
