@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-22T20:24:14.623575+00:00",
-  "market_open": true,
+  "as_of": "2026-12-23T03:20:43.654437+00:00",
+  "market_open": false,
   "next_open": "2026-12-23 09:30:00-05:00",
-  "next_close": "2026-12-22 16:00:00-05:00",
+  "next_close": "2026-12-23 16:00:00-05:00",
   "equity": 100389.33,
   "cash": 100389.33,
   "starting_capital": 100000.0,
@@ -26,83 +26,83 @@
   "tape": [
     {
       "symbol": "SPY",
-      "price": 727.11,
-      "change_pct": -0.61
+      "price": 728.62,
+      "change_pct": -0.4
     },
     {
       "symbol": "QQQ",
-      "price": 666.69,
-      "change_pct": -1.66
+      "price": 670.21,
+      "change_pct": -1.14
     },
     {
       "symbol": "DIA",
-      "price": 496.57,
-      "change_pct": -0.15
+      "price": 497.33,
+      "change_pct": 0.01
     },
     {
       "symbol": "IWM",
-      "price": 265.38,
-      "change_pct": -0.83
+      "price": 265.68,
+      "change_pct": -0.71
     },
     {
       "symbol": "AAPL",
-      "price": 341.68,
-      "change_pct": -0.07
+      "price": 341.62,
+      "change_pct": -0.09
     },
     {
       "symbol": "MSFT",
-      "price": 456.97,
-      "change_pct": -0.44
+      "price": 458.79,
+      "change_pct": -0.04
     },
     {
       "symbol": "NVDA",
-      "price": 134.92,
-      "change_pct": -4.62
+      "price": 135.15,
+      "change_pct": -4.45
     },
     {
       "symbol": "AMZN",
-      "price": 272.07,
-      "change_pct": 0.95
+      "price": 272.95,
+      "change_pct": 1.28
     },
     {
       "symbol": "GOOGL",
-      "price": 289.13,
-      "change_pct": -0.29
+      "price": 291.2,
+      "change_pct": 0.42
     },
     {
       "symbol": "META",
-      "price": 730.93,
-      "change_pct": 1.18
+      "price": 731.92,
+      "change_pct": 1.32
     },
     {
       "symbol": "TSLA",
-      "price": 391.46,
-      "change_pct": 0.0
+      "price": 392.13,
+      "change_pct": 0.17
     },
     {
       "symbol": "JPM",
-      "price": 307.03,
-      "change_pct": 0.35
+      "price": 307.53,
+      "change_pct": 0.51
     },
     {
       "symbol": "XNCR",
-      "price": 36.28,
-      "change_pct": -4.66
+      "price": 35.98,
+      "change_pct": -5.47
     },
     {
       "symbol": "KEY",
-      "price": 17.86,
-      "change_pct": -0.64
+      "price": 17.9,
+      "change_pct": -0.44
     },
     {
       "symbol": "SF",
-      "price": 64.27,
-      "change_pct": -0.2
+      "price": 64.44,
+      "change_pct": 0.05
     },
     {
       "symbol": "CMP",
-      "price": 20.3,
-      "change_pct": -1.24
+      "price": 20.2,
+      "change_pct": -1.75
     },
     {
       "symbol": "FCT",
@@ -111,33 +111,33 @@
     },
     {
       "symbol": "PAY",
-      "price": 35.05,
-      "change_pct": -3.18
+      "price": 35.3,
+      "change_pct": -2.49
     },
     {
       "symbol": "HSBC",
-      "price": 77.23,
-      "change_pct": 0.33
+      "price": 77.33,
+      "change_pct": 0.45
     },
     {
       "symbol": "ELM",
-      "price": 28.58,
-      "change_pct": 0.74
+      "price": 28.56,
+      "change_pct": 0.67
     },
     {
       "symbol": "QCOM",
-      "price": 161.62,
-      "change_pct": -2.12
+      "price": 161.79,
+      "change_pct": -2.02
     },
     {
       "symbol": "IOT",
-      "price": 43.05,
-      "change_pct": 0.43
+      "price": 43.24,
+      "change_pct": 0.89
     },
     {
       "symbol": "RIG",
-      "price": 4.88,
-      "change_pct": -1.11
+      "price": 4.86,
+      "change_pct": -1.52
     },
     {
       "symbol": "LILA",
@@ -498,8 +498,43 @@
     },
     {
       "t": "2026-12-22T20:20:00+00:00",
-      "c": 727.12,
-      "v": 8398
+      "c": 727.25,
+      "v": 10071
+    },
+    {
+      "t": "2026-12-22T20:25:00+00:00",
+      "c": 727.61,
+      "v": 15119
+    },
+    {
+      "t": "2026-12-22T20:30:00+00:00",
+      "c": 727.81,
+      "v": 7618
+    },
+    {
+      "t": "2026-12-22T20:35:00+00:00",
+      "c": 727.88,
+      "v": 9340
+    },
+    {
+      "t": "2026-12-22T20:40:00+00:00",
+      "c": 728.04,
+      "v": 12693
+    },
+    {
+      "t": "2026-12-22T20:45:00+00:00",
+      "c": 728.01,
+      "v": 21724
+    },
+    {
+      "t": "2026-12-22T20:50:00+00:00",
+      "c": 728.09,
+      "v": 41889
+    },
+    {
+      "t": "2026-12-22T20:55:00+00:00",
+      "c": 728.62,
+      "v": 95454
     }
   ]
 }
